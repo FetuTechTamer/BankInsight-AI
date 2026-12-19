@@ -1,41 +1,56 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FileSpreadsheet } from "lucide-react";
+import { FileText, Info } from "lucide-react";
+import { EmptyEvidence, PageIntro, Panel, SourceCitation } from "@/components/ui/financial-data";
 import { useFinancialYear } from "@/components/layout/year-context";
-import { PageIntro, Panel } from "@/components/ui/primitives";
-import { BANKS, getMetric, getRecord, YEARS } from "@/data/financial-data";
-import type { FinancialYear, StatementTab } from "@/types";
-import { formatBillions } from "@/lib/utils";
+import { hasVerifiedSource } from "@/data/financial-calculations";
+import { financialRepository } from "@/services/financial-repository";
+import type { StatementType } from "@/types";
 
-const tabs: StatementTab[] = ["Income Statement", "Balance Sheet", "Cash Flow"];
+const statementSections: { type: StatementType; label: string; alternate: string }[] = [
+  { type: "statement-of-financial-position", label: "Statement of Financial Position", alternate: "Balance sheet terminology will follow each report." },
+  { type: "statement-of-profit-or-loss", label: "Statement of Profit or Loss", alternate: "Income statement terminology will follow each report." },
+  { type: "statement-of-cash-flows", label: "Statement of Cash Flows", alternate: "Cash flow statement as presented in the report." },
+  { type: "statement-of-changes-in-equity", label: "Statement of Changes in Equity", alternate: "Equity statement as presented in the report." },
+  { type: "notes", label: "Notes to the Financial Statements", alternate: "Individual note names and references will be captured from the report." },
+];
 
 export default function StatementsPage() {
-  const [bankId, setBankId] = useState(BANKS[0].id);
   const { year, setYear } = useFinancialYear();
-  const [tab, setTab] = useState<StatementTab>("Income Statement");
-  const bank = BANKS.find((item) => item.id === bankId) ?? BANKS[0];
-  const record = getRecord(bank, year);
-  const profit = getMetric(record, "netProfit");
-  const rows = useMemo(() => {
-    if (tab === "Income Statement") return [
-      ["Interest Income", record.revenue * 0.82], ["Interest Expense", record.expenses * 0.62], ["Net Interest Income", record.revenue * 0.82 - record.expenses * 0.62], ["Operating Income", record.revenue], ["Operating Expenses", record.expenses], ["Profit Before Tax", profit * 1.22], ["Income Tax", profit * 0.22], ["Net Profit", profit],
-    ] as [string, number][];
-    if (tab === "Balance Sheet") return [
-      ["Total Assets", record.assets], ["Cash and Cash Equivalents", record.cash], ["Loans and Advances", record.loans], ["Investment Securities", record.investments], ["Total Liabilities", record.liabilities], ["Customer Deposits", record.deposits], ["Shareholders’ Equity", record.assets - record.liabilities],
-    ] as [string, number][];
-    return [
-      ["Operating Activities", record.operatingCashFlow], ["Investing Activities", record.investingCashFlow], ["Financing Activities", record.financingCashFlow], ["Net Change in Cash", record.operatingCashFlow + record.investingCashFlow + record.financingCashFlow],
-    ] as [string, number][];
-  }, [record, tab, profit]);
-  return <div className="page-stack">
-    <PageIntro eyebrow="REPORTING" title="Financial statements" description="Review sample financial statements by institution and reporting period." />
-    <div className="filter-toolbar statement-filters"><span className="filter-label">STATEMENT VIEW</span><label>Institution<select value={bankId} onChange={(event) => setBankId(event.target.value)}>{BANKS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label><label>Financial year<select value={year} onChange={(event) => setYear(Number(event.target.value) as FinancialYear)}>{YEARS.map((item) => <option key={item}>{item}</option>)}</select></label><span className="currency-badge">Currency <b>ETB · billions</b></span></div>
-    <Panel title={`${bank.name} · ${year}`} subtitle="Illustrative annual financial statement" action={<span className="sample-pill">SAMPLE DATA</span>}>
-      <div className="statement-tabs" role="tablist">{tabs.map((item) => <button key={item} role="tab" aria-selected={tab === item} className={tab === item ? "statement-tab active-tab" : "statement-tab"} onClick={() => setTab(item)}>{item}</button>)}</div>
-      <div className="statement-meta"><span><FileSpreadsheet size={16} />{tab}</span><span>Reporting period · January – December {year}</span></div>
-      <div className="table-scroll"><table className="data-table statement-table"><thead><tr><th>Account</th><th className="numeric">{year} (ETB B)</th></tr></thead><tbody>{rows.map(([label, amount], index) => <tr key={label} className={(label === "Net Profit" || label === "Total Assets" || label === "Net Change in Cash") ? "statement-total" : ""}><td>{label}{index === rows.length - 1 && tab === "Balance Sheet" ? <span className="account-note">Includes retained earnings and share capital</span> : null}</td><td className="numeric">{formatBillions(amount)}</td></tr>)}</tbody><tfoot><tr><td>Source</td><td className="numeric">Illustrative demo data</td></tr></tfoot></table></div>
-    </Panel>
-    <div className="footnote">Financial statements are simulated for this frontend demonstration and should not be used for decision-making.</div>
-  </div>;
+  const banks = financialRepository.listBanks();
+  const [bankId, setBankId] = useState("awash");
+  const [activeType, setActiveType] = useState<StatementType>("statement-of-financial-position");
+  const reportIds = financialRepository.listReports({ bankId, filenameYear: year }).map((item) => item.id);
+  const availableStatements = useMemo(() => financialRepository.listStatements({ bankId, statementType: activeType })
+    .filter((statement) => reportIds.includes(statement.reportId)), [activeType, bankId, year]);
+  const bank = banks.find((item) => item.id === bankId);
+  const report = financialRepository.listReports({ bankId, filenameYear: year })[0];
+  const reportMetrics = financialRepository.listMetrics({ bankId })
+    .filter((metric) => reportIds.includes(metric.reportId)
+      && metric.statementType === activeType
+      && hasVerifiedSource(metric, financialRepository.listReports(), financialRepository.listSourceReferences()));
+
+  return (
+    <div className="page-stack">
+      <PageIntro eyebrow={`STATEMENTS · ${year}`} title="Financial statements" description="Browse report-backed statements and note disclosures without imposing a common structure across banks." />
+      <section className="filter-toolbar dashboard-filters">
+        <div className="filter-label">REPORT</div>
+        <label>Bank<select value={bankId} onChange={(event) => setBankId(event.target.value)} aria-label="Select bank">{banks.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}</select></label>
+        <label>Filename year<select value={year} onChange={(event) => setYear(Number(event.target.value) as typeof year)}>{[2025, 2024, 2023].map((item) => <option value={item} key={item}>{item}</option>)}</select></label>
+      </section>
+      <div className="statement-tabs" role="tablist" aria-label="Statement type">
+        {statementSections.map((section) => <button key={section.type} type="button" role="tab" aria-selected={activeType === section.type} className={`statement-tab ${activeType === section.type ? "active-tab" : ""}`} onClick={() => setActiveType(section.type)}>{section.label}</button>)}
+      </div>
+      <Panel title={statementSections.find((section) => section.type === activeType)?.label ?? "Statement"} subtitle={`${bank?.name} · filename year ${year}`}>
+        {availableStatements.length > 0 && reportMetrics.length > 0
+          ? <div className="table-scroll"><table className="data-table"><thead><tr><th>Statement line</th><th>Value</th><th>Original unit</th><th>Scope</th><th>Source</th></tr></thead><tbody>{reportMetrics.map((metric) => <tr key={metric.id}><td>{metric.metricName}</td><td>{metric.originalValue ?? "Not available"}</td><td>{metric.originalUnit ?? "Not available"}</td><td>{metric.statementScope}</td><td><SourceCitation metric={metric} /></td></tr>)}</tbody></table></div>
+          : <EmptyEvidence title="Statement not yet available" description={`The ${report?.filename ?? `${bank?.name} ${year}`} source PDF is not present in the workspace. Its statement contents and page references have not been assumed.`} />}
+      </Panel>
+      <div className="method-note"><Info size={17} /><span>Statement names and line items will be captured as reported. Balance sheets, income statements, cash flows, changes in equity, and notes will not be reshaped to imply unsupported equivalence.</span></div>
+      <Panel title="Statement coverage" subtitle="Expected statement categories; actual presence is unverified">
+        <div className="statement-coverage">{statementSections.map((section) => <button type="button" key={section.type} className={`statement-coverage-card ${activeType === section.type ? "statement-coverage-active" : ""}`} onClick={() => setActiveType(section.type)}><span><FileText size={16} /></span><b>{section.label}</b><small>{section.alternate}</small><em>Awaiting report evidence</em></button>)}</div>
+      </Panel>
+    </div>
+  );
 }

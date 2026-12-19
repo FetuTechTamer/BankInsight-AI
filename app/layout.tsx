@@ -4,8 +4,8 @@ import { YearProvider } from "@/components/layout/year-context";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "FinSight AI | Financial clarity, made simple",
-  description: "Understand banking performance, compare institutions, and find clearer financial insight with FinSight AI.",
+  title: "BankInsight AI | Ethiopian bank financial analysis",
+  description: "Explore annual report financial statements and compare verified data from Ethiopian banks.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

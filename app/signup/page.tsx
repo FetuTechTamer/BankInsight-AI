@@ -15,9 +15,9 @@ export default function SignupPage() {
   return (
     <main className="signup-page">
       <header className="signup-header">
-        <Link href="/" className="landing-brand" aria-label="FinSight AI home">
+        <Link href="/" className="landing-brand" aria-label="BankInsight AI home">
           <span className="landing-brand-mark"><BarChart3 size={21} strokeWidth={2.5} /></span>
-          <span>FinSight <b>AI</b></span>
+          <span>BankInsight <b>AI</b></span>
         </Link>
         <span>Already exploring? <Link href="/dashboard">Open the demo <ArrowRight size={13} /></Link></span>
       </header>
@@ -25,7 +25,7 @@ export default function SignupPage() {
         <Link className="signup-back" href="/"><ArrowLeft size={14} /> Back to home</Link>
         <div className="signup-heading">
           <span className="signup-icon"><BarChart3 size={21} /></span>
-          <div className="landing-eyebrow">GET STARTED WITH FINSIGHT</div>
+          <div className="landing-eyebrow">GET STARTED WITH BANKINSIGHT</div>
           <h1>Create your account</h1>
           <p>Set up your space for clearer financial analysis.</p>
         </div>
@@ -43,7 +43,7 @@ export default function SignupPage() {
         <p className="signup-terms">By continuing, you agree to our terms and privacy policy.</p>
         <div className="signup-demo-link">Just looking around? <Link href="/dashboard">Explore the sample dashboard</Link></div>
       </section>
-      <footer className="signup-footer">FinSight AI · Financial intelligence for clearer decisions</footer>
+      <footer className="signup-footer">BankInsight AI · Financial intelligence for clearer decisions</footer>
     </main>
   );
 }

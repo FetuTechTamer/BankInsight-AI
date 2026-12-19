@@ -16,8 +16,8 @@ const navigation = [
   { label: "Financial performance", href: "/performance", icon: Activity },
   { label: "Bank comparison", href: "/comparison", icon: Scale },
   { label: "Financial statements", href: "/statements", icon: WalletCards },
-  { label: "AI financial assistant", href: "/assistant", icon: MessageCircle },
-  { label: "Reports & documents", href: "/reports", icon: FileText },
+  { label: "AI assistant", href: "/assistant", icon: MessageCircle },
+  { label: "Reports library", href: "/reports", icon: FileText },
   { label: "Settings", href: "/settings", icon: Settings },
 ];
 
@@ -38,7 +38,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       <aside className={`sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
         <Link href="/dashboard" className="brand" onClick={() => setSidebarOpen(false)}>
           <span className="brand-mark"><BarChart3 size={21} strokeWidth={2.5} /></span>
-          <span>FinSight <b>AI</b><small>FINANCIAL INTELLIGENCE</small></span>
+          <span>BankInsight <b>AI</b><small>FINANCIAL INTELLIGENCE</small></span>
           <button className="sidebar-close" aria-label="Close menu" onClick={(event) => { event.preventDefault(); setSidebarOpen(false); }}><X size={19} /></button>
         </Link>
         <div className="workspace-label">WORKSPACE</div>
@@ -51,8 +51,8 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
         <div className="sidebar-bottom">
-          <div className="demo-note"><span className="demo-dot" />Demo workspace<small>All figures are illustrative</small></div>
-          <div className="profile-row"><span className="avatar">AM</span><span className="profile-copy"><b>Abebe Mekonnen</b><small>Financial analyst</small></span><ChevronDown size={16} /></div>
+        <div className="demo-note"><span className="demo-dot" />Source-first workspace<small>Unverified values stay unavailable</small></div>
+          <div className="profile-row"><span className="avatar">BI</span><span className="profile-copy"><b>Bank analyst</b><small>Local workspace</small></span><ChevronDown size={16} /></div>
         </div>
       </aside>
       <div className="main-column">
@@ -60,9 +60,9 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           <div className="topbar-left"><button className="mobile-menu" aria-label="Open navigation" onClick={() => setSidebarOpen(true)}><Menu size={21} /></button><div><div className="breadcrumb">Workspace <span>/</span> <b>{pageTitle(pathname)}</b></div><h1>{pageTitle(pathname)}</h1></div></div>
           <div className="topbar-actions">
             <label className="global-search"><Search size={16} /><input placeholder="Search anything..." aria-label="Search anything" onKeyDown={(event) => { if (event.key === "Enter") window.location.href = `/banks?search=${encodeURIComponent(event.currentTarget.value)}`; }} /><kbd>⌘ K</kbd></label>
-            <label className="year-select"><span>Year</span><select value={year} onChange={(event) => setYear(Number(event.target.value) as FinancialYear)} aria-label="Financial year"><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option></select><ChevronDown size={14} /></label>
-            <div className="notification-wrap"><button className="icon-button notification-button" aria-label="Notifications" aria-expanded={notificationsOpen} onClick={() => setNotificationsOpen(!notificationsOpen)}><Bell size={18} /><i /></button>{notificationsOpen && <div className="notification-popover"><b>You’re all caught up</b><span>Sample portfolio data is available through FY 2024.</span></div>}</div>
-            <span className="avatar top-avatar">AM</span>
+            <label className="year-select"><span>File year</span><select value={year} onChange={(event) => setYear(Number(event.target.value) as FinancialYear)} aria-label="Filename year"><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select><ChevronDown size={14} /></label>
+            <div className="notification-wrap"><button className="icon-button notification-button" aria-label="Data status" aria-expanded={notificationsOpen} onClick={() => setNotificationsOpen(!notificationsOpen)}><Bell size={18} /><i /></button>{notificationsOpen && <div className="notification-popover"><b>Report sources required</b><span>Financial figures appear after report evidence is verified.</span></div>}</div>
+            <span className="avatar top-avatar">BI</span>
           </div>
         </header>
         <main className="main-content">{children}</main>

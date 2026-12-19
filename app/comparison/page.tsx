@@ -1,41 +1,69 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, Check, Medal, Scale } from "lucide-react";
-import { ComparisonBarChart } from "@/components/charts/financial-charts";
+import { useState } from "react";
+import { ArrowLeftRight, ShieldAlert } from "lucide-react";
+import { PageIntro, Panel, SourceCitation } from "@/components/ui/financial-data";
 import { useFinancialYear } from "@/components/layout/year-context";
-import { MetricCard, PageIntro, Panel } from "@/components/ui/primitives";
-import { BANKS, getMetric, getRecord, percentageChange, YEARS } from "@/data/financial-data";
-import type { FinancialYear, MetricKey } from "@/types";
-import { formatBillions, formatPercent } from "@/lib/utils";
-
-const metrics: { key: MetricKey; label: string; format: (value: number) => string }[] = [
-  { key: "assets", label: "Total assets", format: formatBillions },
-  { key: "deposits", label: "Total deposits", format: formatBillions },
-  { key: "loans", label: "Total loans", format: formatBillions },
-  { key: "revenue", label: "Total revenue", format: formatBillions },
-  { key: "netProfit", label: "Net profit", format: formatBillions },
-  { key: "roa", label: "Return on assets", format: formatPercent },
-  { key: "roe", label: "Return on equity", format: formatPercent },
-  { key: "loanToDeposit", label: "Loan-to-deposit ratio", format: formatPercent },
-];
+import { compareCompatibility, hasVerifiedSource, toDisplayValue } from "@/data/financial-calculations";
+import { financialRepository } from "@/services/financial-repository";
 
 export default function ComparisonPage() {
   const { year, setYear } = useFinancialYear();
-  const [chartMetric, setChartMetric] = useState<MetricKey>("assets");
-  const [selected, setSelected] = useState<string[]>(BANKS.map((bank) => bank.id));
-  const banks = useMemo(() => BANKS.filter((bank) => selected.includes(bank.id)), [selected]);
-  const toggle = (id: string) => setSelected((value) => value.includes(id) ? value.filter((item) => item !== id) : [...value, id]);
-  const rankings = [...banks].sort((a, b) => getMetric(getRecord(b, year), "netProfit") - getMetric(getRecord(a, year), "netProfit"));
-  return <div className="page-stack">
-    <PageIntro eyebrow="PORTFOLIO ANALYSIS" title="Compare banks" description="Compare performance side by side and identify top performers." />
-    <div className="filter-toolbar"><span className="filter-label">COMPARE</span><label>Reporting year<select value={year} onChange={(event) => setYear(Number(event.target.value) as FinancialYear)}>{YEARS.map((item) => <option key={item}>{item}</option>)}</select></label><div className="bank-filter-options">{BANKS.map((bank) => <button key={bank.id} className={`filter-chip ${selected.includes(bank.id) ? "filter-chip-active" : ""}`} onClick={() => toggle(bank.id)}><i style={{ background: bank.color }} />{bank.name}{selected.includes(bank.id) && <Check size={13} />}</button>)}</div></div>
-    {banks.length === 0 ? <div className="empty-state"><Scale size={22} /><b>Select a bank to get started</b><span>Choose one or more banks above.</span></div> : <>
-      <div className="comparison-cards">{rankings.slice(0, 3).map((bank, index) => { const record = getRecord(bank, year); const growth = year === 2022 ? null : percentageChange(getMetric(record, "netProfit"), getMetric(getRecord(bank, (year - 1) as FinancialYear), "netProfit")); return <div className={`rank-card rank-${index + 1}`} key={bank.id}><div className="rank-label">{index === 0 ? <Medal size={15} /> : <span>0{index + 1}</span>}{index === 0 ? "Profit leader" : `Rank ${index + 1}`}</div><b className="rank-bank">{bank.name}</b><strong>{formatBillions(getMetric(record, "netProfit"))}</strong><span>Net profit · ETB</span><span className={`rank-growth ${growth !== null && growth < 0 ? "rank-down" : ""}`}>{growth === null ? "No prior year available" : <>{growth >= 0 ? <ArrowUp size={13} /> : <ArrowDown size={13} />}{formatPercent(Math.abs(growth))} YoY profit growth</>}</span></div>; })}</div>
-      <Panel title="Financial comparison" subtitle={`All metrics · FY ${year}`}><div className="table-scroll"><table className="data-table comparison-table"><thead><tr><th>Metric</th>{banks.map((bank) => <th className="numeric" key={bank.id}>{bank.name}</th>)}</tr></thead><tbody>{metrics.map((metric) => { const values = banks.map((bank) => getMetric(getRecord(bank, year), metric.key)); const max = Math.max(...values); return <tr key={metric.key}><td>{metric.label}</td>{banks.map((bank) => { const value = getMetric(getRecord(bank, year), metric.key); return <td className={`numeric ${value === max && banks.length > 1 ? "best-value" : ""}`} key={bank.id}>{metric.format(value)}{value === max && banks.length > 1 && <span className="best-tag">BEST</span>}</td>; })}</tr>; })}<tr><td>YoY profit growth</td>{banks.map((bank) => { const record = getRecord(bank, year); const growth = year === 2022 ? null : percentageChange(getMetric(record, "netProfit"), getMetric(getRecord(bank, (year - 1) as FinancialYear), "netProfit")); return <td className="numeric" key={bank.id}>{growth === null ? "N/A" : formatPercent(growth)}</td>; })}</tr></tbody></table></div></Panel>
-      <Panel title="Grouped bank comparison" subtitle={`Selected metric · FY ${year}`} action={<select className="subtle-select" value={chartMetric} onChange={(event) => setChartMetric(event.target.value as MetricKey)} aria-label="Comparison chart metric">{metrics.map((metric) => <option key={metric.key} value={metric.key}>{metric.label}</option>)}</select>}><div className="chart-area chart-area-short"><ComparisonBarChart banks={banks} year={year} metric={chartMetric} /></div></Panel>
-      <Panel title="Performance ranking" subtitle={`Ranked by net profit · FY ${year}`}><div className="ranking-list">{rankings.map((bank, index) => <div className="ranking-row" key={bank.id}><span className="ranking-number">{String(index + 1).padStart(2, "0")}</span><span className="ranking-color" style={{ background: bank.color }} /><b>{bank.name}</b><div className="ranking-bar-track"><span style={{ width: `${(getMetric(getRecord(bank, year), "netProfit") / getMetric(getRecord(rankings[0], year), "netProfit")) * 100}%`, background: bank.color }} /></div><strong>{formatBillions(getMetric(getRecord(bank, year), "netProfit"))}</strong></div>)}</div></Panel>
-    </>}
-    <div className="footnote">Comparisons use fictional sample data for demonstration only. Year-over-year profit growth is calculated from the selected and preceding year.</div>
-  </div>;
+  const banks = financialRepository.listBanks();
+  const definitions = financialRepository.listMetricDefinitions();
+  const reports = financialRepository.listReports();
+  const periods = financialRepository.listPeriods();
+  const references = financialRepository.listSourceReferences();
+  const metrics = financialRepository.listMetrics();
+  const [metricCode, setMetricCode] = useState("total-assets");
+  const [leftBankId, setLeftBankId] = useState("awash");
+  const [rightBankId, setRightBankId] = useState("cbe");
+  const definition = definitions.find((item) => item.code === metricCode);
+  const findMetric = (bankId: string) => metrics.find((metric) => metric.bankId === bankId
+    && metric.metricCode === metricCode
+    && periods.find((period) => period.id === metric.periodId)?.filenameYear === year
+    && hasVerifiedSource(metric, reports, references));
+  const left = findMetric(leftBankId);
+  const right = findMetric(rightBankId);
+  const compatibility = left && right
+    ? compareCompatibility(left, right, periods, reports, references)
+    : { compatible: false as const, reason: "Both banks need verified values for the selected year and metric." };
+
+  return (
+    <div className="page-stack">
+      <PageIntro eyebrow="LIKE-FOR-LIKE ANALYSIS" title="Bank comparison" description="Compare only values with compatible periods, definitions, currencies, units, and statement scopes." />
+      <section className="filter-toolbar dashboard-filters" aria-label="Comparison filters">
+        <div className="filter-label">COMPARE</div>
+        <label>Filename year<select value={year} onChange={(event) => setYear(Number(event.target.value) as typeof year)} aria-label="Comparison filename year">{[2025, 2024, 2023].map((item) => <option value={item} key={item}>{item}</option>)}</select></label>
+        <label>Metric<select value={metricCode} onChange={(event) => setMetricCode(event.target.value)} aria-label="Comparison metric">{definitions.map((item) => <option value={item.code} key={item.code}>{item.label}</option>)}</select></label>
+        <label>Bank A<select value={leftBankId} onChange={(event) => setLeftBankId(event.target.value)} aria-label="First bank">{banks.map((bank) => <option value={bank.id} key={bank.id}>{bank.name}</option>)}</select></label>
+        <label>Bank B<select value={rightBankId} onChange={(event) => setRightBankId(event.target.value)} aria-label="Second bank">{banks.map((bank) => <option value={bank.id} key={bank.id}>{bank.name}</option>)}</select></label>
+      </section>
+      <div className={`compatibility-banner ${compatibility.compatible ? "compatibility-ok" : ""}`}>
+        {compatibility.compatible ? <ArrowLeftRight size={17} /> : <ShieldAlert size={17} />}
+        <span><b>{compatibility.compatible ? "Comparable values" : "Comparison unavailable"}</b><small>{compatibility.compatible ? "Metric definitions, periods, units, currency, and scope match." : compatibility.reason}</small></span>
+      </div>
+      <Panel title={`${definition?.label ?? "Financial metric"} · ${year}`} subtitle="Unavailable values are not plotted or substituted with zero">
+        <div className="comparison-value-grid">
+          {[leftBankId, rightBankId].map((bankId) => {
+            const bank = banks.find((item) => item.id === bankId);
+            const metric = findMetric(bankId);
+            const displayUnit = definition?.unit === "percent" ? "percent" : "ETB million";
+            const value = compatibility.compatible && metric ? toDisplayValue(metric, displayUnit) : null;
+            return <article className="comparison-value" key={bankId}><span style={{ color: bank?.color }}>{bank?.initials}</span><small>{bank?.name}</small><strong>{value === null ? "Not available" : `${value.toLocaleString("en-US")} ${displayUnit}`}</strong><em>{metric?.statementScope ?? "Statement scope unavailable"}</em>{compatibility.compatible && metric && <SourceCitation metric={metric} />}</article>;
+          })}
+        </div>
+        {!compatibility.compatible && <p className="comparison-note">No comparison is made until both figures are verified against their source reports.</p>}
+      </Panel>
+      <Panel title="Compatibility checks" subtitle="Every check must pass before values are compared">
+        <ul className="compatibility-list">
+          <li><span>Reporting period and actual financial-year label</span><b>Required</b></li>
+          <li><span>Same metric definition and statement line item</span><b>Required</b></li>
+          <li><span>Matching currency and normalized unit</span><b>Required</b></li>
+          <li><span>Matching consolidated or separate scope</span><b>Required</b></li>
+          <li><span>Verified source references for both values</span><b>Required</b></li>
+        </ul>
+      </Panel>
+    </div>
+  );
 }

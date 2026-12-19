@@ -1,17 +1,4 @@
-import type { FinancialYear } from "@/types";
-
-export function formatBillions(value: number, decimals = 1): string {
-  return `${value.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}B`;
-}
-
-export function formatPercent(value: number): string {
-  return `${value.toFixed(1)}%`;
-}
-
-export function formatCurrency(value: number): string {
-  return `ETB ${value.toFixed(1)}B`;
-}
-
-export function yearLabel(year: FinancialYear): string {
-  return String(year);
+export function formatFinancialValue(value: number | null, unit: string): string {
+  if (value === null || !Number.isFinite(value)) return "Not available";
+  return `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value)} ${unit}`;
 }

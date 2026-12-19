@@ -1,44 +1,122 @@
 "use client";
 
-import { ArrowDownToLine, ArrowUpRight, Landmark, Percent, PiggyBank, Wallet, ChartNoAxesCombined, CircleDollarSign } from "lucide-react";
-import { AssetDonutChart, AssetsLineChart, LoanDepositChart, NetProfitBarChart } from "@/components/charts/financial-charts";
-import { BankMark, GrowthTag, MetricCard, PageIntro, Panel, ViewLink } from "@/components/ui/primitives";
+import { useMemo, useState } from "react";
+import { Activity, CircleDollarSign, FileCheck2, Landmark, PiggyBank, Wallet } from "lucide-react";
+import { VerifiedTrendChart } from "@/components/charts/verified-trend-chart";
+import { EmptyEvidence, MetricCard, PageIntro, Panel, ReportStatus } from "@/components/ui/financial-data";
 import { useFinancialYear } from "@/components/layout/year-context";
-import { BANKS, getMetric, getRecord, percentageChange } from "@/data/financial-data";
-import { formatBillions } from "@/lib/utils";
+import { hasVerifiedSource, toDisplayValue } from "@/data/financial-calculations";
+import { financialRepository } from "@/services/financial-repository";
+import type { DisplayUnit } from "@/types";
+
+const primaryMetrics = [
+  { code: "total-assets", icon: <Landmark size={17} /> },
+  { code: "customer-deposits", icon: <PiggyBank size={17} /> },
+  { code: "loans-and-advances", icon: <Wallet size={17} /> },
+  { code: "profit-after-tax", icon: <CircleDollarSign size={17} /> },
+];
 
 export default function DashboardPage() {
-  const { year } = useFinancialYear();
-  const current = BANKS.map((bank) => getRecord(bank, year));
-  const previous = year === 2022 ? null : BANKS.map((bank) => getRecord(bank, (year - 1) as 2022 | 2023 | 2024));
-  const sum = (rows: typeof current, key: "assets" | "deposits" | "loans" | "revenue") => rows.reduce((total, row) => total + row[key], 0);
-  const totalProfit = (rows: typeof current) => rows.reduce((total, row) => total + getMetric(row, "netProfit"), 0);
-  const averageMetric = (rows: typeof current, key: "roa" | "roe") => rows.reduce((total, row) => total + getMetric(row, key), 0) / rows.length;
-  const change = (currentValue: number, previousValue: number | undefined) => previousValue === undefined ? null : percentageChange(currentValue, previousValue);
-  const metrics = [
-    { title: "Total assets", value: sum(current, "assets"), change: change(sum(current, "assets"), previous ? sum(previous, "assets") : undefined), icon: <Landmark size={17} /> },
-    { title: "Total deposits", value: sum(current, "deposits"), change: change(sum(current, "deposits"), previous ? sum(previous, "deposits") : undefined), icon: <PiggyBank size={17} /> },
-    { title: "Total loans", value: sum(current, "loans"), change: change(sum(current, "loans"), previous ? sum(previous, "loans") : undefined), icon: <Wallet size={17} /> },
-    { title: "Net profit", value: totalProfit(current), change: change(totalProfit(current), previous ? totalProfit(previous) : undefined), icon: <CircleDollarSign size={17} /> },
-    { title: "Average ROA", value: averageMetric(current, "roa"), change: change(averageMetric(current, "roa"), previous ? averageMetric(previous, "roa") : undefined), icon: <Percent size={17} /> },
-    { title: "Average ROE", value: averageMetric(current, "roe"), change: change(averageMetric(current, "roe"), previous ? averageMetric(previous, "roe") : undefined), icon: <ChartNoAxesCombined size={17} /> },
-  ];
-  return <div className="page-stack">
-    <div className="demo-banner"><span className="demo-banner-icon"><CircleDollarSign size={16} /></span><span><b>Demonstration data</b> — fictional figures for product preview only. Not actual bank financial information.</span><span className="banner-year">FY {year}</span></div>
-    <PageIntro eyebrow={`OVERVIEW · ${year}`} title="Good morning, Abebe" description="Here’s how your banking portfolio performed this year." action={<button className="button button-secondary" onClick={() => window.print()}><ArrowDownToLine size={16} /> Export overview</button>} />
-    <div className="metrics-grid">{metrics.map((metric) => <MetricCard key={metric.title} {...metric} />)}</div>
-    <div className="chart-grid chart-grid-main">
-      <Panel title="Total assets" subtitle="Three-year trend across your portfolio" action={<span className="panel-unit">ETB billions</span>}><div className="chart-area"><AssetsLineChart /></div></Panel>
-      <Panel title="Net profit" subtitle={`Bank comparison · FY ${year}`} action={<span className="panel-unit">ETB billions</span>}><div className="chart-area"><NetProfitBarChart year={year} /></div></Panel>
+  const { year, setYear } = useFinancialYear();
+  const [bankId, setBankId] = useState("all");
+  const [metricCode, setMetricCode] = useState("total-assets");
+  const [displayUnit, setDisplayUnit] = useState<DisplayUnit>("ETB million");
+  const banks = financialRepository.listBanks();
+  const definitions = financialRepository.listMetricDefinitions();
+  const reports = financialRepository.listReports({ bankId: bankId === "all" ? undefined : bankId, filenameYear: year });
+  const allReports = financialRepository.listReports({ bankId: bankId === "all" ? undefined : bankId });
+  const periods = financialRepository.listPeriods({ bankId: bankId === "all" ? undefined : bankId, filenameYear: year });
+  const allPeriods = financialRepository.listPeriods({ bankId: bankId === "all" ? undefined : bankId });
+  const references = financialRepository.listSourceReferences();
+  const allMetrics = financialRepository.listMetrics({ bankId: bankId === "all" ? undefined : bankId });
+  const verifiedMetrics = allMetrics.filter((metric) => hasVerifiedSource(metric, allReports, references)
+    && allPeriods.find((period) => period.id === metric.periodId)?.filenameYear === year);
+  const selectedMetric = definitions.find((definition) => definition.code === metricCode) ?? definitions[0];
+  const chartMetrics = allMetrics.filter((metric) => metric.metricCode === metricCode);
+  const reportCount = reports.length;
+
+  const cards = useMemo(() => primaryMetrics.map(({ code, icon }) => {
+    const definition = definitions.find((item) => item.code === code);
+    const match = verifiedMetrics.find((metric) => {
+      const period = periods.find((item) => item.id === metric.periodId);
+      return metric.metricCode === code && period?.filenameYear === year
+        && (bankId === "all" || metric.bankId === bankId);
+    });
+    const unit = definition?.unit === "percent" ? "percent" : displayUnit;
+    return {
+      label: definition?.label ?? code,
+      icon,
+      unit,
+      value: match ? toDisplayValue(match, unit) : null,
+      sourceMetric: match ?? undefined,
+    };
+  }), [bankId, definitions, displayUnit, periods, verifiedMetrics, year]);
+
+  function changeMetric(code: string) {
+    setMetricCode(code);
+    const unit = definitions.find((definition) => definition.code === code)?.unit;
+    setDisplayUnit(unit === "percent" ? "percent" : "ETB million");
+  }
+
+  return (
+    <div className="page-stack">
+      <div className="data-integrity-banner">
+        <FileCheck2 size={17} />
+        <span><b>Source-first mode</b> — no bank report PDFs are available in this workspace, so financial figures remain unavailable.</span>
+      </div>
+      <PageIntro eyebrow={`FILENAME YEAR · ${year}`} title="Banking dashboard" description="Explore annual-report data for Awash Bank, CBE, and Dashen Bank." />
+      <section className="filter-toolbar dashboard-filters" aria-label="Dashboard filters">
+        <div className="filter-label">FILTERS</div>
+        <label>Bank
+          <select value={bankId} onChange={(event) => setBankId(event.target.value)} aria-label="Filter by bank">
+            <option value="all">All banks</option>
+            {banks.map((bank) => <option value={bank.id} key={bank.id}>{bank.name}</option>)}
+          </select>
+        </label>
+        <label>Filename year
+          <select value={year} onChange={(event) => setYear(Number(event.target.value) as typeof year)} aria-label="Filter by filename year">
+            {[2025, 2024, 2023].map((item) => <option value={item} key={item}>{item}</option>)}
+          </select>
+        </label>
+        <label>Metric
+          <select value={metricCode} onChange={(event) => changeMetric(event.target.value)} aria-label="Filter by metric">
+            {definitions.map((definition) => <option value={definition.code} key={definition.code}>{definition.label}</option>)}
+          </select>
+        </label>
+        <label>Display unit
+          <select value={displayUnit} onChange={(event) => setDisplayUnit(event.target.value as DisplayUnit)} aria-label="Select display unit">
+            {selectedMetric?.unit === "percent"
+              ? <option value="percent">Percent</option>
+              : ["ETB", "ETB thousand", "ETB million", "ETB billion"].map((unit) => <option value={unit} key={unit}>{unit}</option>)}
+          </select>
+        </label>
+      </section>
+      <div className="metrics-grid dashboard-kpis">
+        {cards.map((card) => <MetricCard key={card.label} {...card} note="Verified annual-report value" />)}
+      </div>
+      <div className="chart-grid chart-grid-main">
+        <Panel title={selectedMetric?.label ?? "Financial trend"} subtitle="Verified reported values only · 2023–2025" action={<span className="panel-unit">{displayUnit}</span>}>
+          <VerifiedTrendChart metrics={chartMetrics} metricCode={metricCode} unit={displayUnit} />
+        </Panel>
+        <Panel title="Data coverage" subtitle="Report files and evidence currently available">
+          <div className="coverage-stat"><span className="coverage-icon"><FileCheck2 size={18} /></span><div><b>{reports.filter((report) => report.status === "processed" && report.verificationStatus === "verified").length} / {reportCount}</b><small>reports verified for {year}</small></div></div>
+          <div className="coverage-stat"><span className="coverage-icon coverage-icon-muted"><Activity size={18} /></span><div><b>{verifiedMetrics.length}</b><small>verified metric values in this selection</small></div></div>
+          <div className="coverage-note">The financial-year labels, report dates, page counts, and statement scope will be taken from each PDF after it is provided and checked.</div>
+        </Panel>
+      </div>
+      <Panel title="Report sources" subtitle={`${reportCount} expected annual reports for the selected filters`}>
+        {reports.length ? <div className="source-list">
+          {reports.map((report) => {
+            const bank = banks.find((item) => item.id === report.bankId);
+            return <div className="source-list-row" key={report.id}>
+              <span className="source-bank-mark" style={{ color: bank?.color }}>{bank?.initials}</span>
+              <div><b>{report.filename}</b><small>{bank?.name} · filename year {report.filenameYear}</small></div>
+              <ReportStatus status={report.status} verificationStatus={report.verificationStatus} />
+            </div>;
+          })}
+        </div> : <EmptyEvidence title="No reports match these filters" />}
+      </Panel>
+      <p className="footnote"><FileCheck2 size={13} /> Charts and reported values will only appear with a verified PDF page reference. No missing value is treated as zero.</p>
     </div>
-    <div className="chart-grid chart-grid-three">
-      <Panel title="Revenue vs. expenses" subtitle={`FY ${year} · ETB billions`}><div className="chart-area chart-area-short"><NetProfitBarChart year={year} grouped /></div></Panel>
-      <Panel title="Loan-to-deposit ratio" subtitle="Healthy range: 60–80%"><div className="chart-area chart-area-short"><LoanDepositChart /></div></Panel>
-      <Panel title="Asset distribution" subtitle={`Share of combined assets · FY ${year}`}><div className="chart-area chart-area-short"><AssetDonutChart year={year} /></div></Panel>
-    </div>
-    <Panel title="Bank overview" subtitle="A snapshot of each institution’s latest reported year" action={<ViewLink href="/banks">All banks</ViewLink>}>
-      <div className="bank-overview-list">{BANKS.map((bank) => { const record = getRecord(bank, year); const growth = year === 2022 ? null : percentageChange(record.assets, getRecord(bank, (year - 1) as 2022 | 2023 | 2024).assets); return <div className="bank-overview-row" key={bank.id}><BankMark initials={bank.initials} color={bank.color} /><div className="bank-name-cell"><b>{bank.name}</b><span>Commercial banking</span></div><div className="bank-stat"><span>Total assets</span><b>ETB {formatBillions(record.assets)}</b></div><div className="bank-stat"><span>Total deposits</span><b>ETB {formatBillions(record.deposits)}</b></div><div className="bank-stat"><span>Net profit</span><b>ETB {formatBillions(getMetric(record, "netProfit"))}</b></div><GrowthTag value={growth} /><ViewLink href={`/banks/${bank.id}`} /></div>; })}</div>
-    </Panel>
-    <div className="footnote"><ArrowUpRight size={13} /> All values in this dashboard are illustrative demo data. Currency: Ethiopian Birr (ETB).</div>
-  </div>;
+  );
 }

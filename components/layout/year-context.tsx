@@ -7,7 +7,7 @@ type YearContextValue = { year: FinancialYear; setYear: (year: FinancialYear) =>
 const YearContext = createContext<YearContextValue | null>(null);
 
 export function YearProvider({ children }: { children: React.ReactNode }) {
-  const [year, setYear] = useState<FinancialYear>(2024);
+  const [year, setYear] = useState<FinancialYear>(2025);
   const value = useMemo(() => ({ year, setYear }), [year]);
   return <YearContext.Provider value={value}>{children}</YearContext.Provider>;
 }
