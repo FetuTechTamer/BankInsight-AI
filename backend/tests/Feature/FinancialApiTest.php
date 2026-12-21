@@ -73,7 +73,10 @@ class FinancialApiTest extends TestCase
             ->assertJsonPath('meta.counts.pending', 1);
         $this->getJson('/api/v1/dashboard/summary')
             ->assertOk()
-            ->assertJsonPath('data.financial_metrics', 1);
+            ->assertJsonPath('data.financial_metrics', 1)
+            ->assertJsonPath('data.data_integrity.orphan_metrics', 0)
+            ->assertJsonPath('data.data_integrity.metrics_without_source_references', 0)
+            ->assertJsonPath('data.data_integrity.duplicate_source_cells', 0);
     }
 
     public function test_it_rejects_invalid_years_and_pagination_filters(): void

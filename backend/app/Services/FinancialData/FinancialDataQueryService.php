@@ -192,6 +192,30 @@ class FinancialDataQueryService
             ->map(static fn ($count): int => (int) $count)
             ->all();
 
+        $orphanMetrics = FinancialMetric::query()
+            ->leftJoin('annual_reports', 'annual_reports.id', '=', 'financial_metrics.report_id')
+            ->whereNull('annual_reports.id')
+            ->count();
+        $metricsWithoutReferences = FinancialMetric::query()
+            ->whereDoesntHave('sourceReferences')
+            ->count();
+        $reportsMissingMetadata = AnnualReport::query()
+            ->where(function (Builder $reports): void {
+                $reports->whereNull('financial_year')
+                    ->orWhereNull('financial_year_label')
+                    ->orWhereNull('reporting_date');
+            })
+            ->count();
+        $duplicateSourceCells = DB::table('financial_metrics')
+            ->select('statement_id', 'source_table_id', 'row_index', 'column_index')
+            ->whereNotNull('statement_id')
+            ->whereNotNull('source_table_id')
+            ->whereNotNull('row_index')
+            ->whereNotNull('column_index')
+            ->groupBy('statement_id', 'source_table_id', 'row_index', 'column_index')
+            ->havingRaw('COUNT(*) > 1')
+            ->count();
+
         return [
             'banks' => Bank::query()->count(),
             'annual_reports' => AnnualReport::query()->count(),
@@ -202,6 +226,12 @@ class FinancialDataQueryService
                 'pending' => $statuses['pending'] ?? 0,
                 'needs-review' => $statuses['needs-review'] ?? 0,
                 'unavailable' => $statuses['unavailable'] ?? 0,
+            ],
+            'data_integrity' => [
+                'orphan_metrics' => $orphanMetrics,
+                'metrics_without_source_references' => $metricsWithoutReferences,
+                'reports_missing_source_metadata' => $reportsMissingMetadata,
+                'duplicate_source_cells' => $duplicateSourceCells,
             ],
         ];
     }
