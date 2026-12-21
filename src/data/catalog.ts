@@ -36,6 +36,8 @@ export const ANNUAL_REPORTS: AnnualReport[] = reportRows.map(([bankId, financial
   reportingDate: null,
   pageCount: null,
   filePath: null,
+  statementsCount: 0,
+  metricsCount: 0,
   status: "awaiting-file",
   verificationStatus: "unavailable",
 }));

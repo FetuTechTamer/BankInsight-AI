@@ -1,6 +1,8 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { AlertCircle, FileCheck2, FileQuestion } from "lucide-react";
-import { financialRepository } from "@/services/financial-repository";
+import { useFinancialData } from "@/components/layout/financial-data-provider";
 import type { DisplayUnit, FinancialMetric, ReportStatus as ReportProcessingStatus, VerificationStatus } from "@/types";
 
 export function PageIntro({
@@ -101,21 +103,13 @@ export function MetricCard({
 }
 
 export function SourceCitation({ metric }: { metric: FinancialMetric }) {
-  const reports = financialRepository.listReports();
-  const periods = financialRepository.listPeriods();
-  const references = financialRepository.listSourceReferences();
-  const statements = financialRepository.listStatements();
-  const citations = metric.sourceReferenceIds.flatMap((id) => {
-    const reference = references.find((item) => item.id === id);
-    const report = reference && reports.find((item) => item.id === reference.reportId);
-    if (!reference || !report) return [];
-    const statement = statements.find((item) => item.id === reference.statementId);
-    const period = periods.find((item) => item.reportId === report.id);
-    const scope = statement?.scope ?? metric.statementScope;
-    return [{
+  const { reports } = useFinancialData();
+  const citations = metric.sourceReferences.map((reference) => {
+    const report = reports.find((item) => item.id === reference.reportId);
+    return {
       key: reference.id,
-      text: `${report.filename} · ${period?.financialYearLabel ?? `filename year ${report.filenameYear}; actual label unavailable`} · ${statement?.statementName ?? metric.metricName} · PDF p. ${reference.pdfPage ?? "unavailable"} · printed p. ${reference.printedPage ?? "unavailable"} · ${scope}`,
-    }];
+      text: `${report?.filename ?? `Report ${reference.reportId}`} · ${metric.period?.financialYearLabel ?? `filename year ${report?.filenameYear ?? metric.filenameYear}; actual label unavailable`} · ${metric.metricName} · PDF p. ${reference.pdfPage ?? "unavailable"} · printed p. ${reference.printedPage ?? "unavailable"} · ${metric.statementScope}`,
+    };
   });
   if (!citations.length) return null;
   return <div className="source-citation">{citations.map((citation) => <span key={citation.key}>{citation.text}</span>)}</div>;
@@ -134,6 +128,8 @@ export function ReportStatus({ status, verificationStatus }: { status: ReportPro
       ? "Uploaded · not verified"
       : status === "processing"
         ? "Processing"
-        : "Needs verification";
+        : status === "needs-review" || verificationStatus === "needs-review"
+          ? "Needs review"
+          : "Needs verification";
   return <span className="report-state report-state-pending"><FileQuestion size={13} /> {label}</span>;
 }

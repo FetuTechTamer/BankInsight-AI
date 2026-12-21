@@ -1,14 +1,15 @@
-export type FinancialYear = 2023 | 2024 | 2025;
+export type FinancialYear = 2022 | 2023 | 2024 | 2025;
 
 export type CurrencyCode = "ETB" | (string & {});
 export type DisplayUnit = "ETB" | "ETB thousand" | "ETB million" | "ETB billion" | "percent";
 export type NormalizedUnit = "ETB" | "percent";
 export type StatementScope = "consolidated" | "separate" | "unknown";
-export type VerificationStatus = "verified" | "pending" | "unavailable" | "rejected";
+export type VerificationStatus = "verified" | "pending" | "needs-review" | "unavailable" | "rejected";
 export type ReportStatus = "awaiting-file" | "uploaded" | "processing" | "processed" | "needs-review" | "failed";
 export type StatementType =
   | "statement-of-financial-position"
   | "statement-of-profit-or-loss"
+  | "statement-of-comprehensive-income"
   | "statement-of-cash-flows"
   | "statement-of-changes-in-equity"
   | "notes"
@@ -31,6 +32,8 @@ export interface AnnualReport {
   reportingDate: string | null;
   pageCount: number | null;
   filePath: string | null;
+  statementsCount: number;
+  metricsCount: number;
   status: ReportStatus;
   verificationStatus: VerificationStatus;
 }
@@ -59,6 +62,7 @@ export interface FinancialStatement {
   pdfPage: number | null;
   printedPage: string | null;
   verificationStatus: VerificationStatus;
+  metrics?: FinancialMetric[];
 }
 
 export interface FinancialMetric {
@@ -83,6 +87,12 @@ export interface FinancialMetric {
   verificationStatus: VerificationStatus;
   valueKind: "reported" | "calculated";
   sourceReferenceIds: string[];
+  sourceReferences: SourceReference[];
+  sourceMetricCode: string;
+  originalValueText: string | null;
+  periodYear: FinancialYear | null;
+  filenameYear: FinancialYear;
+  period: FinancialPeriod | null;
 }
 
 export interface SourceReference {
@@ -92,6 +102,7 @@ export interface SourceReference {
   pdfPage: number | null;
   printedPage: string | null;
   locator: string | null;
+  excerpt?: string | null;
 }
 
 export interface MetricDefinition {

@@ -1,17 +1,27 @@
 # BankInsight AI
 
-BankInsight AI is a frontend-only Next.js dashboard for reviewing annual financial reports from Awash Bank, Commercial Bank of Ethiopia, and Dashen Bank.
+BankInsight AI includes a Next.js dashboard for reviewing annual financial reports from Awash Bank, Commercial Bank of Ethiopia, and Dashen Bank, plus separate Laravel and local Python document-processing components.
 
 ## Run locally
 
-Requirements: Node.js and npm.
+Requirements: Node.js, npm, PHP/Composer, and a configured PostgreSQL database.
 
-```bash
+Start Laravel in one terminal:
+
+```powershell
+cd backend
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+In a second terminal, configure and start Next.js:
+
+```powershell
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Other useful commands:
+`NEXT_PUBLIC_API_BASE_URL` defaults to `http://127.0.0.1:8000/api/v1`; set it in `.env.local` to use another API host. Laravel CORS allows the local Next.js origins by default. Open [http://localhost:3000](http://localhost:3000). Other useful commands:
 
 ```bash
 npm run typecheck
@@ -19,23 +29,41 @@ npm run test:financial
 npm run build
 ```
 
+Laravel tests can be run with `cd backend; php artisan test`.
+
+## PDF document processing
+
+Install the Python dependencies and extract one report first:
+
+```bash
+python -m pip install -r requirements-document-processing.txt
+python scripts/extract_bank_reports.py --report CBE_2023
+```
+
+After reviewing the sample, process all PDFs with:
+
+```bash
+python scripts/extract_bank_reports.py --all
+```
+
+The script reads PDFs from `data/source-reports/` and writes one structured JSON file per report to `data/processed/`. It preserves extracted page text, detected table rows, explicit table title rows, page numbers, and observed original unit strings. It does not use OCR; pages without extractable text are kept with empty text and must be reviewed against the PDF. Extraction does not populate PostgreSQL or mark financial values as verified.
+
 ## Accuracy and current source status
 
-The nine requested PDFs were not present in the project workspace or the checked Downloads, Documents, and Desktop folders when this frontend was built. The report register lists the nine filenames supplied in the project brief; these are expected report records, not evidence that the files have been uploaded. Reporting dates, actual financial-year labels, page counts, statement labels, and financial metrics remain unavailable.
+The nine source PDFs are in `data/source-reports/`. The report register and extracted reports do not establish verified financial data: reporting dates, actual financial-year labels, statement scope, and metrics still require source review.
 
-No example financial amounts or citations are included. Charts and comparisons require verified source-backed values. Empty values are represented as `null`/absent data, never as zero. The local assistant uses only verified local metrics and returns an insufficient-evidence response when it cannot answer from them.
-
-Add the PDFs to `data/source-reports/` in the local workspace before reviewing them; that directory is excluded from Git. The current frontend does not upload, parse, store, or serve PDF files. Do not mark a report processed or a metric verified until its statement, scope, units, and source pages have been checked against the PDF.
+Charts and comparisons require verified source-backed values. Empty values are represented as `null`/absent data, never as zero. The local assistant performs a deterministic lookup against the Laravel API, returns only verified metrics with source citations, and otherwise responds that evidence is insufficient. It does not use RAG or an external AI service. Do not mark a report processed or a metric verified until its statement, scope, units, and source pages have been checked against the PDF.
 
 ## Architecture
 
 - `app/`: App Router pages for dashboard, banks, performance, comparison, statements, assistant, report register, and settings.
 - `components/`: shared navigation, data-status UI, and verified-only Recharts visualization.
 - `src/types/index.ts`: reusable bank, report, period, statement, metric, and source-reference contracts.
-- `src/data/catalog.ts`: local TypeScript report registry, bank registry, metric definitions, and the current empty verified dataset.
+- `src/data/catalog.ts`: metric labels and the local assistant's empty verified-data fallback.
 - `src/data/financial-calculations.ts`: unit normalization, conversion, source validation, growth, ratio, and comparison compatibility rules.
-- `src/services/financial-repository.ts`: data-access boundary used by pages; replace its local implementation with an API adapter when a backend is added.
-- `src/services/local-assistant.ts`: isolated local evidence lookup and citation formatting; replace the service implementation with a RAG-backed endpoint later.
+- `src/services/financial-api.ts`: typed Laravel API client and response mapping; the API base URL is configurable through `NEXT_PUBLIC_API_BASE_URL`.
+- `components/layout/financial-data-provider.tsx`: loads live bank, report, and dashboard registry data for the app.
+- `src/services/local-assistant.ts`: deterministic question matching and verified-only response formatting; no RAG or external AI service is used.
 
 ## Add verified report data
 
@@ -49,6 +77,6 @@ Add the PDFs to `data/source-reports/` in the local workspace before reviewing t
 
 The comparison guard rejects unverified values, incompatible periods, metric definitions, currencies, normalized units, statement types, or scope. Growth calculations require verified consecutive periods with matching annual boundaries. Ratio calculations require verified compatible inputs from the same bank, report, period, currency, and scope.
 
-## Future integrations
+## Integration status
 
-The application intentionally does not include Laravel, a database, PDF extraction, real AI, or backend APIs. A future adapter can implement the repository contract for Laravel REST responses while retaining the domain types and source-validation rules. A Python extraction pipeline and RAG service can populate the same report, statement, metric, and reference records with page-grounded evidence.
+The frontend reads bank, report, statement, metric, indicator, and dashboard data from Laravel. It does not upload, parse, or serve PDFs. Figures with `pending` or `needs-review` status remain unavailable for charts, comparisons, and calculations; report processing status is not treated as financial verification. The local assistant and preferences remain browser-side features. RAG, embeddings, vector search, and AI question answering are not implemented.

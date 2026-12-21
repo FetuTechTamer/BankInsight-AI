@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useFinancialYear } from "@/components/layout/year-context";
+import { useFinancialData } from "@/components/layout/financial-data-provider";
+import { ApiError, ApiLoading } from "@/components/ui/api-state";
 import type { FinancialYear } from "@/types";
 import {
   Activity, BarChart3, Bell, Building2, ChevronDown, FileText, LayoutDashboard,
@@ -31,6 +33,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const { year, setYear } = useFinancialYear();
+  const { banks, loading, error, reload } = useFinancialData();
   if (pathname === "/" || pathname === "/signup") return <>{children}</>;
   return (
     <div className="app-shell">
@@ -61,11 +64,15 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           <div className="topbar-actions">
             <label className="global-search"><Search size={16} /><input placeholder="Search anything..." aria-label="Search anything" onKeyDown={(event) => { if (event.key === "Enter") window.location.href = `/banks?search=${encodeURIComponent(event.currentTarget.value)}`; }} /><kbd>⌘ K</kbd></label>
             <label className="year-select"><span>File year</span><select value={year} onChange={(event) => setYear(Number(event.target.value) as FinancialYear)} aria-label="Filename year"><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select><ChevronDown size={14} /></label>
-            <div className="notification-wrap"><button className="icon-button notification-button" aria-label="Data status" aria-expanded={notificationsOpen} onClick={() => setNotificationsOpen(!notificationsOpen)}><Bell size={18} /><i /></button>{notificationsOpen && <div className="notification-popover"><b>Report sources required</b><span>Financial figures appear after report evidence is verified.</span></div>}</div>
+            <div className="notification-wrap"><button className="icon-button notification-button" aria-label="Data status" aria-expanded={notificationsOpen} onClick={() => setNotificationsOpen(!notificationsOpen)}><Bell size={18} /><i /></button>{notificationsOpen && <div className="notification-popover"><b>Verification incomplete</b><span>Financial figures appear after report evidence is verified.</span></div>}</div>
             <span className="avatar top-avatar">BI</span>
           </div>
         </header>
-        <main className="main-content">{children}</main>
+        <main className="main-content">
+          {loading && !banks.length && <ApiLoading label="Connecting to the Laravel financial API…" />}
+          {error && <ApiError message={error} onRetry={reload} />}
+          {children}
+        </main>
       </div>
     </div>
   );

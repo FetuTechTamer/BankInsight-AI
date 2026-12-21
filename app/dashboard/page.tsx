@@ -1,13 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Activity, CircleDollarSign, FileCheck2, Landmark, PiggyBank, Wallet } from "lucide-react";
 import { VerifiedTrendChart } from "@/components/charts/verified-trend-chart";
 import { EmptyEvidence, MetricCard, PageIntro, Panel, ReportStatus } from "@/components/ui/financial-data";
 import { useFinancialYear } from "@/components/layout/year-context";
+import { useFinancialData } from "@/components/layout/financial-data-provider";
 import { hasVerifiedSource, toDisplayValue } from "@/data/financial-calculations";
 import { financialRepository } from "@/services/financial-repository";
-import type { DisplayUnit } from "@/types";
+import { apiMetricCode, fetchMetricBatch } from "@/services/financial-api";
+import { ApiError, ApiLoading } from "@/components/ui/api-state";
+import type { DisplayUnit, FinancialMetric } from "@/types";
 
 const primaryMetrics = [
   { code: "total-assets", icon: <Landmark size={17} /> },
@@ -21,25 +24,53 @@ export default function DashboardPage() {
   const [bankId, setBankId] = useState("all");
   const [metricCode, setMetricCode] = useState("total-assets");
   const [displayUnit, setDisplayUnit] = useState<DisplayUnit>("ETB million");
-  const banks = financialRepository.listBanks();
-  const definitions = financialRepository.listMetricDefinitions();
-  const reports = financialRepository.listReports({ bankId: bankId === "all" ? undefined : bankId, filenameYear: year });
-  const allReports = financialRepository.listReports({ bankId: bankId === "all" ? undefined : bankId });
-  const periods = financialRepository.listPeriods({ bankId: bankId === "all" ? undefined : bankId, filenameYear: year });
-  const allPeriods = financialRepository.listPeriods({ bankId: bankId === "all" ? undefined : bankId });
-  const references = financialRepository.listSourceReferences();
-  const allMetrics = financialRepository.listMetrics({ bankId: bankId === "all" ? undefined : bankId });
-  const verifiedMetrics = allMetrics.filter((metric) => hasVerifiedSource(metric, allReports, references)
-    && allPeriods.find((period) => period.id === metric.periodId)?.filenameYear === year);
+  const { banks, reports: allReports, summary, loading: registryLoading } = useFinancialData();
+  const definitions = useMemo(() => financialRepository.listMetricDefinitions(), []);
+  const reports = allReports.filter((report) =>
+    (bankId === "all" || report.bankId === bankId) && report.filenameYear === year);
+  const [allMetrics, setAllMetrics] = useState<FinancialMetric[]>([]);
+  const [metricsLoading, setMetricsLoading] = useState(true);
+  const [metricsError, setMetricsError] = useState<string | null>(null);
+  const [reloadToken, setReloadToken] = useState(0);
   const selectedMetric = definitions.find((definition) => definition.code === metricCode) ?? definitions[0];
+  const references = allMetrics.flatMap((metric) => metric.sourceReferences);
+  const verifiedMetrics = allMetrics.filter((metric) =>
+    metric.filenameYear === year && !metric.isComparative
+    && hasVerifiedSource(metric, allReports, references));
   const chartMetrics = allMetrics.filter((metric) => metric.metricCode === metricCode);
   const reportCount = reports.length;
+
+  useEffect(() => {
+    let active = true;
+    const selectedBanks = banks.filter((bank) => bankId === "all" || bank.id === bankId);
+    if (!selectedBanks.length) {
+      setMetricsLoading(false);
+      return () => { active = false; };
+    }
+    setMetricsLoading(true);
+    setMetricsError(null);
+    const codes = [...new Set([...primaryMetrics.map((item) => item.code), metricCode].map(apiMetricCode))];
+    fetchMetricBatch({
+      bankSlugs: selectedBanks.map((bank) => bank.id),
+      filenameYears: [2023, 2024, 2025],
+      codes,
+    })
+      .then((result) => {
+        if (active) setAllMetrics(result);
+      })
+      .catch((cause: unknown) => {
+        if (active) setMetricsError(cause instanceof Error ? cause.message : "Could not load financial metrics.");
+      })
+      .finally(() => {
+        if (active) setMetricsLoading(false);
+      });
+    return () => { active = false; };
+  }, [banks, bankId, metricCode, reloadToken]);
 
   const cards = useMemo(() => primaryMetrics.map(({ code, icon }) => {
     const definition = definitions.find((item) => item.code === code);
     const match = verifiedMetrics.find((metric) => {
-      const period = periods.find((item) => item.id === metric.periodId);
-      return metric.metricCode === code && period?.filenameYear === year
+      return metric.metricCode === code
         && (bankId === "all" || metric.bankId === bankId);
     });
     const unit = definition?.unit === "percent" ? "percent" : displayUnit;
@@ -50,7 +81,7 @@ export default function DashboardPage() {
       value: match ? toDisplayValue(match, unit) : null,
       sourceMetric: match ?? undefined,
     };
-  }), [bankId, definitions, displayUnit, periods, verifiedMetrics, year]);
+  }), [bankId, definitions, displayUnit, verifiedMetrics]);
 
   function changeMetric(code: string) {
     setMetricCode(code);
@@ -58,13 +89,17 @@ export default function DashboardPage() {
     setDisplayUnit(unit === "percent" ? "percent" : "ETB million");
   }
 
+  if (registryLoading && !banks.length) return <ApiLoading label="Loading the connected bank registry…" />;
+
   return (
     <div className="page-stack">
       <div className="data-integrity-banner">
         <FileCheck2 size={17} />
-        <span><b>Source-first mode</b> — no bank report PDFs are available in this workspace, so financial figures remain unavailable.</span>
+        <span><b>Source-first mode</b> — live report and metric records are connected; figures remain unavailable until their source data is verified.</span>
       </div>
       <PageIntro eyebrow={`FILENAME YEAR · ${year}`} title="Banking dashboard" description="Explore annual-report data for Awash Bank, CBE, and Dashen Bank." />
+      {metricsLoading && <ApiLoading label="Loading verified financial metrics…" />}
+      {metricsError && <ApiError message={metricsError} onRetry={() => setReloadToken((token) => token + 1)} />}
       <section className="filter-toolbar dashboard-filters" aria-label="Dashboard filters">
         <div className="filter-label">FILTERS</div>
         <label>Bank
@@ -96,15 +131,15 @@ export default function DashboardPage() {
       </div>
       <div className="chart-grid chart-grid-main">
         <Panel title={selectedMetric?.label ?? "Financial trend"} subtitle="Verified reported values only · 2023–2025" action={<span className="panel-unit">{displayUnit}</span>}>
-          <VerifiedTrendChart metrics={chartMetrics} metricCode={metricCode} unit={displayUnit} />
+          <VerifiedTrendChart metrics={chartMetrics} metricCode={metricCode} unit={displayUnit} banks={banks} reports={allReports} />
         </Panel>
         <Panel title="Data coverage" subtitle="Report files and evidence currently available">
           <div className="coverage-stat"><span className="coverage-icon"><FileCheck2 size={18} /></span><div><b>{reports.filter((report) => report.status === "processed" && report.verificationStatus === "verified").length} / {reportCount}</b><small>reports verified for {year}</small></div></div>
-          <div className="coverage-stat"><span className="coverage-icon coverage-icon-muted"><Activity size={18} /></span><div><b>{verifiedMetrics.length}</b><small>verified metric values in this selection</small></div></div>
-          <div className="coverage-note">The financial-year labels, report dates, page counts, and statement scope will be taken from each PDF after it is provided and checked.</div>
+          <div className="coverage-stat"><span className="coverage-icon coverage-icon-muted"><Activity size={18} /></span><div><b>{summary?.verification_status["needs-review"] ?? 0}</b><small>metric records marked needs-review</small></div></div>
+          <div className="coverage-note">Financial-year labels, report dates, page counts, and statement scopes are shown only when recorded; extraction completion is not treated as verification.</div>
         </Panel>
       </div>
-      <Panel title="Report sources" subtitle={`${reportCount} expected annual reports for the selected filters`}>
+      <Panel title="Report sources" subtitle={`${reportCount} registered annual reports for the selected filters`}>
         {reports.length ? <div className="source-list">
           {reports.map((report) => {
             const bank = banks.find((item) => item.id === report.bankId);

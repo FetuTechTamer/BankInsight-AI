@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, BarChart3, FileCheck2, Landmark, SearchCheck, ShieldCheck } from "lucide-react";
 import { ReportStatus } from "@/components/ui/financial-data";
-import { financialRepository } from "@/services/financial-repository";
+import { useFinancialData } from "@/components/layout/financial-data-provider";
+import { ApiError, ApiLoading } from "@/components/ui/api-state";
 
 const features = [
   { icon: FileCheck2, title: "Trace every figure", description: "Keep report, statement, page, scope, and original unit attached to every displayed value." },
@@ -10,11 +13,12 @@ const features = [
 ];
 
 export default function LandingPage() {
-  const banks = financialRepository.listBanks();
-  const reports = financialRepository.listReports();
+  const { banks, reports, loading, error, reload } = useFinancialData();
   const processedCount = reports.filter((report) => report.status === "processed" && report.verificationStatus === "verified").length;
   return (
     <main className="landing-page">
+      {loading && !banks.length && <ApiLoading label="Loading the bank and report register…" />}
+      {error && <ApiError message={error} onRetry={reload} />}
       <header className="landing-nav">
         <Link href="/" className="landing-brand" aria-label="BankInsight AI home">
           <span className="landing-brand-mark"><BarChart3 size={21} strokeWidth={2.5} /></span>
@@ -50,8 +54,8 @@ export default function LandingPage() {
             <div className="preview-greeting">Source status</div>
             <div className="preview-summary">Reports must be available and verified before figures are shown.</div>
             <div className="preview-metrics">
-              <div><span>Expected reports</span><b>{reports.length}</b><small>Across three banks</small></div>
-              <div><span>Verified report files</span><b>{processedCount}</b><small>Source PDFs required</small></div>
+              <div><span>Registered reports</span><b>{loading ? "…" : reports.length}</b><small>Across connected banks</small></div>
+              <div><span>Verified report files</span><b>{processedCount}</b><small>Only verified sources count</small></div>
             </div>
             <div className="preview-chart-heading"><b>Report register</b><span>Filename year</span></div>
             <div className="landing-report-preview">

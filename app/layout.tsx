@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { YearProvider } from "@/components/layout/year-context";
+import { FinancialDataProvider } from "@/components/layout/financial-data-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><YearProvider><DashboardShell>{children}</DashboardShell></YearProvider></body></html>;
+  return <html lang="en"><body><YearProvider><FinancialDataProvider><DashboardShell>{children}</DashboardShell></FinancialDataProvider></YearProvider></body></html>;
 }

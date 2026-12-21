@@ -10,38 +10,38 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { financialRepository } from "@/services/financial-repository";
 import { hasVerifiedSource, toDisplayValue } from "@/data/financial-calculations";
-import type { DisplayUnit, FinancialMetric } from "@/types";
+import type { AnnualReport, Bank, DisplayUnit, FinancialMetric, SourceReference } from "@/types";
 import { EmptyEvidence, SourceCitation } from "@/components/ui/financial-data";
 
 export function VerifiedTrendChart({
   metrics,
   metricCode,
   unit,
+  banks,
+  reports,
 }: {
   metrics: readonly FinancialMetric[];
   metricCode: string;
   unit: DisplayUnit;
+  banks: readonly Bank[];
+  reports: readonly AnnualReport[];
 }) {
-  const banks = financialRepository.listBanks();
-  const periods = financialRepository.listPeriods();
-  const reports = financialRepository.listReports();
-  const references = financialRepository.listSourceReferences();
+  const references: SourceReference[] = metrics.flatMap((metric) => metric.sourceReferences);
   const points = metrics.filter((metric) => metric.metricCode === metricCode
+    && !metric.isComparative
     && hasVerifiedSource(metric, reports, references)
-    && periods.some((period) => period.id === metric.periodId && period.verificationStatus === "verified"));
+    && metric.period?.verificationStatus === "verified");
 
   if (!points.length) return <EmptyEvidence title="Trend unavailable" description="No verified values with traceable sources match these filters." />;
 
   const rows = new Map<number, Record<string, string | number>>();
   for (const point of points) {
-    const period = periods.find((item) => item.id === point.periodId);
     const value = toDisplayValue(point, unit);
-    if (!period || value === null) continue;
-    const row = rows.get(period.filenameYear) ?? { year: String(period.filenameYear) };
+    if (value === null) continue;
+    const row = rows.get(point.filenameYear) ?? { year: String(point.filenameYear) };
     row[point.bankId] = value;
-    rows.set(period.filenameYear, row);
+    rows.set(point.filenameYear, row);
   }
   const data = [...rows.entries()].sort(([left], [right]) => left - right).map(([, row]) => row);
   if (!data.length) return <EmptyEvidence title="Unit conversion unavailable" description="These verified values cannot be displayed in the selected unit." />;

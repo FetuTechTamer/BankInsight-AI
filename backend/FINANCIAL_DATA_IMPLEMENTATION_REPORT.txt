@@ -1,0 +1,131 @@
+BankInsight-AI Financial Data Backend - Final Implementation Report
+
+Scope
+-----
+The Laravel/PostgreSQL registry and financial-data backend is implemented for
+the nine Awash, CBE, and Dashen annual reports. RAG and frontend integration
+were not implemented. The existing Next.js frontend was left untouched.
+
+Database and relationships
+--------------------------
+The existing schema was extended additively by migration
+2026_12_20_000008_extend_financial_data_schema.php. All migrations are applied.
+The existing records were preserved.
+
+Tables:
+- banks
+- annual_reports
+- financial_periods
+- financial_statements
+- financial_metrics
+- extracted_tables
+- source_references
+- document_chunks (available for future document/RAG work)
+
+Relationships:
+- A bank has annual reports, periods, statements, and metrics.
+- Each annual report belongs to a bank and has periods, statements, extracted
+  tables, metrics, and source references.
+- Financial statements and metrics belong to a report and financial period.
+- Metrics link to a financial statement, extracted source table, and source
+  references.
+- Source references retain report/page/locator/excerpt evidence and can link
+  to a statement or metric.
+
+Current PostgreSQL state
+------------------------
+- Banks: 3
+- Annual reports: 9
+- Stored financial periods: 27
+- Stored financial statements: 88
+- Extracted source tables preserved: 1,607
+- Stored financial metrics: 7,522
+- Stored source references: 7,538
+- Orphan metrics: 0
+- Duplicate metric source cells: 0
+
+The current source-based import plan contains 17 period identities, 63
+statements, and 5,789 normalized metric cells: 602 pending and 5,187 requiring
+review. Older imported cell/statement identities were not deleted; 1,733
+retained metrics are classified as unclassified and require review. The live
+database has 602 pending, 6,920 needs-review, and 0 verified metrics.
+Extraction completion is not treated as financial verification.
+
+Import behavior and correction
+------------------------------
+The reports:import-financial-data command defaults to dry-run. Applying uses a
+database transaction and is idempotent. The corrected import was applied and
+then replayed; the final replay inserted or updated zero records.
+
+The normalizer now prefers explicit table units over nearby narrative units,
+supports comparative fiscal-year labels such as 2022/23 FY, excludes growth
+percentage columns from financial-amount metrics, and gives non-interest
+income/expense distinct metric codes. Existing metrics are refreshed only
+when their raw source cell text still matches. Stale metric projections are
+retained and marked unclassified/needs-review rather than deleted.
+
+CBE 2024 PDF page 20 now uses the table's "(Mn. Birr)" unit and maps 2022/23
+to 2023 and 2023/24 to 2024. For example, 101,040 is stored as
+101,040,000,000 ETB. The source values and comparative labels are preserved,
+and the metrics remain needs-review rather than verified.
+
+Data gaps and blockers
+----------------------
+Four structured statement gaps remain:
+- Awash 2025: Statement of Cash Flows
+- Dashen 2023: Statement of Cash Flows
+- Dashen 2024: Statement of Changes in Equity
+- Dashen 2025: Statement of Changes in Equity
+
+All nine JSON reports omit financial_year, financial_year_label, and
+reporting_date metadata. These fields remain null; no missing facts were
+inferred. The source-based plan reports all nine JSON/PDF pairs and their page
+counts as readable and consistent.
+
+No imported metric is verified. Current data must not be presented as
+financially validated. Resolve the four structured statement gaps, missing
+metadata where available, and source-figure review before production use of
+financial answers or ratios. Unstructured statement excerpts and raw tables
+remain available with review status.
+
+API endpoints
+-------------
+- GET /api/v1/banks
+- GET /api/v1/banks/{bank}
+- GET /api/v1/reports
+- GET /api/v1/reports/{report}
+- GET /api/v1/financial-years
+- GET /api/v1/banks/{bank}/years/{year}/statements/{statementType}
+- GET /api/v1/banks/{bank}/years/{year}/metrics
+- GET /api/v1/banks/{bank}/years/{year}/metrics/{metricCode}/growth
+- GET /api/v1/banks/{bank}/metrics/comparative
+- GET /api/v1/metrics/{metric}/sources
+- GET /api/v1/dashboard/summary
+- GET /api/v1/banks/{bank}/years/{year}/indicators
+- GET /api/v1/verification
+
+Financial calculations
+----------------------
+Reusable services implement ROA, ROE, NIM, CAR, NPL ratio, liquidity ratio,
+efficiency ratio, and year-over-year growth. Average-balance formulas are used
+for ROA, ROE, and NIM. Calculations require appropriately scoped and uniquely
+selected normalized inputs; missing, ambiguous, mismatched-currency, or
+zero-denominator inputs return unavailable results with reasons. Results
+inherit the least verified input status.
+
+Verification and tests
+----------------------
+- Laravel tests: 16 passed, 80 assertions.
+- Pint formatting check: passed.
+- API route listing: 13 routes registered.
+- Migration status: all migrations applied.
+- Database integrity audit: 0 orphan metrics and 0 duplicate source cells.
+- Import idempotency: final repeated apply made zero writes.
+- Frontend/RAG: neither was implemented in this scope.
+
+Readiness
+---------
+The backend implementation and APIs are ready for RAG and frontend
+integration work. The financial data is not ready to be treated as verified
+production financial information until the listed statement and source-review
+gaps are resolved.

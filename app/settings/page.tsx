@@ -60,7 +60,7 @@ export default function SettingsPage() {
         <div className="about-callout"><ShieldCheck size={18} /><span><b>No fabricated financial values</b><small>Figures without a verified report, statement scope, original unit, and source reference are not shown or used in calculations.</small></span></div>
       </Panel>
       <button className="button button-primary save-button" onClick={save}>Save preferences</button>
-      <p className="footnote">Preferences are saved in local browser storage only. No account, server, or external service is connected.</p>
+      <p className="footnote">Preferences are saved in local browser storage only. Financial report data is read from the Laravel API.</p>
     </div>
   );
 }

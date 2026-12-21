@@ -3,7 +3,11 @@
 import { useState } from "react";
 import { Bot, Eraser, FileSearch, MessageCircle, Send, Sparkles, UserRound } from "lucide-react";
 import { PageIntro } from "@/components/ui/financial-data";
-import { answerFromLocalData, type AssistantAnswer } from "@/services/local-assistant";
+import { useFinancialYear } from "@/components/layout/year-context";
+import { useFinancialData } from "@/components/layout/financial-data-provider";
+import { ApiError } from "@/components/ui/api-state";
+import { apiMetricCode, fetchMetrics } from "@/services/financial-api";
+import { answerFromMetrics, parseAssistantQuery, type AssistantAnswer } from "@/services/local-assistant";
 
 type ChatMessage = { role: "user"; text: string } | { role: "assistant"; text: string; citations: AssistantAnswer["citations"] };
 type Conversation = { id: string; title: string; messages: ChatMessage[] };
@@ -16,15 +20,47 @@ const suggestions = [
 ];
 
 export default function AssistantPage() {
+  const { year } = useFinancialYear();
+  const { banks, reports } = useFinancialData();
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [input, setInput] = useState("");
+  const [sending, setSending] = useState(false);
+  const [apiError, setApiError] = useState<string | null>(null);
+  const [failedQuestion, setFailedQuestion] = useState("");
   const active = conversations.find((conversation) => conversation.id === activeId);
 
-  function send(question: string) {
+  async function send(question: string) {
     const trimmed = question.trim();
-    if (!trimmed) return;
-    const response = answerFromLocalData(trimmed);
+    if (!trimmed || sending) return;
+    const parsedQuery = parseAssistantQuery(trimmed, banks, year);
+    let response: AssistantAnswer;
+    if (!parsedQuery) {
+      response = {
+        text: "Name a registered bank and a supported metric so the local lookup can check the report API.",
+        citations: [],
+      };
+    } else {
+      setSending(true);
+      setApiError(null);
+      setFailedQuestion("");
+      try {
+        const metricGroups = await Promise.all(parsedQuery.years.map((reportYear) =>
+          fetchMetrics(parsedQuery.bank.id, reportYear, {
+            code: apiMetricCode(parsedQuery.metricCode),
+          })));
+        response = answerFromMetrics(parsedQuery, reports, metricGroups.flat());
+      } catch (cause) {
+        setApiError(cause instanceof Error ? cause.message : "Could not query the report API.");
+        setFailedQuestion(trimmed);
+        response = {
+          text: "The connected report API could not be reached. Please try again.",
+          citations: [],
+        };
+      } finally {
+        setSending(false);
+      }
+    }
     const userMessage: ChatMessage = { role: "user", text: trimmed };
     const assistantMessage: ChatMessage = { role: "assistant", text: response.text, citations: response.citations };
     if (active) {
@@ -46,8 +82,9 @@ export default function AssistantPage() {
 
   return (
     <div className="page-stack">
-      <PageIntro eyebrow="LOCAL DATA ASSISTANT" title="AI assistant" description="A frontend simulation that answers only from verified local report data and cites its evidence." action={<button className="button button-secondary" onClick={startConversation}><Eraser size={15} /> New conversation</button>} />
-      <div className="data-integrity-banner"><Sparkles size={17} /><span><b>Local evidence only</b> — no real AI or RAG service is connected. Missing report evidence produces an explicit insufficient-information response.</span></div>
+      <PageIntro eyebrow="LOCAL DATA DEMO" title="AI assistant" description="This page remains a local simulation; no RAG or AI service is connected." action={<button className="button button-secondary" onClick={startConversation}><Eraser size={15} /> New conversation</button>} />
+      <div className="data-integrity-banner"><Sparkles size={17} /><span><b>RAG postponed</b> — no AI requests are made. Current PostgreSQL metrics are not verified, so this demo returns an insufficient-evidence response.</span></div>
+      {apiError && <ApiError message={apiError} onRetry={() => { if (failedQuestion) void send(failedQuestion); }} />}
       <div className="assistant-layout">
         <aside className="assistant-history">
           <div className="history-title"><span>CONVERSATIONS</span><button aria-label="Start new conversation" onClick={startConversation}><MessageCircle size={15} /></button></div>
@@ -57,7 +94,7 @@ export default function AssistantPage() {
         <section className="chat-panel">
           <div className="chat-header"><span className="assistant-avatar"><Sparkles size={16} /></span><div><b>BankInsight local assistant</b><span><i /> Verified-data mode</span></div><span className="simulated-badge">LOCAL ONLY</span></div>
           <div className="chat-messages" aria-live="polite">
-            {!active?.messages.length && <div className="chat-welcome"><div className="welcome-icon"><Bot size={25} /></div><h3>Ask about bank report evidence</h3><p>Questions are checked against the local verified financial dataset. The report PDFs are not yet available, so financial answers will say when evidence is insufficient.</p><div className="suggestion-list">{suggestions.map((question) => <button key={question} onClick={() => send(question)}>{question}<Send size={13} /></button>)}</div></div>}
+            {!active?.messages.length && <div className="chat-welcome"><div className="welcome-icon"><Bot size={25} /></div><h3>Ask about bank report evidence</h3><p>Questions are checked directly against the Laravel API, and only verified values with source citations can be returned. This is a deterministic lookup, not RAG or AI.</p><div className="suggestion-list">{suggestions.map((question) => <button key={question} onClick={() => send(question)} disabled={sending}>{question}<Send size={13} /></button>)}</div></div>}
             {active?.messages.map((message, index) => <div key={`${active.id}-${index}`} className={`message-row ${message.role === "user" ? "message-user" : ""}`}>
               <span className={message.role === "user" ? "message-avatar user-message-avatar" : "message-avatar"}>{message.role === "user" ? <UserRound size={15} /> : <Sparkles size={15} />}</span>
               <div className="message-content"><div className="message-bubble">{message.text}</div>
@@ -66,9 +103,9 @@ export default function AssistantPage() {
             </div>)}
           </div>
           <form className="chat-composer" onSubmit={(event) => { event.preventDefault(); send(input); }}>
-            <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask a question about verified report data…" aria-label="Ask the financial assistant" />
-            <button type="submit" className="send-button" disabled={!input.trim()} aria-label="Send question"><Send size={17} /></button>
-            <div className="chat-disclaimer">Local simulation · No external AI calls</div>
+            <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask a question about verified report data…" aria-label="Ask the financial assistant" disabled={sending} />
+            <button type="submit" className="send-button" disabled={!input.trim() || sending} aria-label="Send question">{sending ? "…" : <Send size={17} />}</button>
+            <div className="chat-disclaimer">Live API lookup · No external AI calls</div>
           </form>
         </section>
       </div>

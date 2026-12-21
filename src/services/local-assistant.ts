@@ -1,5 +1,7 @@
-import { financialRepository } from "@/services/financial-repository";
 import { hasVerifiedSource } from "@/data/financial-calculations";
+import { financialRepository } from "@/services/financial-repository";
+import type { AnnualReport, Bank, FinancialMetric, FinancialYear } from "@/types";
+
 export interface AssistantCitation {
   reportName: string;
   filenameYear: number;
@@ -15,60 +17,76 @@ export interface AssistantAnswer {
   citations: AssistantCitation[];
 }
 
-const insufficient = "There is insufficient verified information in the local report data to answer that. No report figures or page citations are available yet.";
+export interface AssistantQuery {
+  bank: Bank;
+  metricCode: string;
+  years: FinancialYear[];
+}
 
-export function answerFromLocalData(question: string): AssistantAnswer {
+const insufficient = "There is insufficient verified information in the connected report data to answer that. No report figures or page citations are available yet.";
+
+export function parseAssistantQuery(
+  question: string,
+  banks: readonly Bank[],
+  defaultYear: FinancialYear,
+): AssistantQuery | null {
   const query = question.trim().toLowerCase();
-  if (!query) return { text: "Ask a question about a bank, reporting year, or financial statement.", citations: [] };
+  if (!query) return null;
 
-  const banks = financialRepository.listBanks();
-  const bank = banks.find((candidate) => query.includes(candidate.name.toLowerCase()) || query.includes(candidate.id));
-  const matchedDefinition = financialRepository.listMetricDefinitions().find((definition) =>
-    query.includes(definition.label.toLowerCase()) || query.includes(definition.code.replaceAll("-", " ")));
-  if (!bank || !matchedDefinition) return { text: insufficient, citations: [] };
+  const bank = banks.find((candidate) =>
+    query.includes(candidate.name.toLowerCase()) || query.includes(candidate.id));
+  const definition = financialRepository.listMetricDefinitions().find((item) =>
+    query.includes(item.label.toLowerCase()) || query.includes(item.code.replaceAll("-", " ")));
+  if (!bank || !definition) return null;
 
-  const reports = financialRepository.listReports({ bankId: bank.id });
-  const references = financialRepository.listSourceReferences();
-  const statements = financialRepository.listStatements({ bankId: bank.id });
-  const periods = financialRepository.listPeriods({ bankId: bank.id });
-  const requestedYears = [...new Set(query.match(/\b20(?:23|24|25)\b/g)?.map(Number) ?? [])];
-  const matchingMetrics = [...financialRepository.listMetrics({ bankId: bank.id, metricCode: matchedDefinition.code }),
-    ...financialRepository.listCalculatedMetrics().filter((metric) => metric.bankId === bank.id && metric.metricCode === matchedDefinition.code)]
-    .filter((metric) => hasVerifiedSource(metric, reports, references)
-      && (!requestedYears.length || requestedYears.includes(periods.find((period) => period.id === metric.periodId)?.filenameYear ?? -1)));
-  if (!matchingMetrics.length) return { text: insufficient, citations: [] };
+  const years = [...new Set(
+    query.match(/\b20(?:22|23|24|25)\b/g)?.map(Number) ?? [defaultYear],
+  )] as FinancialYear[];
 
-  const citations: AssistantCitation[] = [];
+  return { bank, metricCode: definition.code, years };
+}
+
+export function answerFromMetrics(
+  query: AssistantQuery,
+  reports: readonly AnnualReport[],
+  metrics: readonly FinancialMetric[],
+): AssistantAnswer {
+  const references = metrics.flatMap((metric) => metric.sourceReferences);
   const answers: string[] = [];
-  for (const metric of matchingMetrics) {
+  const citations: AssistantCitation[] = [];
+
+  for (const year of query.years) {
+    const candidates = metrics.filter((metric) => metric.bankId === query.bank.id
+      && metric.periodYear === year
+      && metric.filenameYear === year
+      && !metric.isComparative
+      && hasVerifiedSource(metric, reports, references));
+    if (candidates.length !== 1) continue;
+
+    const metric = candidates[0];
     const report = reports.find((candidate) => candidate.id === metric.reportId);
     if (!report) continue;
-    const period = periods.find((candidate) => candidate.id === metric.periodId);
-    const value = metric.originalValue !== null && metric.originalUnit
-      ? `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 }).format(metric.originalValue)} ${metric.originalUnit}`
+    const value = metric.originalValueText && metric.originalUnit
+      ? `${metric.originalValueText} ${metric.originalUnit}`
       : metric.normalizedUnit === "percent" && metric.normalizedValue !== null
         ? `${metric.normalizedValue.toFixed(2)}%`
         : null;
     if (!value) continue;
-    answers.push(`${metric.metricName}: ${value} (${period?.financialYearLabel ?? `filename year ${report.filenameYear}; actual financial-year label unavailable`})`);
-    for (const referenceId of metric.sourceReferenceIds) {
-      const reference = references.find((candidate) => candidate.id === referenceId);
-      if (!reference) continue;
-      const sourceReport = reports.find((candidate) => candidate.id === reference.reportId);
-      if (!sourceReport) continue;
-      const sourcePeriod = periods.find((candidate) => candidate.reportId === sourceReport.id);
-      const statement = statements.find((candidate) => candidate.id === reference.statementId);
+
+    answers.push(`${metric.metricName}: ${value} (${metric.period?.financialYearLabel ?? `filename year ${year}; financial-year label unavailable`})`);
+    for (const reference of metric.sourceReferences) {
       citations.push({
-        reportName: sourceReport.filename,
-        filenameYear: sourceReport.filenameYear,
-        financialYear: sourceReport.financialYear,
-        financialYearLabel: sourcePeriod?.financialYearLabel ?? `filename year ${sourceReport.filenameYear}; actual financial-year label unavailable`,
-        statementName: statement?.statementName ?? "Statement name unavailable",
+        reportName: report.filename,
+        filenameYear: report.filenameYear,
+        financialYear: metric.periodYear,
+        financialYearLabel: metric.period?.financialYearLabel ?? `filename year ${year}; financial-year label unavailable`,
+        statementName: metric.statementType,
         pdfPage: reference.pdfPage,
         printedPage: reference.printedPage,
       });
     }
   }
-  if (!citations.length || !answers.length) return { text: insufficient, citations: [] };
+
+  if (!answers.length || !citations.length) return { text: insufficient, citations: [] };
   return { text: answers.join("\n"), citations };
 }
