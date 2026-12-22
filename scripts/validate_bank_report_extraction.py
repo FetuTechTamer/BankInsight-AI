@@ -47,8 +47,7 @@ STATEMENTS = {
 }
 
 AMOUNT_PATTERN = re.compile(
-    r"(?<!\d)(?:\(?-?\d{1,3}(?:,\s*\d{3})+(?:\.\d+)?\)?|"
-    r"\(?-?\d{4,}(?:\.\d+)?\)?)(?!\d)"
+    r"(?<!\d)(?:\(?-?\d+(?:,\s*\d{3})*(?:\.\d+)?\)?)(?!\d)"
 )
 YEAR_PATTERN = re.compile(r"\b(?:19|20)\d{2}\b")
 KEY_LABELS = {

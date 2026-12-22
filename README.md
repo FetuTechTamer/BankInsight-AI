@@ -26,6 +26,7 @@ npm run dev
 ```bash
 npm run typecheck
 npm run test:financial
+npm run lint
 npm run build
 ```
 

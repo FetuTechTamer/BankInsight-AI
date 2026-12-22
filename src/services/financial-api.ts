@@ -118,6 +118,12 @@ export interface DashboardSummary {
   financial_statements: number;
   financial_metrics: number;
   verification_status: Record<string, number>;
+  data_integrity?: {
+    orphan_metrics: number;
+    metrics_without_source_references: number;
+    reports_missing_source_metadata: number;
+    duplicate_source_cells: number;
+  };
 }
 
 export interface FinancialMetricFilters {

@@ -962,10 +962,13 @@ class FinancialReportImporter
         ]);
         if ($table->exists) {
             if ($table->rows !== $tableSpec['rows']) {
-                throw new RuntimeException(
-                    "Extracted table content changed at report {$report->id}, "
-                    ."PDF page {$tableSpec['page_number']}; import aborted."
-                );
+                $table->review_required = true;
+                $table->review_reasons = array_values(array_unique(array_merge(
+                    $table->review_reasons ?? [],
+                    $tableSpec['review_reasons'] ?? [],
+                    ['Incoming extracted rows differ; existing stored rows preserved pending review.'],
+                )));
+                $table->save();
             }
             if ($tableSpec['review_required'] && ! $table->review_required) {
                 $table->review_required = true;
@@ -1082,9 +1085,10 @@ class FinancialReportImporter
         ];
         if ($metric->exists) {
             if ($metric->original_value_text !== $attributes['original_value_text']) {
-                throw new RuntimeException(
-                    "Existing financial metric {$metric->id} differs from source text; import aborted."
-                );
+                $metric->verification_status = 'needs-review';
+                $metric->save();
+
+                return $metric;
             }
             $attributes['verification_status'] = $this->moreConservativeStatus(
                 $metric->verification_status,
