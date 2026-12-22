@@ -9,6 +9,7 @@ use App\Models\AnnualReport;
 use App\Services\FinancialData\FinancialDataQueryService;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 
 class AnnualReportController extends Controller
 {
@@ -38,18 +39,34 @@ class AnnualReportController extends Controller
     {
         $path = $this->resolvePdfPath($report);
 
-        return response()->file($path, [
-            'Content-Type' => 'application/pdf',
-        ]);
+        $response = new BinaryFileResponse($path);
+
+        $response->headers->set('Content-Type', 'application/pdf');
+        $response->headers->set('X-Content-Type-Options', 'nosniff');
+
+        $response->setContentDisposition(
+            ResponseHeaderBag::DISPOSITION_INLINE,
+            basename($report->filename)
+        );
+
+        return $response;
     }
 
     public function downloadPdf(AnnualReport $report): BinaryFileResponse
     {
-        return response()->download(
-            $this->resolvePdfPath($report),
-            basename($report->filename),
-            ['Content-Type' => 'application/pdf']
+        $path = $this->resolvePdfPath($report);
+
+        $response = new BinaryFileResponse($path);
+
+        $response->headers->set('Content-Type', 'application/pdf');
+        $response->headers->set('X-Content-Type-Options', 'nosniff');
+
+        $response->setContentDisposition(
+            ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+            basename($report->filename)
         );
+
+        return $response;
     }
 
     private function resolvePdfPath(AnnualReport $report): string
@@ -66,7 +83,11 @@ class AnnualReportController extends Controller
 
         $directory = realpath(base_path('../data/source-reports'));
 
-        abort_unless($directory !== false, 404, 'PDF directory not found.');
+        abort_unless(
+            $directory !== false,
+            404,
+            'PDF directory not found.'
+        );
 
         $path = realpath($directory . DIRECTORY_SEPARATOR . $filename);
 
