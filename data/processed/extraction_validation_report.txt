@@ -1,509 +1,376 @@
-BankInsight-AI PDF extraction validation
+BankInsight-AI statement-specific PDF validation
 
 REPORT: Awash_2023
   JSON syntax: PASS
   Bank/year: PASS (Awash Bank 2023)
   Page count: PASS (JSON 182, PDF 182, page objects 182)
-  Financial Position: text PASS [55, 61, 69, 73, 80, 81, 86, 88, 89, 92, 102, 103, 104, 105, 111, 112, 116, 121, 132, 136, 139]; structured table PASS [55, 88, 92, 102, 104, 132]
-  Profit or Loss: text PASS [52, 54, 55, 58, 60, 61, 64, 70, 74, 75, 76, 79, 125, 132, 138]; structured table PASS [54, 55, 60, 64, 75, 132]
-  Comprehensive Income: text PASS [52, 54, 55, 56, 57, 58, 60, 62, 65, 78, 117, 119, 125, 134, 138]; structured table PASS [54, 55, 60]
-  Cash Flows: text PASS [57, 121]; structured table PASS [57]
-  Changes in Equity: text PASS [56, 57, 61]; structured table PASS [56, 57]
-  PDF figure comparison (unique numeric tokens):
-    p54: 52/52 (100%)
-    p55: 30/101 (30%)
-    p56: 64/65 (98%)
-    p57: 31/97 (32%)
-    p88: 24/24 (100%)
-    p92: 18/24 (75%)
-    p102: 23/31 (74%)
-    p104: 23/33 (70%)
-    p132: 6/12 (50%)
-  Tables: 142
-    7:1 3x4 3 cells (pdfplumber); 7:2 4x4 1 cells (pdfplumber); 7:3 3x1 0 cells (pdfplumber); 29:1 7x6 39 cells (pdfplumber); 30:1 11x5 51 cells (pdfplumber); 31:1 5x3 0 cells (pdfplumber); 32:1 3x1 2 cells (pdfplumber); 32:2 3x1 2 cells (pdfplumber); 32:3 6x7 38 cells (pdfplumber); 33:1 4x4 12 cells (pdfplumber); 33:2 8x5 37 cells (pdfplumber); 36:1 2x1 2 cells (pdfplumber); 37:1 2x2 1 cells (pdfplumber); 38:1 2x1 0 cells (pdfplumber); 38:2 2x1 0 cells (pdfplumber); 44:1 5x2 3 cells (pdfplumber); 45:1 5x1 3 cells (pdfplumber); 54:1 46x3 83 cells (camelot_stream); 55:1 34x6 114 cells (camelot_stream); 56:1 56x10 343 cells (camelot_stream); 57:1 27x4 81 cells (camelot_stream); 60:1 42x2 43 cells (camelot_stream); 64:1 38x2 39 cells (camelot_stream); 75:1 37x2 38 cells (camelot_stream); 88:1 36x2 50 cells (camelot_stream); 91:1 9x4 28 cells (pdfplumber); 91:2 9x4 28 cells (pdfplumber); 92:1 9x5 37 cells (pdfplumber); 92:2 9x5 37 cells (pdfplumber); 93:1 7x4 19 cells (pdfplumber); 93:2 6x4 19 cells (pdfplumber); 99:1 5x7 30 cells (pdfplumber); 99:2 6x4 24 cells (pdfplumber); 100:1 6x4 20 cells (pdfplumber); 100:2 6x4 20 cells (pdfplumber); 102:1 11x4 37 cells (pdfplumber); 103:1 22x4 74 cells (pdfplumber); 104:1 11x5 47 cells (pdfplumber); 104:2 6x5 24 cells (pdfplumber); 105:1 6x4 17 cells (pdfplumber); 132:1 31x2 32 cells (camelot_stream); 143:1 11x11 121 cells (pdfplumber); 144:1 1x3 3 cells (pdfplumber); 144:2 1x3 3 cells (pdfplumber); 144:3 1x3 3 cells (pdfplumber); 144:4 36x3 108 cells (pdfplumber); 144:5 38x3 114 cells (pdfplumber); 144:6 31x3 93 cells (pdfplumber); 145:1 1x3 3 cells (pdfplumber); 145:2 1x3 3 cells (pdfplumber); 145:3 1x3 3 cells (pdfplumber); 145:4 37x3 111 cells (pdfplumber); 145:5 39x3 117 cells (pdfplumber); 145:6 29x3 87 cells (pdfplumber); 146:1 1x3 3 cells (pdfplumber); 146:2 1x3 3 cells (pdfplumber); 146:3 1x3 3 cells (pdfplumber); 146:4 35x3 105 cells (pdfplumber); 146:5 33x3 99 cells (pdfplumber); 146:6 32x3 96 cells (pdfplumber); 147:1 1x3 3 cells (pdfplumber); 147:2 1x3 3 cells (pdfplumber); 147:3 1x3 3 cells (pdfplumber); 147:4 32x3 96 cells (pdfplumber); 147:5 22x3 66 cells (pdfplumber); 147:6 39x3 117 cells (pdfplumber); 147:7 1x3 3 cells (pdfplumber); 147:8 10x3 30 cells (pdfplumber); 148:1 1x3 3 cells (pdfplumber); 148:2 1x3 3 cells (pdfplumber); 148:3 1x3 3 cells (pdfplumber); 148:4 41x3 123 cells (pdfplumber); 148:5 10x3 30 cells (pdfplumber); 148:6 39x3 117 cells (pdfplumber); 148:7 1x3 3 cells (pdfplumber); 148:8 26x3 78 cells (pdfplumber); 149:1 1x3 3 cells (pdfplumber); 149:2 1x3 3 cells (pdfplumber); 149:3 1x3 3 cells (pdfplumber); 149:4 33x3 99 cells (pdfplumber); 149:5 16x3 48 cells (pdfplumber); 149:6 33x3 99 cells (pdfplumber); 149:7 1x3 3 cells (pdfplumber); 149:8 13x3 39 cells (pdfplumber); 149:9 1x3 3 cells (pdfplumber); 149:10 4x3 12 cells (pdfplumber); 150:1 1x3 3 cells (pdfplumber); 150:2 1x3 3 cells (pdfplumber); 150:3 1x3 3 cells (pdfplumber); 150:4 13x3 39 cells (pdfplumber); 150:5 42x3 126 cells (pdfplumber); 150:6 34x3 102 cells (pdfplumber); 150:7 1x3 3 cells (pdfplumber); 150:8 23x3 69 cells (pdfplumber); 150:9 1x3 3 cells (pdfplumber); 150:10 6x3 18 cells (pdfplumber); 151:1 1x3 3 cells (pdfplumber); 151:2 1x3 3 cells (pdfplumber); 151:3 1x3 3 cells (pdfplumber); 151:4 46x3 138 cells (pdfplumber); 151:5 32x3 96 cells (pdfplumber); 151:6 38x3 114 cells (pdfplumber); 151:7 1x3 3 cells (pdfplumber); 151:8 9x3 27 cells (pdfplumber); 152:1 34x5 122 cells (pdfplumber); 153:1 36x5 126 cells (pdfplumber); 154:1 20x5 69 cells (pdfplumber); 154:2 14x5 47 cells (pdfplumber); 155:1 33x5 117 cells (pdfplumber); 156:1 33x5 114 cells (pdfplumber); 157:1 25x5 90 cells (pdfplumber); 157:2 5x5 21 cells (pdfplumber); 158:1 35x5 120 cells (pdfplumber); 159:1 33x5 114 cells (pdfplumber); 160:1 24x5 66 cells (pdfplumber); 160:2 10x5 41 cells (pdfplumber); 161:1 38x5 152 cells (pdfplumber); 162:1 36x5 144 cells (pdfplumber); 163:1 12x5 47 cells (pdfplumber); 163:2 21x5 72 cells (pdfplumber); 164:1 41x5 132 cells (pdfplumber); 165:1 22x5 70 cells (pdfplumber); 165:2 16x5 50 cells (pdfplumber); 166:1 29x5 90 cells (pdfplumber); 166:2 6x5 25 cells (pdfplumber); 167:1 36x5 144 cells (pdfplumber); 168:1 11x5 44 cells (pdfplumber); 168:2 16x5 61 cells (pdfplumber); 169:1 38x5 132 cells (pdfplumber); 170:1 29x5 86 cells (pdfplumber); 170:2 8x5 29 cells (pdfplumber); 171:1 42x5 141 cells (pdfplumber); 172:1 28x5 91 cells (pdfplumber); 172:2 10x5 35 cells (pdfplumber); 173:1 40x5 127 cells (pdfplumber); 174:1 3x5 10 cells (pdfplumber); 174:2 35x5 120 cells (pdfplumber); 175:1 26x5 84 cells (pdfplumber); 175:2 9x5 32 cells (pdfplumber); 176:1 37x5 121 cells (pdfplumber); 177:1 43x4 85 cells (pdfplumber); 178:1 15x5 41 cells (pdfplumber)
-  Table review flags: YES
-  Overall: FAIL
-    ISSUE: p54 table 1 has suspected collapsed statement columns
-    ISSUE: review required at p55 table 1: low_camelot_parsing_accuracy, duplicate_text_layer_rows_removed
-    ISSUE: review required at p56 table 1: low_camelot_parsing_accuracy
-    ISSUE: p60 table 1 has suspected collapsed statement columns
-    ISSUE: p64 table 1 has suspected collapsed statement columns
-    ISSUE: review required at p64 table 1: low_camelot_parsing_accuracy
-    ISSUE: p75 table 1 has suspected collapsed statement columns
-    ISSUE: p88 table 1 has suspected collapsed statement columns
-    ISSUE: p132 table 1 has suspected collapsed statement columns
-    ISSUE: p55 figure coverage below 95% (30/101)
-    ISSUE: p57 figure coverage below 95% (31/97)
-    ISSUE: p92 figure coverage below 95% (18/24)
-    ISSUE: p102 figure coverage below 95% (23/31)
-    ISSUE: p104 figure coverage below 95% (23/33)
-    ISSUE: p132 figure coverage below 95% (6/12)
-    ISSUE: malformed/empty tables: p7 table 3, p31 table 1, p38 table 1, p38 table 2
-    ISSUE: duplicate rows: p56 table 1, p88 table 1, p99 table 2, p132 table 1
+  Financial Position: PDF title not confidently located; JSON text candidates [55, 61, 69, 72, 73, 76, 80, 81, 86, 88, 89, 92, 102, 103, 104, 105, 111, 112, 116, 121, 132, 136, 139]
+    Statement status: REVIEW
+    REVIEW: no unambiguous source statement page found in first 80 PDF pages
+    REVIEW: title-like text was found in notes on PDF pages [69, 76, 78, 80]
+  Profit or Loss: PDF p[52, 54]; JSON tables p54:t1 46x3
+    Labeled financial rows: 26/32
+    Reporting periods: 2023 and 2022
+    PDF-matched key figures: Profit before tax, Profit after tax
+    Statement status: PASS
+    Excluded note-page title matches: p61, p64, p70, p75, p78
+  Comprehensive Income: PDF p[52, 54]; JSON tables p54:t1 46x3
+    Labeled financial rows: 26/32
+    Reporting periods: 2023 and 2022
+    PDF-matched key figures: Total comprehensive income
+    Statement status: PASS
+  Cash Flows: PDF title not confidently located; JSON text candidates [57, 121]
+    Statement status: REVIEW
+    REVIEW: no unambiguous source statement page found in first 80 PDF pages
+  Changes in Equity: PDF p[56]; JSON tables p56:t1 56x10
+    Labeled financial rows: 30/32
+    Reporting periods: 2023 and 2022
+    PDF-matched key figures: Year-end equity balance
+    Statement status: REVIEW
+    REVIEW: table amount(s) not found on the matched PDF statement page: 20
+    REVIEW: extractor review flags: p56 table 1: low_camelot_parsing_accuracy
+    Excluded note-page title matches: p61
+  Legacy page-wide warnings: 0 figure-coverage and 0 duplicate-row warning group(s) excluded from status; they were not specific to a statement table.
+  Overall: REVIEW
+  Normalization readiness: NOT READY
 
 REPORT: Awash_2024
   JSON syntax: PASS
   Bank/year: PASS (Awash Bank 2024)
   Page count: PASS (JSON 192, PDF 192, page objects 192)
-  Financial Position: text PASS [59, 62, 73, 83, 85, 86, 88, 91, 93, 94, 97, 107, 108, 109, 111, 116, 117, 121, 122, 126, 138, 142, 144, 145]; structured table PASS [59, 93, 97, 107, 108, 109, 138]
-  Profit or Loss: text PASS [56, 58, 62, 66, 68, 74, 78, 79, 81, 83, 84, 130, 138, 144]; structured table PASS [58, 68, 79, 84, 138]
-  Comprehensive Income: text PASS [56, 58, 60, 62, 66, 69, 83, 122, 124, 130, 140, 144]; structured table PASS [58]
-  Cash Flows: text PASS [61, 62, 126]; structured table PASS [61]
-  Changes in Equity: text PASS [60, 62, 66]; structured table PASS [60]
-  PDF figure comparison (unique numeric tokens):
-    p58: 52/52 (100%)
-    p59: 25/50 (50%)
-    p60: 63/63 (100%)
-    p61: 32/38 (84%)
-    p93: 24/24 (100%)
-    p97: 24/25 (96%)
-    p107: 30/30 (100%)
-    p108: 52/52 (100%)
-    p109: 36/36 (100%)
-    p138: 6/14 (43%)
-  Tables: 187
-    1:1 9x5 3 cells (pdfplumber); 2:1 2x2 1 cells (pdfplumber); 4:1 3x1 0 cells (pdfplumber); 7:1 2x4 3 cells (pdfplumber); 7:2 3x1 0 cells (pdfplumber); 7:3 11x7 11 cells (pdfplumber); 7:4 3x1 3 cells (pdfplumber); 31:1 10x9 54 cells (pdfplumber); 31:2 1x2 2 cells (pdfplumber); 31:3 14x7 85 cells (pdfplumber); 34:1 13x9 57 cells (pdfplumber); 34:2 5x6 22 cells (pdfplumber); 34:3 1x3 3 cells (pdfplumber); 35:1 5x9 20 cells (pdfplumber); 39:1 1x2 1 cells (pdfplumber); 39:2 5x4 3 cells (pdfplumber); 40:1 1x3 1 cells (pdfplumber); 40:2 4x4 2 cells (pdfplumber); 46:1 10x1 10 cells (pdfplumber); 46:2 8x1 8 cells (pdfplumber); 47:1 2x2 2 cells (pdfplumber); 47:2 8x1 8 cells (pdfplumber); 47:3 10x1 10 cells (pdfplumber); 47:4 7x1 7 cells (pdfplumber); 51:1 4x2 0 cells (pdfplumber); 58:1 43x5 106 cells (camelot_stream); 59:1 35x4 118 cells (camelot_stream); 60:1 54x10 326 cells (camelot_stream); 61:1 27x4 82 cells (camelot_stream); 68:1 37x2 38 cells (camelot_stream); 79:1 36x2 39 cells (camelot_stream); 84:1 30x3 42 cells (camelot_stream); 93:1 38x1 38 cells (camelot_stream); 96:1 9x5 36 cells (pdfplumber); 96:2 9x5 36 cells (pdfplumber); 97:1 9x5 37 cells (pdfplumber); 97:2 9x5 37 cells (pdfplumber); 98:1 7x5 25 cells (pdfplumber); 98:2 6x5 25 cells (pdfplumber); 104:1 5x7 30 cells (pdfplumber); 104:2 4x4 16 cells (pdfplumber); 105:1 6x4 20 cells (pdfplumber); 105:2 6x4 20 cells (pdfplumber); 107:1 11x5 47 cells (pdfplumber); 108:1 22x5 94 cells (pdfplumber); 109:1 11x5 47 cells (pdfplumber); 109:2 6x5 24 cells (pdfplumber); 110:1 6x5 22 cells (pdfplumber); 138:1 31x8 67 cells (camelot_stream); 149:1 11x11 121 cells (pdfplumber); 150:1 1x3 3 cells (pdfplumber); 150:2 1x3 3 cells (pdfplumber); 150:3 1x3 3 cells (pdfplumber); 150:4 38x3 114 cells (pdfplumber); 150:5 41x3 123 cells (pdfplumber); 150:6 40x3 120 cells (pdfplumber); 151:1 1x3 3 cells (pdfplumber); 151:2 1x3 3 cells (pdfplumber); 151:3 1x3 3 cells (pdfplumber); 151:4 38x3 114 cells (pdfplumber); 151:5 38x3 114 cells (pdfplumber); 151:6 39x3 117 cells (pdfplumber); 152:1 1x3 3 cells (pdfplumber); 152:2 1x3 3 cells (pdfplumber); 152:3 1x3 3 cells (pdfplumber); 152:4 35x3 105 cells (pdfplumber); 152:5 36x3 108 cells (pdfplumber); 152:6 28x3 84 cells (pdfplumber); 153:1 1x3 3 cells (pdfplumber); 153:2 1x3 3 cells (pdfplumber); 153:3 1x3 3 cells (pdfplumber); 153:4 40x3 120 cells (pdfplumber); 153:5 36x3 108 cells (pdfplumber); 153:6 37x3 111 cells (pdfplumber); 154:1 1x3 3 cells (pdfplumber); 154:2 1x3 3 cells (pdfplumber); 154:3 1x3 3 cells (pdfplumber); 154:4 41x3 123 cells (pdfplumber); 154:5 38x3 114 cells (pdfplumber); 154:6 7x3 21 cells (pdfplumber); 154:7 1x3 3 cells (pdfplumber); 154:8 27x3 81 cells (pdfplumber); 155:1 1x3 3 cells (pdfplumber); 155:2 1x3 3 cells (pdfplumber); 155:3 1x3 3 cells (pdfplumber); 155:4 39x3 117 cells (pdfplumber); 155:5 40x3 120 cells (pdfplumber); 155:6 10x3 30 cells (pdfplumber); 155:7 1x3 3 cells (pdfplumber); 155:8 23x3 69 cells (pdfplumber); 156:1 1x3 3 cells (pdfplumber); 156:2 1x3 3 cells (pdfplumber); 156:3 1x3 3 cells (pdfplumber); 156:4 40x3 120 cells (pdfplumber); 156:5 38x3 114 cells (pdfplumber); 156:6 26x3 78 cells (pdfplumber); 156:7 1x3 3 cells (pdfplumber); 156:8 11x3 33 cells (pdfplumber); 157:1 1x3 3 cells (pdfplumber); 157:2 1x3 3 cells (pdfplumber); 157:3 1x3 3 cells (pdfplumber); 157:4 30x3 90 cells (pdfplumber); 157:5 38x3 114 cells (pdfplumber); 157:6 30x3 90 cells (pdfplumber); 157:7 1x3 3 cells (pdfplumber); 157:8 7x3 21 cells (pdfplumber); 157:9 1x3 3 cells (pdfplumber); 157:10 5x3 15 cells (pdfplumber); 158:1 1x3 3 cells (pdfplumber); 158:2 1x3 3 cells (pdfplumber); 158:3 1x3 3 cells (pdfplumber); 158:4 18x3 54 cells (pdfplumber); 158:5 13x3 37 cells (pdfplumber); 158:6 36x3 108 cells (pdfplumber); 158:7 1x3 3 cells (pdfplumber); 158:8 25x3 75 cells (pdfplumber); 158:9 1x3 3 cells (pdfplumber); 158:10 21x3 63 cells (pdfplumber); 159:1 1x3 3 cells (pdfplumber); 159:2 1x3 3 cells (pdfplumber); 159:3 1x3 3 cells (pdfplumber); 159:4 39x3 117 cells (pdfplumber); 159:5 12x3 36 cells (pdfplumber); 159:6 39x3 117 cells (pdfplumber); 159:7 1x3 3 cells (pdfplumber); 159:8 26x3 78 cells (pdfplumber); 160:1 1x3 3 cells (pdfplumber); 160:2 1x3 3 cells (pdfplumber); 160:3 1x3 3 cells (pdfplumber); 160:4 40x3 120 cells (pdfplumber); 160:5 18x3 54 cells (pdfplumber); 160:6 42x3 126 cells (pdfplumber); 160:7 1x3 3 cells (pdfplumber); 160:8 20x3 60 cells (pdfplumber); 161:1 38x4 115 cells (pdfplumber); 162:1 41x4 121 cells (pdfplumber); 163:1 13x4 39 cells (pdfplumber); 163:2 25x4 74 cells (pdfplumber); 164:1 41x4 123 cells (pdfplumber); 165:1 38x4 114 cells (pdfplumber); 166:1 37x4 112 cells (pdfplumber); 167:1 42x4 126 cells (pdfplumber); 168:1 26x4 78 cells (pdfplumber); 168:2 10x4 31 cells (pdfplumber); 169:1 41x4 122 cells (pdfplumber); 170:1 39x4 117 cells (pdfplumber); 171:1 5x4 15 cells (pdfplumber); 171:2 32x4 97 cells (pdfplumber); 172:1 42x4 126 cells (pdfplumber); 173:1 15x4 45 cells (pdfplumber); 173:2 21x4 63 cells (pdfplumber); 174:1 22x4 66 cells (pdfplumber); 174:2 12x4 37 cells (pdfplumber); 175:1 37x4 110 cells (pdfplumber); 176:1 20x4 60 cells (pdfplumber); 176:2 13x4 40 cells (pdfplumber); 177:1 42x4 126 cells (pdfplumber); 178:1 11x4 33 cells (pdfplumber); 178:2 25x4 76 cells (pdfplumber); 179:1 42x4 124 cells (pdfplumber); 180:1 19x4 57 cells (pdfplumber); 180:2 17x4 51 cells (pdfplumber); 181:1 37x4 110 cells (pdfplumber); 182:1 38x4 115 cells (pdfplumber); 183:1 23x4 68 cells (pdfplumber); 183:2 13x4 40 cells (pdfplumber); 184:1 34x4 102 cells (pdfplumber); 185:1 3x5 11 cells (pdfplumber); 185:2 3x5 12 cells (pdfplumber); 185:3 9x5 27 cells (pdfplumber); 185:4 4x5 16 cells (pdfplumber); 186:1 8x5 26 cells (pdfplumber); 186:2 12x5 42 cells (pdfplumber); 186:3 2x5 8 cells (pdfplumber); 187:1 7x5 20 cells (pdfplumber); 187:2 8x5 23 cells (pdfplumber); 187:3 5x5 17 cells (pdfplumber); 188:1 2x1 2 cells (pdfplumber); 188:2 2x5 7 cells (pdfplumber); 188:3 4x5 10 cells (pdfplumber); 188:4 4x5 10 cells (pdfplumber); 188:5 3x5 9 cells (pdfplumber); 188:6 3x5 8 cells (pdfplumber); 188:7 3x5 8 cells (pdfplumber); 188:8 3x5 8 cells (pdfplumber); 188:9 3x5 8 cells (pdfplumber); 191:1 2x2 1 cells (pdfplumber)
-  Table review flags: YES
-  Overall: FAIL
-    ISSUE: p58 table 1 has suspected collapsed statement columns
-    ISSUE: review required at p58 table 1: low_camelot_parsing_accuracy
-    ISSUE: review required at p60 table 1: low_camelot_parsing_accuracy
-    ISSUE: p68 table 1 has suspected collapsed statement columns
-    ISSUE: review required at p68 table 1: low_camelot_parsing_accuracy
-    ISSUE: p79 table 1 has suspected collapsed statement columns
-    ISSUE: p84 table 1 has suspected collapsed statement columns
-    ISSUE: review required at p84 table 1: low_camelot_parsing_accuracy
-    ISSUE: p93 table 1 has suspected collapsed statement columns
-    ISSUE: p138 table 1 has suspected collapsed statement columns
-    ISSUE: review required at p138 table 1: low_camelot_parsing_accuracy, duplicate_text_layer_rows_removed
-    ISSUE: p59 figure coverage below 95% (25/50)
-    ISSUE: p61 figure coverage below 95% (32/38)
-    ISSUE: p138 figure coverage below 95% (6/14)
-    ISSUE: malformed/empty tables: p4 table 1, p7 table 2, p51 table 1
-    ISSUE: duplicate rows: p1 table 1, p60 table 1, p93 table 1, p108 table 1, p138 table 1
+  Financial Position: PDF p[59]; JSON tables p59:t1 35x4
+    Labeled financial rows: 30/30
+    Reporting periods: 2024 and 2023
+    PDF-matched key figures: Total assets, Total liabilities, Total equity
+    Statement status: PASS
+    Excluded note-page title matches: p73
+  Profit or Loss: PDF p[58]; JSON tables p58:t1 43x5
+    Labeled financial rows: 28/31
+    Reporting periods: 2024 and 2023
+    PDF-matched key figures: Profit before tax, Profit after tax
+    Statement status: REVIEW
+    REVIEW: extractor review flags: p58 table 1: low_camelot_parsing_accuracy
+    Excluded note-page title matches: p77, p79
+  Comprehensive Income: PDF p[58]; JSON tables p58:t1 43x5
+    Labeled financial rows: 28/31
+    Reporting periods: 2024 and 2023
+    PDF-matched key figures: Total comprehensive income
+    Statement status: REVIEW
+    REVIEW: extractor review flags: p58 table 1: low_camelot_parsing_accuracy
+  Cash Flows: PDF p[61]; JSON tables p61:t1 27x4
+    Labeled financial rows: 22/23
+    Reporting periods: 2024 and 2023
+    PDF-matched key figures: Cash at end of year
+    Statement status: PASS
+  Changes in Equity: PDF p[60]; JSON tables p60:t1 54x10
+    Labeled financial rows: 31/33
+    Reporting periods: 2024 and 2023
+    PDF-matched key figures: Year-end equity balance
+    Statement status: REVIEW
+    REVIEW: extractor review flags: p60 table 1: low_camelot_parsing_accuracy
+  Legacy page-wide warnings: 0 figure-coverage and 0 duplicate-row warning group(s) excluded from status; they were not specific to a statement table.
+  Overall: REVIEW
+  Normalization readiness: NOT READY
 
 REPORT: Awash_2025
   JSON syntax: PASS
   Bank/year: PASS (Awash Bank 2025)
   Page count: PASS (JSON 210, PDF 210, page objects 210)
-  Financial Position: text PASS [68, 71, 82, 91, 93, 94, 96, 99, 101, 102, 105, 118, 119, 121, 126, 127, 131, 132, 133, 136, 149, 153, 155, 156]; structured table PASS [68, 82, 105, 119, 149]
-  Profit or Loss: text PASS [65, 67, 71, 74, 75, 76, 77, 82, 86, 87, 89, 91, 92, 141, 149, 155]; structured table PASS [67, 87, 92, 149]
-  Comprehensive Income: text PASS [65, 67, 69, 71, 75, 77, 78, 91, 132, 134, 141, 151, 155]; structured table PASS [67, 141]
-  Cash Flows: text PASS [71, 136]; structured table FAIL -
-  Changes in Equity: text PASS [69, 71, 74, 75]; structured table PASS [69]
-  PDF figure comparison (unique numeric tokens):
-    p67: 52/52 (100%)
-    p68: 29/53 (55%)
-    p69: 69/69 (100%)
-    p105: 21/22 (95%)
-    p119: 40/90 (44%)
-    p141: 29/34 (85%)
-    p149: 6/14 (43%)
-  Tables: 214
-    2:1 11x11 1 cells (pdfplumber); 2:2 1x2 0 cells (pdfplumber); 2:3 1x3 0 cells (pdfplumber); 2:4 6x5 0 cells (pdfplumber); 2:5 1x2 0 cells (pdfplumber); 7:1 3x3 0 cells (pdfplumber); 7:2 3x1 0 cells (pdfplumber); 7:3 2x1 1 cells (pdfplumber); 7:4 17x10 16 cells (pdfplumber); 7:5 3x1 2 cells (pdfplumber); 7:6 2x2 0 cells (pdfplumber); 7:7 2x1 1 cells (pdfplumber); 8:1 1x2 0 cells (pdfplumber); 23:1 1x2 0 cells (pdfplumber); 32:1 7x7 45 cells (pdfplumber); 33:1 13x7 87 cells (pdfplumber); 35:1 1x3 1 cells (pdfplumber); 36:1 6x5 27 cells (pdfplumber); 37:1 8x6 37 cells (pdfplumber); 37:2 2x1 2 cells (pdfplumber); 38:1 7x6 36 cells (pdfplumber); 67:1 49x3 87 cells (camelot_stream); 68:1 35x4 118 cells (camelot_stream); 69:1 58x10 360 cells (camelot_stream); 82:1 45x2 46 cells (camelot_stream); 87:1 35x2 38 cells (camelot_stream); 92:1 29x3 36 cells (camelot_stream); 104:1 8x5 34 cells (pdfplumber); 104:2 8x5 35 cells (pdfplumber); 105:1 9x5 40 cells (pdfplumber); 105:2 9x5 37 cells (pdfplumber); 106:1 7x5 25 cells (pdfplumber); 106:2 6x5 25 cells (pdfplumber); 112:1 5x3 14 cells (pdfplumber); 113:1 29x4 116 cells (pdfplumber); 114:1 37x4 147 cells (pdfplumber); 115:1 6x4 20 cells (pdfplumber); 115:2 6x4 20 cells (pdfplumber); 117:1 11x5 47 cells (pdfplumber); 118:1 22x5 94 cells (pdfplumber); 119:1 11x5 47 cells (pdfplumber); 119:2 6x5 23 cells (pdfplumber); 120:1 6x5 22 cells (pdfplumber); 141:1 33x2 58 cells (camelot_stream); 149:1 30x1 30 cells (camelot_stream); 160:1 12x11 121 cells (pdfplumber); 161:1 1x3 3 cells (pdfplumber); 161:2 1x3 3 cells (pdfplumber); 161:3 1x3 3 cells (pdfplumber); 161:4 25x3 75 cells (pdfplumber); 161:5 23x3 69 cells (pdfplumber); 161:6 25x3 75 cells (pdfplumber); 162:1 1x3 3 cells (pdfplumber); 162:2 1x3 3 cells (pdfplumber); 162:3 1x3 3 cells (pdfplumber); 162:4 27x3 81 cells (pdfplumber); 162:5 26x3 77 cells (pdfplumber); 162:6 29x3 86 cells (pdfplumber); 163:1 1x3 3 cells (pdfplumber); 163:2 1x3 3 cells (pdfplumber); 163:3 1x3 3 cells (pdfplumber); 163:4 26x3 78 cells (pdfplumber); 163:5 28x3 81 cells (pdfplumber); 163:6 25x3 75 cells (pdfplumber); 164:1 1x3 3 cells (pdfplumber); 164:2 1x3 3 cells (pdfplumber); 164:3 1x3 3 cells (pdfplumber); 164:4 14x3 42 cells (pdfplumber); 164:5 24x3 72 cells (pdfplumber); 164:6 26x3 78 cells (pdfplumber); 164:7 1x3 3 cells (pdfplumber); 164:8 11x3 33 cells (pdfplumber); 165:1 1x3 3 cells (pdfplumber); 165:2 1x3 3 cells (pdfplumber); 165:3 1x3 3 cells (pdfplumber); 165:4 27x3 81 cells (pdfplumber); 165:5 24x3 71 cells (pdfplumber); 165:6 25x3 75 cells (pdfplumber); 166:1 1x3 3 cells (pdfplumber); 166:2 1x3 3 cells (pdfplumber); 166:3 1x3 3 cells (pdfplumber); 166:4 26x3 76 cells (pdfplumber); 166:5 26x3 78 cells (pdfplumber); 166:6 25x3 75 cells (pdfplumber); 167:1 1x3 3 cells (pdfplumber); 167:2 1x3 3 cells (pdfplumber); 167:3 1x3 3 cells (pdfplumber); 167:4 27x3 81 cells (pdfplumber); 167:5 27x3 81 cells (pdfplumber); 167:6 11x3 33 cells (pdfplumber); 167:7 1x3 3 cells (pdfplumber); 167:8 13x3 39 cells (pdfplumber); 168:1 1x3 3 cells (pdfplumber); 168:2 1x3 3 cells (pdfplumber); 168:3 1x3 3 cells (pdfplumber); 168:4 26x3 78 cells (pdfplumber); 168:5 25x3 75 cells (pdfplumber); 168:6 26x3 77 cells (pdfplumber); 169:1 1x3 3 cells (pdfplumber); 169:2 1x3 3 cells (pdfplumber); 169:3 1x3 3 cells (pdfplumber); 169:4 28x3 84 cells (pdfplumber); 169:5 27x3 81 cells (pdfplumber); 169:6 25x3 75 cells (pdfplumber); 170:1 1x3 3 cells (pdfplumber); 170:2 1x3 3 cells (pdfplumber); 170:3 1x3 3 cells (pdfplumber); 170:4 27x3 80 cells (pdfplumber); 170:5 18x3 54 cells (pdfplumber); 170:6 26x3 78 cells (pdfplumber); 170:7 1x3 3 cells (pdfplumber); 170:8 5x3 15 cells (pdfplumber); 171:1 1x3 3 cells (pdfplumber); 171:2 1x3 3 cells (pdfplumber); 171:3 1x3 3 cells (pdfplumber); 171:4 13x3 39 cells (pdfplumber); 171:5 26x3 78 cells (pdfplumber); 171:6 27x3 80 cells (pdfplumber); 171:7 1x3 3 cells (pdfplumber); 171:8 10x3 30 cells (pdfplumber); 172:1 1x3 3 cells (pdfplumber); 172:2 1x3 3 cells (pdfplumber); 172:3 1x3 3 cells (pdfplumber); 172:4 11x3 33 cells (pdfplumber); 172:5 10x3 30 cells (pdfplumber); 172:6 22x3 66 cells (pdfplumber); 172:7 1x3 3 cells (pdfplumber); 172:8 1x3 3 cells (pdfplumber); 172:9 12x3 36 cells (pdfplumber); 172:10 13x3 39 cells (pdfplumber); 173:1 1x3 3 cells (pdfplumber); 173:2 1x3 3 cells (pdfplumber); 173:3 1x3 3 cells (pdfplumber); 173:4 26x3 78 cells (pdfplumber); 173:5 26x3 78 cells (pdfplumber); 173:6 26x3 77 cells (pdfplumber); 174:1 1x3 3 cells (pdfplumber); 174:2 1x3 3 cells (pdfplumber); 174:3 1x3 3 cells (pdfplumber); 174:4 27x3 81 cells (pdfplumber); 174:5 5x3 15 cells (pdfplumber); 174:6 26x3 77 cells (pdfplumber); 174:7 1x3 3 cells (pdfplumber); 174:8 19x3 57 cells (pdfplumber); 175:1 1x3 3 cells (pdfplumber); 175:2 1x3 3 cells (pdfplumber); 175:3 1x3 3 cells (pdfplumber); 175:4 20x3 60 cells (pdfplumber); 175:5 29x3 87 cells (pdfplumber); 175:6 28x3 83 cells (pdfplumber); 176:1 1x3 3 cells (pdfplumber); 176:2 1x3 3 cells (pdfplumber); 176:3 1x3 3 cells (pdfplumber); 176:4 2x3 6 cells (pdfplumber); 176:5 26x3 78 cells (pdfplumber); 176:6 23x3 67 cells (pdfplumber); 176:7 1x3 3 cells (pdfplumber); 176:8 21x3 63 cells (pdfplumber); 177:1 34x5 118 cells (pdfplumber); 178:1 35x5 123 cells (pdfplumber); 179:1 21x5 72 cells (pdfplumber); 179:2 16x5 56 cells (pdfplumber); 180:1 37x5 131 cells (pdfplumber); 181:1 34x5 120 cells (pdfplumber); 182:1 21x5 75 cells (pdfplumber); 182:2 10x5 35 cells (pdfplumber); 183:1 35x5 119 cells (pdfplumber); 184:1 40x5 134 cells (pdfplumber); 185:1 24x5 82 cells (pdfplumber); 185:2 11x5 40 cells (pdfplumber); 186:1 40x5 135 cells (pdfplumber); 187:1 38x5 134 cells (pdfplumber); 188:1 11x5 40 cells (pdfplumber); 188:2 24x5 72 cells (pdfplumber); 189:1 38x5 112 cells (pdfplumber); 190:1 31x5 87 cells (pdfplumber); 191:1 35x5 103 cells (pdfplumber); 192:1 7x5 23 cells (pdfplumber); 192:2 29x5 99 cells (pdfplumber); 193:1 22x5 68 cells (pdfplumber); 193:2 15x5 40 cells (pdfplumber); 194:1 35x5 85 cells (pdfplumber); 195:1 36x5 123 cells (pdfplumber); 196:1 27x5 91 cells (pdfplumber); 196:2 10x5 34 cells (pdfplumber); 197:1 42x5 130 cells (pdfplumber); 198:1 39x5 110 cells (pdfplumber); 199:1 39x5 118 cells (pdfplumber); 200:1 22x5 66 cells (pdfplumber); 200:2 15x5 51 cells (pdfplumber); 201:1 41x5 132 cells (pdfplumber); 202:1 12x5 37 cells (pdfplumber); 202:2 25x5 85 cells (pdfplumber); 203:1 22x5 69 cells (pdfplumber); 204:1 3x5 11 cells (pdfplumber); 204:2 3x5 12 cells (pdfplumber); 204:3 9x5 27 cells (pdfplumber); 204:4 4x5 16 cells (pdfplumber); 204:5 8x5 26 cells (pdfplumber); 204:6 4x5 15 cells (pdfplumber); 205:1 7x5 24 cells (pdfplumber); 205:2 2x5 8 cells (pdfplumber); 205:3 7x5 20 cells (pdfplumber); 205:4 5x5 16 cells (pdfplumber); 205:5 3x5 11 cells (pdfplumber); 205:6 5x5 17 cells (pdfplumber); 206:1 2x5 7 cells (pdfplumber); 206:2 3x5 9 cells (pdfplumber); 206:3 3x5 9 cells (pdfplumber); 206:4 2x5 8 cells (pdfplumber); 206:5 2x5 7 cells (pdfplumber); 206:6 2x5 7 cells (pdfplumber); 206:7 2x5 7 cells (pdfplumber); 206:8 2x5 7 cells (pdfplumber)
-  Table review flags: YES
+  Financial Position: PDF p[68]; JSON tables p68:t1 35x4
+    Labeled financial rows: 30/30
+    Reporting periods: 2025 and 2024
+    PDF-matched key figures: Total assets, Total liabilities, Total equity
+    Statement status: PASS
+  Profit or Loss: PDF p[67]; JSON tables p67:t1 49x3
+    Labeled financial rows: 24/32
+    Reporting periods: 2025 and 2024
+    PDF-matched key figures: Profit before tax, Profit after tax
+    Statement status: PASS
+    Excluded note-page title matches: p74, p75, p76
+  Comprehensive Income: PDF p[67]; JSON tables p67:t1 49x3
+    Labeled financial rows: 24/32
+    Reporting periods: 2025 and 2024
+    PDF-matched key figures: Total comprehensive income
+    Statement status: PASS
+  Cash Flows: PDF p[70]; JSON tables -
+    Statement status: FAIL
+    FAIL: source statement page has no structured table
+    FAIL: structured table contains no financial amount rows
+    FAIL: source key row 'Cash at end of year' is missing from structured table
+    REVIEW: comparative periods not both preserved in table (found -)
+  Changes in Equity: PDF p[69]; JSON tables p69:t1 58x10
+    Labeled financial rows: 30/34
+    Reporting periods: 2025 and 2024
+    PDF-matched key figures: Year-end equity balance
+    Statement status: REVIEW
+    REVIEW: extractor review flags: p69 table 1: low_camelot_parsing_accuracy
+    Excluded note-page title matches: p74, p75
+  Legacy page-wide warnings: 0 figure-coverage and 0 duplicate-row warning group(s) excluded from status; they were not specific to a statement table.
   Overall: FAIL
-    ISSUE: p67 table 1 has suspected collapsed statement columns
-    ISSUE: review required at p69 table 1: low_camelot_parsing_accuracy
-    ISSUE: p82 table 1 has suspected collapsed statement columns
-    ISSUE: p87 table 1 has suspected collapsed statement columns
-    ISSUE: p92 table 1 has suspected collapsed statement columns
-    ISSUE: review required at p92 table 1: low_camelot_parsing_accuracy
-    ISSUE: p141 table 1 has suspected collapsed statement columns
-    ISSUE: p149 table 1 has suspected collapsed statement columns
-    ISSUE: Cash Flows statement table not found
-    ISSUE: p68 figure coverage below 95% (29/53)
-    ISSUE: p119 figure coverage below 95% (40/90)
-    ISSUE: p141 figure coverage below 95% (29/34)
-    ISSUE: p149 figure coverage below 95% (6/14)
-    ISSUE: malformed/empty tables: p2 table 2, p2 table 3, p2 table 4, p2 table 5, p7 table 1, p7 table 2, p7 table 6, p8 table 1, p23 table 1
-    ISSUE: duplicate rows: p7 table 4, p67 table 1, p69 table 1, p149 table 1
+  Normalization readiness: NOT READY
 
 REPORT: CBE_2023
   JSON syntax: PASS
   Bank/year: PASS (Commercial Bank of Ethiopia 2023)
   Page count: PASS (JSON 164, PDF 164, page objects 164)
-  Financial Position: text PASS [3, 21, 42, 43, 48, 50, 83, 87, 88, 90, 109, 116, 123, 127, 128, 129, 161]; structured table PASS [21, 48, 90, 109, 116, 161]
-  Profit or Loss: text PASS [3, 19, 42, 43, 44, 54, 115]; structured table PASS [19, 43, 44, 115]
-  Comprehensive Income: text PASS [25, 30, 36, 38, 39, 40, 42, 43, 44, 52, 101, 109, 111, 112, 115, 143, 152, 153, 156, 159, 163]; structured table PASS [25, 30, 43, 44, 112, 115, 143, 153, 159, 163]
-  Cash Flows: text PASS [34, 118, 119]; structured table PASS [34, 118, 119]
-  Changes in Equity: text PASS [29, 163]; structured table PASS [29, 163]
-  PDF figure comparison (unique numeric tokens):
-    p19: 15/15 (100%)
-    p21: 22/24 (92%)
-    p25: 6/6 (100%)
-    p29: 1/1 (100%)
-    p30: 40/40 (100%)
-    p34: 65/65 (100%)
-    p90: 24/24 (100%)
-    p109: 21/21 (100%)
-    p112: 7/9 (78%)
-    p115: 36/36 (100%)
-    p116: 59/59 (100%)
-    p118: 67/67 (100%)
-    p119: 15/15 (100%)
-    p143: 18/18 (100%)
-    p153: 5/13 (38%)
-    p159: 25/25 (100%)
-    p161: 18/18 (100%)
-  Tables: 166
-    19:1 9x4 33 cells (pdfplumber); 21:1 5x3 13 cells (pdfplumber); 21:2 14x4 53 cells (pdfplumber); 22:1 9x4 33 cells (pdfplumber); 25:1 30x5 36 cells (camelot_stream); 25:2 4x1 4 cells (camelot_stream); 29:1 49x2 58 cells (camelot_stream); 30:1 11x2 22 cells (pdfplumber); 31:1 5x2 10 cells (pdfplumber); 32:1 11x12 57 cells (pdfplumber); 33:1 11x12 60 cells (pdfplumber); 34:1 11x2 22 cells (pdfplumber); 35:1 5x2 10 cells (pdfplumber); 38:1 2x2 4 cells (pdfplumber); 43:1 43x1 43 cells (camelot_stream); 44:1 40x4 43 cells (camelot_stream); 48:1 9x1 9 cells (camelot_stream); 48:2 6x1 6 cells (camelot_stream); 56:1 12x2 24 cells (pdfplumber); 57:1 4x2 8 cells (pdfplumber); 63:1 7x22 121 cells (pdfplumber); 64:1 9x5 45 cells (pdfplumber); 64:2 5x3 13 cells (pdfplumber); 64:3 6x2 12 cells (pdfplumber); 67:1 14x5 56 cells (pdfplumber); 67:2 14x5 56 cells (pdfplumber); 73:1 9x20 83 cells (pdfplumber); 76:1 10x4 36 cells (pdfplumber); 76:2 15x3 38 cells (pdfplumber); 77:1 18x3 51 cells (pdfplumber); 78:1 12x3 33 cells (pdfplumber); 78:2 5x3 11 cells (pdfplumber); 78:3 3x3 9 cells (pdfplumber); 79:1 8x3 21 cells (pdfplumber); 80:1 4x3 11 cells (pdfplumber); 81:1 8x22 113 cells (pdfplumber); 82:1 8x20 101 cells (pdfplumber); 84:1 8x19 108 cells (pdfplumber); 85:1 8x19 100 cells (pdfplumber); 86:1 26x3 73 cells (pdfplumber); 87:1 20x6 81 cells (pdfplumber); 88:1 20x6 81 cells (pdfplumber); 90:1 17x3 45 cells (pdfplumber); 92:1 9x22 76 cells (pdfplumber); 93:1 9x22 76 cells (pdfplumber); 94:1 4x4 15 cells (pdfplumber); 94:2 3x2 6 cells (pdfplumber); 94:3 3x2 6 cells (pdfplumber); 94:4 3x2 6 cells (pdfplumber); 95:1 3x2 6 cells (pdfplumber); 95:2 5x2 10 cells (pdfplumber); 96:1 2x2 4 cells (pdfplumber); 96:2 3x2 6 cells (pdfplumber); 96:3 3x2 6 cells (pdfplumber); 96:4 3x2 6 cells (pdfplumber); 96:5 3x2 6 cells (pdfplumber); 97:1 9x2 18 cells (pdfplumber); 98:1 2x1 2 cells (pdfplumber); 99:1 2x1 2 cells (pdfplumber); 100:1 4x2 8 cells (pdfplumber); 100:2 3x2 6 cells (pdfplumber); 100:3 3x2 6 cells (pdfplumber); 101:1 4x2 8 cells (pdfplumber); 101:2 3x2 6 cells (pdfplumber); 101:3 3x2 6 cells (pdfplumber); 102:1 3x2 6 cells (pdfplumber); 103:1 3x6 16 cells (pdfplumber); 104:1 3x5 13 cells (pdfplumber); 105:1 2x1 2 cells (pdfplumber); 105:2 2x1 2 cells (pdfplumber); 105:3 3x2 6 cells (pdfplumber); 108:1 7x2 14 cells (pdfplumber); 109:1 4x2 8 cells (pdfplumber); 109:2 3x2 6 cells (pdfplumber); 109:3 2x2 4 cells (pdfplumber); 110:1 4x5 16 cells (pdfplumber); 110:2 3x2 6 cells (pdfplumber); 111:1 4x2 8 cells (pdfplumber); 111:2 3x2 6 cells (pdfplumber); 111:3 4x2 8 cells (pdfplumber); 112:1 3x2 6 cells (pdfplumber); 113:1 3x2 6 cells (pdfplumber); 113:2 3x2 6 cells (pdfplumber); 113:3 3x2 6 cells (pdfplumber); 113:4 2x2 4 cells (pdfplumber); 114:1 4x2 6 cells (pdfplumber); 115:1 9x2 18 cells (pdfplumber); 116:1 8x2 14 cells (pdfplumber); 117:1 9x20 82 cells (pdfplumber); 118:1 10x2 20 cells (pdfplumber); 119:1 6x2 12 cells (pdfplumber); 120:1 4x3 11 cells (pdfplumber); 121:1 8x22 109 cells (pdfplumber); 122:1 8x20 101 cells (pdfplumber); 124:1 8x19 103 cells (pdfplumber); 125:1 8x19 100 cells (pdfplumber); 126:1 26x3 72 cells (pdfplumber); 127:1 20x6 81 cells (pdfplumber); 128:1 20x6 81 cells (pdfplumber); 130:1 10x2 16 cells (pdfplumber); 132:1 9x22 76 cells (pdfplumber); 133:1 9x22 76 cells (pdfplumber); 134:1 4x4 15 cells (pdfplumber); 135:1 3x2 6 cells (pdfplumber); 135:2 3x2 6 cells (pdfplumber); 135:3 3x2 6 cells (pdfplumber); 135:4 3x2 6 cells (pdfplumber); 136:1 5x2 10 cells (pdfplumber); 136:2 5x2 10 cells (pdfplumber); 137:1 3x2 6 cells (pdfplumber); 137:2 3x2 6 cells (pdfplumber); 137:3 3x2 6 cells (pdfplumber); 137:4 3x2 6 cells (pdfplumber); 137:5 3x2 6 cells (pdfplumber); 138:1 3x2 6 cells (pdfplumber); 138:2 3x2 6 cells (pdfplumber); 138:3 3x2 6 cells (pdfplumber); 138:4 3x2 6 cells (pdfplumber); 139:1 18x1 18 cells (pdfplumber); 140:1 20x1 20 cells (pdfplumber); 141:1 4x1 4 cells (pdfplumber); 141:2 7x2 14 cells (pdfplumber); 141:3 3x2 6 cells (pdfplumber); 142:1 6x2 12 cells (pdfplumber); 142:2 3x2 6 cells (pdfplumber); 142:3 3x2 6 cells (pdfplumber); 142:4 4x2 8 cells (pdfplumber); 143:1 3x2 6 cells (pdfplumber); 143:2 3x2 6 cells (pdfplumber); 143:3 3x2 6 cells (pdfplumber); 143:4 3x2 6 cells (pdfplumber); 144:1 6x1 6 cells (pdfplumber); 144:2 6x1 6 cells (pdfplumber); 145:1 3x2 6 cells (pdfplumber); 146:1 3x7 17 cells (pdfplumber); 147:1 3x7 17 cells (pdfplumber); 148:1 2x1 2 cells (pdfplumber); 148:2 2x1 2 cells (pdfplumber); 149:1 3x2 6 cells (pdfplumber); 149:2 2x1 2 cells (pdfplumber); 149:3 2x1 2 cells (pdfplumber); 150:1 2x1 2 cells (pdfplumber); 150:2 2x1 2 cells (pdfplumber); 151:1 3x2 6 cells (pdfplumber); 151:2 3x2 6 cells (pdfplumber); 151:3 5x2 10 cells (pdfplumber); 152:1 3x2 6 cells (pdfplumber); 153:1 3x2 6 cells (pdfplumber); 153:2 2x2 4 cells (pdfplumber); 154:1 3x2 6 cells (pdfplumber); 154:2 3x2 6 cells (pdfplumber); 154:3 4x2 8 cells (pdfplumber); 155:1 8x2 14 cells (pdfplumber); 155:2 2x2 4 cells (pdfplumber); 157:1 6x2 12 cells (pdfplumber); 158:1 3x2 6 cells (pdfplumber); 158:2 2x2 4 cells (pdfplumber); 159:1 6x2 12 cells (pdfplumber); 160:1 2x2 4 cells (pdfplumber); 160:2 3x2 6 cells (pdfplumber); 160:3 4x2 8 cells (pdfplumber); 161:1 3x2 6 cells (pdfplumber); 161:2 3x2 6 cells (pdfplumber); 162:1 3x2 6 cells (pdfplumber); 162:2 3x2 6 cells (pdfplumber); 163:1 14x2 27 cells (camelot_stream)
-  Table review flags: YES
+  Financial Position: PDF p[31, 43]; JSON tables p31:t1 5x2, p43:t1 43x1
+    Reporting periods: 2023 and 2022
+    Statement status: FAIL
+    FAIL: row labels are missing or detached (2/6 financial rows labeled)
+    FAIL: table has a one-column structure (widths [1, 2])
+    FAIL: source key row 'Total assets' is missing from structured table
+    FAIL: source key row 'Total liabilities' is missing from structured table
+    FAIL: source key row 'Total equity' is missing from structured table
+    REVIEW: uneven row widths [1, 2]
+  Profit or Loss: PDF p[30, 43]; JSON tables p30:t1 11x2, p43:t1 43x1
+    Reporting periods: 2023 and 2022
+    Statement status: FAIL
+    FAIL: row labels are missing or detached (1/11 financial rows labeled)
+    FAIL: table has a one-column structure (widths [1, 2])
+    FAIL: source key row 'Profit before tax' is missing from structured table
+    FAIL: source key row 'Profit for the year' is missing from structured table
+    REVIEW: uneven row widths [1, 2]
+  Comprehensive Income: PDF p[30, 43]; JSON tables p30:t1 11x2, p43:t1 43x1
+    Reporting periods: 2023 and 2022
+    Statement status: FAIL
+    FAIL: row labels are missing or detached (1/11 financial rows labeled)
+    FAIL: table has a one-column structure (widths [1, 2])
+    FAIL: source key row 'Total comprehensive income' is missing from structured table
+    REVIEW: uneven row widths [1, 2]
+  Cash Flows: PDF p[34, 35]; JSON tables p34:t1 11x2, p35:t1 5x2
+    Reporting periods: 2023 and 2022
+    Statement status: FAIL
+    FAIL: row labels are missing or detached (0/14 financial rows labeled)
+    FAIL: source key row 'Increase/decrease in cash' is missing from structured table
+    FAIL: source key row 'Cash at end of year' is missing from structured table
+  Changes in Equity: PDF p[32, 33]; JSON tables p32:t1 11x12, p33:t1 11x12
+    Labeled financial rows: 22/22
+    Statement status: REVIEW
+    REVIEW: comparative periods not both preserved in table (found -)
+    REVIEW: table amount(s) not found on the matched PDF statement page: 000000000, 03, 04, 076631773, 084583801, 09, 090201, 093728, 1, 11, 1202, 122133183
+    REVIEW: no key financial figure could be independently matched
+  Legacy page-wide warnings: 0 figure-coverage and 0 duplicate-row warning group(s) excluded from status; they were not specific to a statement table.
   Overall: FAIL
-    ISSUE: review required at p25 table 1: low_camelot_parsing_accuracy
-    ISSUE: p29 table 1 has suspected collapsed statement columns
-    ISSUE: p43 table 1 has suspected collapsed statement columns
-    ISSUE: review required at p44 table 1: low_camelot_parsing_accuracy
-    ISSUE: p163 table 1 has suspected collapsed statement columns
-    ISSUE: p21 figure coverage below 95% (22/24)
-    ISSUE: p112 figure coverage below 95% (7/9)
-    ISSUE: p153 figure coverage below 95% (5/13)
-    ISSUE: duplicate rows: p25 table 1, p94 table 3, p97 table 1, p116 table 1, p119 table 1, p135 table 2, p139 table 1, p140 table 1, p142 table 4, p157 table 1
+  Normalization readiness: NOT READY
 
 REPORT: CBE_2024
   JSON syntax: PASS
   Bank/year: PASS (Commercial Bank of Ethiopia 2024)
   Page count: PASS (JSON 161, PDF 161, page objects 161)
-  Financial Position: text PASS [3, 22, 43, 44, 48, 49, 50, 78, 85, 105, 112, 120, 126, 157, 159]; structured table PASS [22, 49, 85, 112]
-  Profit or Loss: text PASS [3, 20, 44, 45, 53, 111]; structured table PASS [20, 44, 45, 111]
-  Comprehensive Income: text PASS [32, 38, 40, 41, 42, 44, 45, 52, 97, 105, 107, 108, 111, 139, 140, 148, 149, 152, 155, 160]; structured table PASS [32, 44, 45, 108, 111, 140, 149, 152, 155, 160]
-  Cash Flows: text PASS [36, 37, 55, 58, 114, 115]; structured table PASS [36, 37, 114, 115]
-  Changes in Equity: text PASS [160]; structured table PASS [160]
-  PDF figure comparison (unique numeric tokens):
-    p20: 15/15 (100%)
-    p22: 23/25 (92%)
-    p32: 38/38 (100%)
-    p36: 63/63 (100%)
-    p37: 17/17 (100%)
-    p85: 25/25 (100%)
-    p108: 7/9 (78%)
-    p111: 36/36 (100%)
-    p112: 59/59 (100%)
-    p114: 65/65 (100%)
-    p115: 15/15 (100%)
-    p140: 28/28 (100%)
-    p149: 15/15 (100%)
-    p152: 18/20 (90%)
-    p155: 26/26 (100%)
-  Tables: 200
-    20:1 9x4 33 cells (pdfplumber); 22:1 5x3 13 cells (pdfplumber); 22:2 14x4 53 cells (pdfplumber); 23:1 9x4 33 cells (pdfplumber); 32:1 23x2 42 cells (pdfplumber); 33:1 39x4 135 cells (pdfplumber); 34:1 12x13 61 cells (pdfplumber); 35:1 11x12 57 cells (pdfplumber); 36:1 40x3 103 cells (pdfplumber); 37:1 11x3 32 cells (pdfplumber); 40:1 4x4 16 cells (pdfplumber); 44:1 44x1 44 cells (camelot_stream); 45:1 47x1 47 cells (camelot_stream); 49:1 42x1 42 cells (camelot_stream); 49:2 8x2 12 cells (camelot_stream); 55:1 16x2 32 cells (pdfplumber); 61:1 7x22 80 cells (pdfplumber); 62:1 9x5 45 cells (pdfplumber); 62:2 5x3 12 cells (pdfplumber); 62:3 6x2 12 cells (pdfplumber); 64:1 13x5 50 cells (pdfplumber); 65:1 13x5 55 cells (pdfplumber); 69:1 9x20 81 cells (pdfplumber); 72:1 10x4 36 cells (pdfplumber); 72:2 15x2 26 cells (pdfplumber); 73:1 17x2 34 cells (pdfplumber); 74:1 11x2 22 cells (pdfplumber); 74:2 8x2 15 cells (pdfplumber); 74:3 3x2 6 cells (pdfplumber); 75:1 1x2 2 cells (pdfplumber); 75:2 6x2 12 cells (pdfplumber); 75:3 4x2 8 cells (pdfplumber); 76:1 8x22 109 cells (pdfplumber); 77:1 8x22 113 cells (pdfplumber); 79:1 8x19 104 cells (pdfplumber); 80:1 8x19 108 cells (pdfplumber); 81:1 26x3 73 cells (pdfplumber); 82:1 16x6 69 cells (pdfplumber); 83:1 16x6 69 cells (pdfplumber); 85:1 18x2 30 cells (pdfplumber); 87:1 9x22 76 cells (pdfplumber); 88:1 9x22 76 cells (pdfplumber); 89:1 4x4 15 cells (pdfplumber); 89:2 4x3 12 cells (pdfplumber); 89:3 3x3 9 cells (pdfplumber); 89:4 6x3 18 cells (pdfplumber); 90:1 15x3 44 cells (pdfplumber); 90:2 12x2 22 cells (pdfplumber); 91:1 2x2 4 cells (pdfplumber); 91:2 4x2 8 cells (pdfplumber); 91:3 7x2 14 cells (pdfplumber); 91:4 5x2 10 cells (pdfplumber); 91:5 7x2 14 cells (pdfplumber); 92:1 4x2 8 cells (pdfplumber); 92:2 8x2 16 cells (pdfplumber); 92:3 5x2 10 cells (pdfplumber); 92:4 5x2 10 cells (pdfplumber); 92:5 4x2 8 cells (pdfplumber); 93:1 2x2 4 cells (pdfplumber); 93:2 4x2 8 cells (pdfplumber); 93:3 2x2 4 cells (pdfplumber); 94:1 29x4 88 cells (pdfplumber); 95:1 32x4 95 cells (pdfplumber); 96:1 6x2 12 cells (pdfplumber); 96:2 10x2 18 cells (pdfplumber); 96:3 4x2 8 cells (pdfplumber); 96:4 9x2 18 cells (pdfplumber); 97:1 7x2 12 cells (pdfplumber); 97:2 6x3 9 cells (pdfplumber); 97:3 5x2 10 cells (pdfplumber); 97:4 12x3 28 cells (pdfplumber); 98:1 12x4 39 cells (pdfplumber); 98:2 5x2 8 cells (pdfplumber); 99:1 7x15 83 cells (pdfplumber); 100:1 7x15 90 cells (pdfplumber); 101:1 10x3 18 cells (pdfplumber); 101:2 10x3 18 cells (pdfplumber); 101:3 7x2 14 cells (pdfplumber); 102:1 14x5 48 cells (pdfplumber); 102:2 12x4 41 cells (pdfplumber); 103:1 13x5 46 cells (pdfplumber); 103:2 13x4 46 cells (pdfplumber); 104:1 1x2 2 cells (pdfplumber); 104:2 4x2 8 cells (pdfplumber); 104:3 4x2 8 cells (pdfplumber); 104:4 7x2 13 cells (pdfplumber); 104:5 5x2 10 cells (pdfplumber); 105:1 8x6 46 cells (pdfplumber); 105:2 8x2 16 cells (pdfplumber); 105:3 5x2 10 cells (pdfplumber); 106:1 6x2 12 cells (pdfplumber); 106:2 4x4 14 cells (pdfplumber); 106:3 12x2 24 cells (pdfplumber); 107:1 9x2 18 cells (pdfplumber); 107:2 4x2 8 cells (pdfplumber); 107:3 5x7 25 cells (pdfplumber); 108:1 5x3 14 cells (pdfplumber); 109:1 5x2 10 cells (pdfplumber); 109:2 4x2 8 cells (pdfplumber); 109:3 6x2 11 cells (pdfplumber); 110:1 2x2 4 cells (pdfplumber); 110:2 6x2 8 cells (pdfplumber); 111:1 19x2 36 cells (pdfplumber); 111:2 2x2 4 cells (pdfplumber); 112:1 36x4 127 cells (pdfplumber); 113:1 10x21 83 cells (pdfplumber); 114:1 42x3 107 cells (pdfplumber); 115:1 11x3 30 cells (pdfplumber); 117:1 4x3 12 cells (pdfplumber); 118:1 8x22 115 cells (pdfplumber); 119:1 8x22 109 cells (pdfplumber); 121:1 8x21 111 cells (pdfplumber); 122:1 8x21 103 cells (pdfplumber); 123:1 27x3 74 cells (pdfplumber); 124:1 16x6 69 cells (pdfplumber); 125:1 16x6 69 cells (pdfplumber); 127:1 9x3 22 cells (pdfplumber); 127:2 6x3 18 cells (pdfplumber); 129:1 9x22 76 cells (pdfplumber); 130:1 9x22 76 cells (pdfplumber); 131:1 4x4 15 cells (pdfplumber); 131:2 1x2 2 cells (pdfplumber); 131:3 3x2 6 cells (pdfplumber); 131:4 1x2 2 cells (pdfplumber); 131:5 2x2 4 cells (pdfplumber); 131:6 1x2 2 cells (pdfplumber); 131:7 5x2 10 cells (pdfplumber); 132:1 1x2 2 cells (pdfplumber); 132:2 14x2 27 cells (pdfplumber); 132:3 10x2 18 cells (pdfplumber); 133:1 14x2 24 cells (pdfplumber); 133:2 4x2 8 cells (pdfplumber); 134:1 4x2 8 cells (pdfplumber); 134:2 7x2 14 cells (pdfplumber); 134:3 6x2 10 cells (pdfplumber); 134:4 7x2 14 cells (pdfplumber); 134:5 4x2 8 cells (pdfplumber); 135:1 8x2 16 cells (pdfplumber); 135:2 6x2 10 cells (pdfplumber); 135:3 6x2 10 cells (pdfplumber); 135:4 5x2 8 cells (pdfplumber); 135:5 6x2 9 cells (pdfplumber); 136:1 29x4 87 cells (pdfplumber); 137:1 31x4 92 cells (pdfplumber); 138:1 4x2 8 cells (pdfplumber); 138:2 11x2 18 cells (pdfplumber); 138:3 4x2 8 cells (pdfplumber); 138:4 9x2 18 cells (pdfplumber); 139:1 6x2 12 cells (pdfplumber); 139:2 5x2 10 cells (pdfplumber); 139:3 4x2 8 cells (pdfplumber); 139:4 5x2 10 cells (pdfplumber); 139:5 5x2 10 cells (pdfplumber); 140:1 5x2 10 cells (pdfplumber); 140:2 5x2 10 cells (pdfplumber); 140:3 12x4 42 cells (pdfplumber); 141:1 12x4 39 cells (pdfplumber); 141:2 5x2 10 cells (pdfplumber); 142:1 6x15 78 cells (pdfplumber); 143:1 6x15 77 cells (pdfplumber); 144:1 12x3 19 cells (pdfplumber); 144:2 11x3 19 cells (pdfplumber); 145:1 7x2 14 cells (pdfplumber); 145:2 14x4 48 cells (pdfplumber); 145:3 12x4 39 cells (pdfplumber); 146:1 13x4 44 cells (pdfplumber); 146:2 13x4 43 cells (pdfplumber); 147:1 6x2 10 cells (pdfplumber); 147:2 5x2 8 cells (pdfplumber); 147:3 6x2 10 cells (pdfplumber); 147:4 2x2 4 cells (pdfplumber); 147:5 5x2 10 cells (pdfplumber); 148:1 8x6 47 cells (pdfplumber); 148:2 8x2 16 cells (pdfplumber); 149:1 5x2 10 cells (pdfplumber); 149:2 6x2 12 cells (pdfplumber); 149:3 4x5 16 cells (pdfplumber); 150:1 12x2 24 cells (pdfplumber); 150:2 5x2 10 cells (pdfplumber); 150:3 7x3 21 cells (pdfplumber); 151:1 27x2 46 cells (pdfplumber); 151:2 6x2 12 cells (pdfplumber); 152:1 4x4 13 cells (pdfplumber); 152:2 4x4 13 cells (pdfplumber); 152:3 4x2 8 cells (pdfplumber); 152:4 4x2 8 cells (pdfplumber); 153:1 5x2 10 cells (pdfplumber); 153:2 4x2 8 cells (pdfplumber); 154:1 6x2 12 cells (pdfplumber); 154:2 2x2 4 cells (pdfplumber); 155:1 8x2 14 cells (pdfplumber); 155:2 9x3 22 cells (pdfplumber); 156:1 25x4 72 cells (pdfplumber); 157:1 5x2 10 cells (pdfplumber); 157:2 7x2 14 cells (pdfplumber); 157:3 6x2 12 cells (pdfplumber); 158:1 6x2 12 cells (pdfplumber); 158:2 4x2 8 cells (pdfplumber); 158:3 4x2 8 cells (pdfplumber); 160:1 14x2 27 cells (camelot_stream)
-  Table review flags: YES
+  Financial Position: PDF p[33, 76]; JSON tables p33:t1 39x4, p76:t1 8x22
+    Labeled financial rows: 43/43
+    Reporting periods: 2024 and 2023
+    PDF-matched key figures: Total assets, Total liabilities, Total equity
+    Statement status: REVIEW
+    REVIEW: uneven row widths [4, 22]
+    REVIEW: table amount(s) not found on the matched PDF statement page: 019363, 029567, 03, 038, 042, 045391, 05, 052, 064, 064261, 069, 07
+  Profit or Loss: PDF p[32]; JSON tables p32:t1 23x2
+    Reporting periods: 2024 and 2023
+    Statement status: FAIL
+    FAIL: row labels are missing or detached (0/20 financial rows labeled)
+    FAIL: source key row 'Profit before tax' is missing from structured table
+    FAIL: source key row 'Profit for the year' is missing from structured table
+    REVIEW: 1 repeated numeric row signature(s) within statement tables
+  Comprehensive Income: PDF p[32]; JSON tables p32:t1 23x2
+    Reporting periods: 2024 and 2023
+    Statement status: FAIL
+    FAIL: row labels are missing or detached (0/20 financial rows labeled)
+    FAIL: source key row 'Total comprehensive income' is missing from structured table
+    REVIEW: 1 repeated numeric row signature(s) within statement tables
+  Cash Flows: PDF p[36, 37]; JSON tables p36:t1 40x3, p37:t1 11x3
+    Labeled financial rows: 42/44
+    Reporting periods: 2024 and 2023
+    PDF-matched key figures: Increase/decrease in cash, Cash at end of year
+    Statement status: PASS
+  Changes in Equity: PDF p[34, 35]; JSON tables p34:t1 12x13, p35:t1 11x12
+    Labeled financial rows: 23/23
+    Statement status: REVIEW
+    REVIEW: uneven row widths [12, 13]
+    REVIEW: comparative periods not both preserved in table (found -)
+    REVIEW: table amount(s) not found on the matched PDF statement page: 000000000, 03, 04, 084583801, 088475791, 09, 090201, 093728, 1, 11, 119866523, 122133183
+    REVIEW: no key financial figure could be independently matched
+  Legacy page-wide warnings: 0 figure-coverage and 0 duplicate-row warning group(s) excluded from status; they were not specific to a statement table.
   Overall: FAIL
-    ISSUE: p44 table 1 has suspected collapsed statement columns
-    ISSUE: p45 table 1 has suspected collapsed statement columns
-    ISSUE: p49 table 1 has suspected collapsed statement columns
-    ISSUE: review required at p49 table 2: low_camelot_parsing_accuracy
-    ISSUE: p160 table 1 has suspected collapsed statement columns
-    ISSUE: p22 figure coverage below 95% (23/25)
-    ISSUE: p108 figure coverage below 95% (7/9)
-    ISSUE: p152 figure coverage below 95% (18/20)
-    ISSUE: duplicate rows: p32 table 1, p72 table 2, p97 table 4, p131 table 5, p139 table 1, p139 table 3, p139 table 4, p139 table 5, p140 table 1
+  Normalization readiness: NOT READY
 
 REPORT: CBE_2025
   JSON syntax: PASS
   Bank/year: PASS (Commercial Bank of Ethiopia 2025)
   Page count: PASS (JSON 168, PDF 168, page objects 168)
-  Financial Position: text PASS [18, 40, 42, 43, 47, 48, 50, 77, 84, 103, 106, 108, 112, 114, 117, 125, 129, 130, 131, 133, 149, 150, 152, 154, 158, 159, 161, 164]; structured table PASS [18, 43, 48, 50, 103, 117, 133, 158, 164]
-  Profit or Loss: text PASS [16, 42, 43, 44, 53, 116, 164]; structured table PASS [43, 44, 116, 164]
-  Comprehensive Income: text PASS [30, 36, 38, 39, 40, 42, 43, 44, 52, 93, 97, 107, 110, 116, 141, 145, 146, 153, 156, 160, 164]; structured table PASS [30, 43, 44, 107, 116, 146, 153, 164]
-  Cash Flows: text PASS [34, 35, 56, 119, 120, 164]; structured table PASS [34, 35, 56, 119, 120, 164]
-  Changes in Equity: text PASS [114, 159, 164]; structured table PASS [164]
-  PDF figure comparison (unique numeric tokens):
-    p18: 23/28 (82%)
-    p30: 42/42 (100%)
-    p34: 56/56 (100%)
-    p35: 28/28 (100%)
-    p56: 1/1 (100%)
-    p103: 25/30 (83%)
-    p107: 21/22 (95%)
-    p116: 36/36 (100%)
-    p117: 60/60 (100%)
-    p119: 71/71 (100%)
-    p120: 13/13 (100%)
-    p133: 22/22 (100%)
-    p146: 6/34 (18%)
-    p153: 20/29 (69%)
-    p158: 27/29 (93%)
-  Tables: 241
-    2:1 3x2 2 cells (pdfplumber); 4:1 2x1 1 cells (pdfplumber); 6:1 2x1 1 cells (pdfplumber); 8:1 2x1 1 cells (pdfplumber); 8:2 1x11 11 cells (pdfplumber); 10:1 2x1 1 cells (pdfplumber); 10:2 1x10 10 cells (pdfplumber); 12:1 2x1 1 cells (pdfplumber); 14:1 2x1 1 cells (pdfplumber); 16:1 8x4 32 cells (pdfplumber); 16:2 2x1 1 cells (pdfplumber); 18:1 4x3 12 cells (pdfplumber); 18:2 12x4 48 cells (pdfplumber); 18:3 2x1 1 cells (pdfplumber); 19:1 8x4 32 cells (pdfplumber); 20:1 2x1 1 cells (pdfplumber); 22:1 2x1 1 cells (pdfplumber); 30:1 35x2 48 cells (pdfplumber); 31:1 40x2 74 cells (pdfplumber); 32:1 13x15 76 cells (pdfplumber); 33:1 12x13 62 cells (pdfplumber); 34:1 37x2 63 cells (pdfplumber); 35:1 20x2 34 cells (pdfplumber); 38:1 5x4 19 cells (pdfplumber); 43:1 15x1 15 cells (camelot_stream); 44:1 41x1 41 cells (camelot_stream); 48:1 40x1 40 cells (camelot_stream); 50:1 42x1 42 cells (camelot_stream); 55:1 7x2 14 cells (pdfplumber); 56:1 32x1 32 cells (camelot_stream); 56:2 7x1 7 cells (camelot_stream); 58:1 7x22 80 cells (pdfplumber); 61:1 13x5 44 cells (pdfplumber); 62:1 13x5 50 cells (pdfplumber); 67:1 10x20 81 cells (pdfplumber); 70:1 10x2 20 cells (pdfplumber); 70:2 15x2 26 cells (pdfplumber); 71:1 17x2 34 cells (pdfplumber); 72:1 11x2 22 cells (pdfplumber); 73:1 7x2 14 cells (pdfplumber); 73:2 3x2 6 cells (pdfplumber); 73:3 1x2 2 cells (pdfplumber); 73:4 6x2 12 cells (pdfplumber); 74:1 4x2 8 cells (pdfplumber); 75:1 8x22 110 cells (pdfplumber); 76:1 8x22 109 cells (pdfplumber); 78:1 8x19 106 cells (pdfplumber); 79:1 8x19 104 cells (pdfplumber); 80:1 20x2 38 cells (pdfplumber); 80:2 6x2 11 cells (pdfplumber); 81:1 16x6 69 cells (pdfplumber); 82:1 16x6 68 cells (pdfplumber); 83:1 16x6 69 cells (pdfplumber); 85:1 19x2 34 cells (pdfplumber); 87:1 9x22 76 cells (pdfplumber); 88:1 9x22 76 cells (pdfplumber); 89:1 4x4 15 cells (pdfplumber); 89:2 4x2 8 cells (pdfplumber); 89:3 3x2 6 cells (pdfplumber); 89:4 2x2 4 cells (pdfplumber); 90:1 2x2 4 cells (pdfplumber); 90:2 6x2 12 cells (pdfplumber); 90:3 15x2 30 cells (pdfplumber); 91:1 12x2 22 cells (pdfplumber); 91:2 2x2 4 cells (pdfplumber); 91:3 4x2 8 cells (pdfplumber); 91:4 7x2 14 cells (pdfplumber); 92:1 6x2 12 cells (pdfplumber); 92:2 7x2 14 cells (pdfplumber); 92:3 4x2 8 cells (pdfplumber); 92:4 8x2 16 cells (pdfplumber); 93:1 5x2 10 cells (pdfplumber); 93:2 5x2 10 cells (pdfplumber); 93:3 4x2 8 cells (pdfplumber); 93:4 2x2 4 cells (pdfplumber); 93:5 5x2 10 cells (pdfplumber); 93:6 2x2 4 cells (pdfplumber); 94:1 1x4 4 cells (pdfplumber); 94:2 30x3 63 cells (pdfplumber); 95:1 31x4 68 cells (pdfplumber); 95:2 6x1 6 cells (pdfplumber); 96:1 11x2 18 cells (pdfplumber); 96:2 4x2 8 cells (pdfplumber); 96:3 9x2 18 cells (pdfplumber); 97:1 7x1 7 cells (pdfplumber); 97:2 5x2 10 cells (pdfplumber); 97:3 5x2 10 cells (pdfplumber); 98:1 8x2 14 cells (pdfplumber); 100:1 3x13 28 cells (pdfplumber); 101:1 3x14 28 cells (pdfplumber); 102:1 11x3 19 cells (pdfplumber); 102:2 11x3 19 cells (pdfplumber); 102:3 1x3 3 cells (pdfplumber); 102:4 8x3 24 cells (pdfplumber); 103:1 14x4 50 cells (pdfplumber); 104:1 14x4 50 cells (pdfplumber); 104:2 17x5 59 cells (pdfplumber); 105:1 18x2 32 cells (pdfplumber); 105:2 5x2 10 cells (pdfplumber); 107:1 8x2 16 cells (pdfplumber); 107:2 5x2 10 cells (pdfplumber); 107:3 6x2 12 cells (pdfplumber); 108:1 4x4 14 cells (pdfplumber); 108:2 13x3 39 cells (pdfplumber); 109:1 9x2 18 cells (pdfplumber); 110:1 7x2 14 cells (pdfplumber); 110:2 4x2 8 cells (pdfplumber); 110:3 5x8 25 cells (pdfplumber); 110:4 5x2 10 cells (pdfplumber); 112:1 5x2 10 cells (pdfplumber); 112:2 6x3 18 cells (pdfplumber); 113:1 6x2 12 cells (pdfplumber); 113:2 2x2 4 cells (pdfplumber); 114:1 1x2 2 cells (pdfplumber); 114:2 4x2 6 cells (pdfplumber); 114:3 2x2 4 cells (pdfplumber); 114:4 4x2 8 cells (pdfplumber); 115:1 4x3 12 cells (pdfplumber); 115:2 4x3 12 cells (pdfplumber); 116:1 1x2 2 cells (pdfplumber); 116:2 12x2 24 cells (pdfplumber); 116:3 5x2 10 cells (pdfplumber); 116:4 2x2 4 cells (pdfplumber); 117:1 1x2 2 cells (pdfplumber); 117:2 14x2 28 cells (pdfplumber); 117:3 9x2 18 cells (pdfplumber); 117:4 10x2 20 cells (pdfplumber); 118:1 10x24 100 cells (pdfplumber); 119:1 13x2 24 cells (pdfplumber); 119:2 12x2 24 cells (pdfplumber); 119:3 10x2 18 cells (pdfplumber); 119:4 6x2 12 cells (pdfplumber); 120:1 8x2 16 cells (pdfplumber); 122:1 4x2 8 cells (pdfplumber); 123:1 8x23 109 cells (pdfplumber); 124:1 8x22 115 cells (pdfplumber); 126:1 8x19 100 cells (pdfplumber); 127:1 8x20 111 cells (pdfplumber); 128:1 26x3 73 cells (pdfplumber); 129:1 20x6 81 cells (pdfplumber); 130:1 20x6 81 cells (pdfplumber); 131:1 20x6 81 cells (pdfplumber); 133:1 1x2 2 cells (pdfplumber); 133:2 16x2 30 cells (pdfplumber); 135:1 9x23 79 cells (pdfplumber); 136:1 9x22 76 cells (pdfplumber); 137:1 4x4 15 cells (pdfplumber); 137:2 4x2 8 cells (pdfplumber); 137:3 3x2 6 cells (pdfplumber); 137:4 2x2 4 cells (pdfplumber); 138:1 2x2 4 cells (pdfplumber); 138:2 6x2 12 cells (pdfplumber); 138:3 14x2 28 cells (pdfplumber); 139:1 5x2 10 cells (pdfplumber); 139:2 4x2 8 cells (pdfplumber); 139:3 14x2 24 cells (pdfplumber); 139:4 4x2 8 cells (pdfplumber); 140:1 4x2 8 cells (pdfplumber); 140:2 7x2 14 cells (pdfplumber); 140:3 6x2 12 cells (pdfplumber); 140:4 7x2 14 cells (pdfplumber); 140:5 4x2 8 cells (pdfplumber); 141:1 9x2 16 cells (pdfplumber); 141:2 11x2 20 cells (pdfplumber); 141:3 5x2 10 cells (pdfplumber); 141:4 9x2 18 cells (pdfplumber); 142:1 2x3 6 cells (pdfplumber); 142:2 3x3 9 cells (pdfplumber); 142:3 3x3 9 cells (pdfplumber); 142:4 3x3 9 cells (pdfplumber); 142:5 3x3 9 cells (pdfplumber); 142:6 3x3 9 cells (pdfplumber); 142:7 3x3 9 cells (pdfplumber); 142:8 2x3 6 cells (pdfplumber); 142:9 1x3 3 cells (pdfplumber); 143:1 2x3 6 cells (pdfplumber); 143:2 3x3 9 cells (pdfplumber); 143:3 3x3 9 cells (pdfplumber); 143:4 3x3 9 cells (pdfplumber); 143:5 3x3 9 cells (pdfplumber); 143:6 3x3 9 cells (pdfplumber); 143:7 2x3 6 cells (pdfplumber); 143:8 2x3 6 cells (pdfplumber); 143:9 1x3 3 cells (pdfplumber); 143:10 4x2 8 cells (pdfplumber); 144:1 5x2 10 cells (pdfplumber); 144:2 4x2 8 cells (pdfplumber); 144:3 4x2 8 cells (pdfplumber); 144:4 9x2 18 cells (pdfplumber); 144:5 6x2 12 cells (pdfplumber); 145:1 1x2 2 cells (pdfplumber); 145:2 11x2 15 cells (pdfplumber); 145:3 5x2 10 cells (pdfplumber); 145:4 5x2 10 cells (pdfplumber); 145:5 5x2 10 cells (pdfplumber); 145:6 5x2 10 cells (pdfplumber); 146:1 5x2 10 cells (pdfplumber); 147:1 7x2 12 cells (pdfplumber); 148:1 1x6 6 cells (pdfplumber); 148:2 3x7 12 cells (pdfplumber); 148:3 3x6 13 cells (pdfplumber); 148:4 3x5 11 cells (pdfplumber); 148:5 3x1 3 cells (pdfplumber); 148:6 1x6 6 cells (pdfplumber); 149:1 3x1 3 cells (pdfplumber); 149:2 5x1 4 cells (pdfplumber); 149:3 3x1 3 cells (pdfplumber); 149:4 5x1 4 cells (pdfplumber); 149:5 9x3 27 cells (pdfplumber); 151:1 1x2 2 cells (pdfplumber); 151:2 4x2 8 cells (pdfplumber); 151:3 4x2 8 cells (pdfplumber); 151:4 7x2 14 cells (pdfplumber); 152:1 5x2 10 cells (pdfplumber); 153:1 8x2 16 cells (pdfplumber); 153:2 5x2 10 cells (pdfplumber); 153:3 6x2 12 cells (pdfplumber); 154:1 1x3 3 cells (pdfplumber); 154:2 12x3 36 cells (pdfplumber); 155:1 5x2 10 cells (pdfplumber); 155:2 8x2 16 cells (pdfplumber); 155:3 27x2 46 cells (pdfplumber); 155:4 5x2 10 cells (pdfplumber); 156:1 4x2 8 cells (pdfplumber); 157:1 5x2 10 cells (pdfplumber); 158:1 6x3 18 cells (pdfplumber); 158:2 6x2 12 cells (pdfplumber); 158:3 2x2 4 cells (pdfplumber); 159:1 2x2 4 cells (pdfplumber); 159:2 4x2 8 cells (pdfplumber); 160:1 1x2 2 cells (pdfplumber); 160:2 16x2 26 cells (pdfplumber); 161:1 1x2 2 cells (pdfplumber); 161:2 23x2 36 cells (pdfplumber); 161:3 5x2 10 cells (pdfplumber); 161:4 7x2 14 cells (pdfplumber); 162:1 5x2 10 cells (pdfplumber); 162:2 6x2 12 cells (pdfplumber); 162:3 4x2 7 cells (pdfplumber); 162:4 4x2 8 cells (pdfplumber); 164:1 13x1 13 cells (camelot_stream)
-  Table review flags: YES
+  Financial Position: PDF p[43, 50]; JSON tables p43:t1 15x1, p50:t1 42x1
+    Labeled financial rows: 4/4
+    Statement status: FAIL
+    FAIL: table has a one-column structure (widths [1])
+    REVIEW: comparative periods not both preserved in table (found ['2025'])
+    REVIEW: no key financial figure could be independently matched
+  Profit or Loss: PDF p[30, 44]; JSON tables p30:t1 35x2, p44:t1 41x1
+    Reporting periods: 2025 and 2024
+    Statement status: FAIL
+    FAIL: row labels are missing or detached (2/25 financial rows labeled)
+    FAIL: table has a one-column structure (widths [1, 2])
+    FAIL: source key row 'Profit before tax' is missing from structured table
+    FAIL: source key row 'Profit for the year' is missing from structured table
+    REVIEW: uneven row widths [1, 2]
+    REVIEW: 1 repeated numeric row signature(s) within statement tables
+  Comprehensive Income: PDF p[30, 44]; JSON tables p30:t1 35x2, p44:t1 41x1
+    Reporting periods: 2025 and 2024
+    Statement status: FAIL
+    FAIL: row labels are missing or detached (2/25 financial rows labeled)
+    FAIL: table has a one-column structure (widths [1, 2])
+    FAIL: source key row 'Total comprehensive income' is missing from structured table
+    REVIEW: uneven row widths [1, 2]
+    REVIEW: 1 repeated numeric row signature(s) within statement tables
+  Cash Flows: PDF p[34, 35, 56]; JSON tables p34:t1 37x2, p35:t1 20x2, p56:t1 32x1, p56:t2 7x1
+    Reporting periods: 2025 and 2024
+    Statement status: FAIL
+    FAIL: row labels are missing or detached (14/61 financial rows labeled)
+    FAIL: table has a one-column structure (widths [1, 2])
+    FAIL: source key row 'Increase/decrease in cash' is missing from structured table
+    FAIL: source key row 'Cash at end of year' is missing from structured table
+    REVIEW: uneven row widths [1, 2]
+    REVIEW: 1 repeated numeric row signature(s) within statement tables
+  Changes in Equity: PDF p[32, 33]; JSON tables p32:t1 13x15, p33:t1 12x13
+    Labeled financial rows: 25/25
+    Statement status: REVIEW
+    REVIEW: uneven row widths [13, 15]
+    REVIEW: comparative periods not both preserved in table (found -)
+    REVIEW: table amount(s) not found on the matched PDF statement page: 000000000, 016427943, 03, 04, 045132743, 077606730, 088475791, 09, 090201, 093728, 1, 11
+    REVIEW: no key financial figure could be independently matched
+  Legacy page-wide warnings: 0 figure-coverage and 0 duplicate-row warning group(s) excluded from status; they were not specific to a statement table.
   Overall: FAIL
-    ISSUE: p43 table 1 has suspected collapsed statement columns
-    ISSUE: p44 table 1 has suspected collapsed statement columns
-    ISSUE: p48 table 1 has suspected collapsed statement columns
-    ISSUE: p50 table 1 has suspected collapsed statement columns
-    ISSUE: p56 table 1 has suspected collapsed statement columns
-    ISSUE: p164 table 1 has suspected collapsed statement columns
-    ISSUE: p18 figure coverage below 95% (23/28)
-    ISSUE: p103 figure coverage below 95% (25/30)
-    ISSUE: p146 figure coverage below 95% (6/34)
-    ISSUE: p153 figure coverage below 95% (20/29)
-    ISSUE: p158 figure coverage below 95% (27/29)
-    ISSUE: duplicate rows: p30 table 1, p31 table 1, p35 table 1, p70 table 2, p89 table 3, p94 table 2, p95 table 1, p104 table 2, p137 table 3, p141 table 2, p141 table 4, p142 table 8, p143 table 7, p143 table 8, p145 table 2, p145 table 3, p145 table 4, p145 table 5, p161 table 2
+  Normalization readiness: NOT READY
 
 REPORT: Dashen_2023
   JSON syntax: PASS
   Bank/year: PASS (Dashen Bank 2023)
   Page count: PASS (JSON 63, PDF 63, page objects 63)
-  Financial Position: text PASS [8, 21, 24, 26, 30, 34, 35, 38, 39, 43, 44, 45, 47, 56, 60, 61, 62]; structured table PASS [21, 24, 26, 30, 34, 35, 38, 39, 43, 44, 45, 47, 56, 60, 61, 62]
-  Profit or Loss: text PASS [12, 18, 26, 30, 32, 44, 60, 61]; structured table PASS [18, 26, 30, 32, 44, 61]
-  Comprehensive Income: text PASS [12, 20, 21, 23, 26, 27, 28, 34, 49, 50, 55]; structured table PASS [21, 26, 27, 28, 34, 49, 50, 55]
-  Cash Flows: text PASS [18, 21, 25, 26, 32, 58]; structured table PASS [18, 21, 26, 32, 58]
-  Changes in Equity: text PASS [18, 21, 26]; structured table PASS [18, 21, 26]
-  PDF figure comparison (unique numeric tokens):
-    p21: 17/18 (94%)
-    p24: 97/110 (88%)
-    p26: 15/15 (100%)
-    p27: 11/11 (100%)
-    p28: 11/11 (100%)
-    p30: 11/11 (100%)
-    p32: 11/11 (100%)
-    p34: 12/12 (100%)
-    p35: 11/11 (100%)
-    p38: 12/12 (100%)
-    p39: 71/78 (91%)
-    p43: 66/79 (84%)
-    p44: 30/94 (32%)
-    p45: 22/52 (42%)
-    p47: 34/36 (94%)
-    p49: 78/138 (57%)
-    p50: 54/91 (59%)
-    p55: 88/89 (99%)
-    p56: 42/42 (100%)
-    p58: 59/85 (69%)
-    p60: 76/114 (67%)
-    p61: 55/90 (61%)
-    p62: 53/53 (100%)
-  Tables: 165
-    2:1 2x4 0 cells (pdfplumber); 3:1 3x2 1 cells (pdfplumber); 4:1 1x2 2 cells (pdfplumber); 4:2 5x3 4 cells (pdfplumber); 4:3 3x3 3 cells (pdfplumber); 4:4 3x1 3 cells (pdfplumber); 4:5 1x3 1 cells (pdfplumber); 4:6 2x1 2 cells (pdfplumber); 4:7 3x3 3 cells (pdfplumber); 4:8 4x1 4 cells (pdfplumber); 4:9 2x1 2 cells (pdfplumber); 4:10 3x1 3 cells (pdfplumber); 4:11 3x1 3 cells (pdfplumber); 4:12 3x1 3 cells (pdfplumber); 4:13 3x1 3 cells (pdfplumber); 4:14 3x1 3 cells (pdfplumber); 4:15 3x3 3 cells (pdfplumber); 4:16 3x5 3 cells (pdfplumber); 4:17 3x1 3 cells (pdfplumber); 4:18 3x1 3 cells (pdfplumber); 4:19 3x1 3 cells (pdfplumber); 5:1 1x2 2 cells (pdfplumber); 6:1 2x2 2 cells (pdfplumber); 6:2 2x1 2 cells (pdfplumber); 6:3 2x1 2 cells (pdfplumber); 6:4 1x3 3 cells (pdfplumber); 6:5 2x1 2 cells (pdfplumber); 6:6 2x1 2 cells (pdfplumber); 7:1 2x3 2 cells (pdfplumber); 7:2 1x3 3 cells (pdfplumber); 7:3 1x3 3 cells (pdfplumber); 7:4 1x5 5 cells (pdfplumber); 7:5 1x3 3 cells (pdfplumber); 7:6 1x3 3 cells (pdfplumber); 7:7 1x2 2 cells (pdfplumber); 7:8 1x3 3 cells (pdfplumber); 7:9 1x3 3 cells (pdfplumber); 7:10 1x3 3 cells (pdfplumber); 7:11 1x3 3 cells (pdfplumber); 7:12 2x1 2 cells (pdfplumber); 7:13 1x4 4 cells (pdfplumber); 7:14 1x2 2 cells (pdfplumber); 8:1 1x2 2 cells (pdfplumber); 9:1 2x3 2 cells (pdfplumber); 9:2 1x2 2 cells (pdfplumber); 9:3 1x3 3 cells (pdfplumber); 9:4 1x3 3 cells (pdfplumber); 9:5 1x4 4 cells (pdfplumber); 9:6 1x3 3 cells (pdfplumber); 9:7 1x2 2 cells (pdfplumber); 9:8 1x3 3 cells (pdfplumber); 9:9 1x3 3 cells (pdfplumber); 9:10 1x3 3 cells (pdfplumber); 9:11 1x3 3 cells (pdfplumber); 10:1 1x2 2 cells (pdfplumber); 10:2 1x2 0 cells (pdfplumber); 11:1 1x2 2 cells (pdfplumber); 12:1 1x2 2 cells (pdfplumber); 12:2 2x1 0 cells (pdfplumber); 12:3 3x3 0 cells (pdfplumber); 12:4 2x1 0 cells (pdfplumber); 13:1 1x2 2 cells (pdfplumber); 14:1 1x2 2 cells (pdfplumber); 15:1 4x3 2 cells (pdfplumber); 15:2 1x2 2 cells (pdfplumber); 15:3 1x3 3 cells (pdfplumber); 15:4 1x3 3 cells (pdfplumber); 15:5 3x1 1 cells (pdfplumber); 17:1 2x2 2 cells (pdfplumber); 18:1 5x6 4 cells (pdfplumber); 19:1 4x8 6 cells (pdfplumber); 20:1 4x9 8 cells (pdfplumber); 20:2 2x1 2 cells (pdfplumber); 20:3 2x1 1 cells (pdfplumber); 20:4 4x1 0 cells (pdfplumber); 20:5 2x1 1 cells (pdfplumber); 21:1 4x10 8 cells (pdfplumber); 22:1 4x10 9 cells (pdfplumber); 23:1 7x14 13 cells (pdfplumber); 24:1 6x10 9 cells (pdfplumber); 24:2 1x2 1 cells (pdfplumber); 25:1 5x11 7 cells (pdfplumber); 25:2 2x1 2 cells (pdfplumber); 26:1 4x10 9 cells (pdfplumber); 27:1 4x10 8 cells (pdfplumber); 28:1 4x9 10 cells (pdfplumber); 29:1 4x10 9 cells (pdfplumber); 30:1 4x9 9 cells (pdfplumber); 31:1 4x9 9 cells (pdfplumber); 32:1 4x10 9 cells (pdfplumber); 33:1 5x11 8 cells (pdfplumber); 34:1 4x10 9 cells (pdfplumber); 35:1 4x9 9 cells (pdfplumber); 36:1 4x9 9 cells (pdfplumber); 36:2 5x3 4 cells (pdfplumber); 36:3 2x1 2 cells (pdfplumber); 36:4 2x1 2 cells (pdfplumber); 37:1 4x10 9 cells (pdfplumber); 37:2 3x2 1 cells (pdfplumber); 37:3 31x2 25 cells (pdfplumber); 37:4 4x2 3 cells (pdfplumber); 38:1 4x10 7 cells (pdfplumber); 38:2 9x4 21 cells (pdfplumber); 38:3 6x1 4 cells (pdfplumber); 39:1 4x8 6 cells (pdfplumber); 39:2 7x2 3 cells (pdfplumber); 39:3 3x1 2 cells (pdfplumber); 40:1 4x8 6 cells (pdfplumber); 40:2 10x3 13 cells (pdfplumber); 40:3 14x3 18 cells (pdfplumber); 41:1 4x8 6 cells (pdfplumber); 41:2 2x1 2 cells (pdfplumber); 41:3 23x7 64 cells (pdfplumber); 42:1 4x8 6 cells (pdfplumber); 42:2 4x3 5 cells (pdfplumber); 42:3 4x3 5 cells (pdfplumber); 43:1 4x8 6 cells (pdfplumber); 43:2 13x1 6 cells (pdfplumber); 43:3 3x1 2 cells (pdfplumber); 44:1 4x8 7 cells (pdfplumber); 44:2 11x2 3 cells (pdfplumber); 44:3 9x3 9 cells (pdfplumber); 44:4 2x2 1 cells (pdfplumber); 44:5 2x1 1 cells (pdfplumber); 44:6 3x1 2 cells (pdfplumber); 44:7 3x1 1 cells (pdfplumber); 45:1 5x8 7 cells (pdfplumber); 45:2 2x1 2 cells (pdfplumber); 45:3 28x4 14 cells (pdfplumber); 45:4 15x2 10 cells (pdfplumber); 46:1 4x8 6 cells (pdfplumber); 46:2 4x1 3 cells (pdfplumber); 46:3 14x3 11 cells (pdfplumber); 47:1 4x8 6 cells (pdfplumber); 47:2 11x1 8 cells (pdfplumber); 47:3 7x2 4 cells (pdfplumber); 48:1 5x10 8 cells (pdfplumber); 48:2 5x2 5 cells (pdfplumber); 48:3 12x2 7 cells (pdfplumber); 49:1 4x11 7 cells (pdfplumber); 50:1 4x11 7 cells (pdfplumber); 50:2 2x3 1 cells (pdfplumber); 51:1 4x11 7 cells (pdfplumber); 52:1 4x11 7 cells (pdfplumber); 53:1 4x9 7 cells (pdfplumber); 54:1 19x12 15 cells (pdfplumber); 54:2 3x1 3 cells (pdfplumber); 54:3 4x2 2 cells (pdfplumber); 54:4 2x1 1 cells (pdfplumber); 55:1 4x9 8 cells (pdfplumber); 55:2 3x1 1 cells (pdfplumber); 56:1 4x10 8 cells (pdfplumber); 57:1 4x9 7 cells (pdfplumber); 58:1 13x14 16 cells (pdfplumber); 58:2 6x4 6 cells (pdfplumber); 59:1 10x14 20 cells (pdfplumber); 59:2 7x3 4 cells (pdfplumber); 59:3 18x3 14 cells (pdfplumber); 60:1 12x12 14 cells (pdfplumber); 60:2 2x2 2 cells (pdfplumber); 60:3 9x1 6 cells (pdfplumber); 61:1 7x12 11 cells (pdfplumber); 61:2 4x2 2 cells (pdfplumber); 62:1 6x6 5 cells (pdfplumber); 63:1 1x2 0 cells (pdfplumber)
-  Table review flags: NO
+  Financial Position: PDF p[24]; JSON tables p24:t1 6x10, p24:t2 1x2
+    Labeled financial rows: 6/7
+    Reporting periods: 2023 and 2022
+    Statement status: FAIL
+    FAIL: Total assets table value(s) ['000', '1', '100', '101656425', '10404444', '111111', '11206670', '114848093', '11957305', '12', '12171707', '125322391', '12593', '1270328', '12808', '128300', '13', '14', '1431', '14380420', '1439956', '15', '1503113', '16', '16036845', '17', '18183', '1824326', '184595', '19', '19318541', '20', '21', '22', '22002233', '222555111', '2255', '23', '24', '25', '27', '2774486', '28', '29', '292069', '2999509', '3', '30', '31', '3147590', '32', '32049', '3527133', '4111186666', '422567', '4250560', '4417405', '444222', '444555', '444555777666', '44640932', '4774838', '485979', '5152367', '555555222', '555888', '6499675', '651407', '6836735', '6863215', '72188', '730279', '747260', '74867993', '777000999', '8299585', '8548363', '87651', '888555', '8888208888', '893506', '900908', '906584', '9117185', '91235884', '9344559', '95045806', '96772'] do not appear on the corresponding PDF statement page
+    FAIL: Total liabilities table value(s) ['000', '1', '100', '10404444', '111111', '11206670', '114848093', '11957305', '12', '12171707', '12593', '1270328', '12808', '128300', '13', '14', '1431', '14380420', '1439956', '15', '1503113', '16', '16036845', '17', '18183', '1824326', '184595', '19', '19318541', '20', '21', '22', '22002233', '222555111', '2255', '23', '24', '25', '27', '2774486', '28', '29', '292069', '2999509', '3', '30', '31', '3147590', '32', '32049', '3527133', '4111186666', '422567', '4250560', '4417405', '444222', '444555', '444555777666', '44640932', '4774838', '485979', '5152367', '555555222', '555888', '6499675', '651407', '6836735', '6863215', '72188', '730279', '747260', '74867993', '777000999', '8299585', '8548363', '87651', '888555', '8888208888', '893506', '900908', '906584', '9117185', '91235884', '9344559', '95045806', '96772'] do not appear on the corresponding PDF statement page
+    FAIL: Total equity table value(s) ['000', '1', '100', '101656425', '10404444', '111111', '11206670', '114848093', '116036845', '11957305', '12', '12171707', '125322391', '12593', '1270328', '12808', '128300', '13', '14', '1431', '1439956', '144640932', '15', '1503113', '16', '16036845', '17', '18183', '1824326', '184595', '19', '20', '21', '22', '22002233', '222555111', '2255', '23', '24', '25', '27', '2774486', '28', '29', '292069', '2999509', '3', '30', '31', '3147590', '32', '32049', '3527133', '4111186666', '422567', '4250560', '4417405', '444222', '444555', '444555777666', '44640932', '4774838', '485979', '5152367', '555555222', '555888', '6499675', '651407', '6836735', '6863215', '72188', '730279', '747260', '74867993', '777000999', '8299585', '8548363', '87651', '888555', '8888208888', '893506', '900908', '906584', '9117185', '91235884', '9344559', '95045806', '96772'] do not appear on the corresponding PDF statement page
+    REVIEW: uneven row widths [2, 10]
+    REVIEW: table amount(s) not found on the matched PDF statement page: 0, 001, 008, 01, 024083, 03, 034, 096964, 099724, 099834, 111111, 1202
+    Excluded note-page title matches: p30, p34, p44, p47
+  Profit or Loss: PDF title not confidently located; JSON text candidates [12, 18, 21, 26, 30, 32, 44, 60, 61]
+    Statement status: REVIEW
+    REVIEW: no unambiguous source statement page found in first 80 PDF pages
+    REVIEW: title-like text was found in notes on PDF pages [18, 32]
+  Comprehensive Income: PDF title not confidently located; JSON text candidates [12, 21, 26, 44, 49]
+    Statement status: REVIEW
+    REVIEW: no unambiguous source statement page found in first 80 PDF pages
+  Cash Flows: PDF title not confidently located; JSON text candidates [18, 21, 25, 26, 58]
+    Statement status: REVIEW
+    REVIEW: no unambiguous source statement page found in first 80 PDF pages
+    REVIEW: title-like text was found in notes on PDF pages [18]
+  Changes in Equity: PDF p[25]; JSON tables p25:t1 5x11, p25:t2 2x1
+    Labeled financial rows: 4/7
+    Statement status: FAIL
+    FAIL: table has a one-column structure (widths [1, 11])
+    FAIL: source key row 'Year-end equity balance' is missing from structured table
+    REVIEW: uneven row widths [1, 11]
+    REVIEW: comparative periods not both preserved in table (found -)
+    REVIEW: table amount(s) not found on the matched PDF statement page: -5, 0, 001, 003821, 00708, 0088228811, 023083, 0297, 03, 059, 09, 1372
+    Excluded note-page title matches: p18
+  Legacy page-wide warnings: 0 figure-coverage and 0 duplicate-row warning group(s) excluded from status; they were not specific to a statement table.
   Overall: FAIL
-    ISSUE: p21 figure coverage below 95% (17/18)
-    ISSUE: p24 figure coverage below 95% (97/110)
-    ISSUE: p39 figure coverage below 95% (71/78)
-    ISSUE: p43 figure coverage below 95% (66/79)
-    ISSUE: p44 figure coverage below 95% (30/94)
-    ISSUE: p45 figure coverage below 95% (22/52)
-    ISSUE: p47 figure coverage below 95% (34/36)
-    ISSUE: p49 figure coverage below 95% (78/138)
-    ISSUE: p50 figure coverage below 95% (54/91)
-    ISSUE: p58 figure coverage below 95% (59/85)
-    ISSUE: p60 figure coverage below 95% (76/114)
-    ISSUE: p61 figure coverage below 95% (55/90)
-    ISSUE: malformed/empty tables: p2 table 1, p10 table 2, p12 table 2, p12 table 3, p12 table 4, p20 table 4, p63 table 1
-    ISSUE: duplicate rows: p45 table 3, p54 table 1
+  Normalization readiness: NOT READY
 
 REPORT: Dashen_2024
   JSON syntax: PASS
   Bank/year: PASS (Dashen Bank 2024)
   Page count: PASS (JSON 126, PDF 126, page objects 126)
-  Financial Position: text PASS [36, 37, 43, 48, 52, 60, 68, 71, 77, 79, 86, 87, 88, 91, 94, 95, 113, 120, 122, 124]; structured table PASS [43, 48, 86, 91, 95, 113, 122]
-  Profit or Loss: text PASS [23, 36, 37, 47, 52, 60, 64, 88, 121, 123]; structured table PASS [64, 88, 121]
-  Comprehensive Income: text PASS [23, 36, 37, 41, 43, 47, 52, 54, 56, 68, 99, 101, 111, 115]; structured table PASS [43, 101]
-  Cash Flows: text PASS [36, 37, 43, 51, 52, 64, 116]; structured table PASS [43, 51]
-  Changes in Equity: text PASS [36, 37, 43, 52]; structured table PASS [43]
-  PDF figure comparison (unique numeric tokens):
-    p43: 1/3 (33%)
-    p48: 26/54 (48%)
-    p51: 4/37 (11%)
-    p64: 0/2 (0%)
-    p86: 0/55 (0%)
-    p88: 4/20 (20%)
-    p91: 3/35 (9%)
-    p95: 0/7 (0%)
-    p101: 1/62 (2%)
-    p113: 1/27 (4%)
-    p121: 0/44 (0%)
-    p122: 0/48 (0%)
-  Tables: 127
-    1:1 2x2 1 cells (pdfplumber); 3:1 1x2 1 cells (pdfplumber); 5:1 4x3 2 cells (pdfplumber); 6:1 2x2 1 cells (pdfplumber); 6:2 2x1 1 cells (pdfplumber); 7:1 2x1 1 cells (pdfplumber); 8:1 2x2 1 cells (pdfplumber); 9:1 2x1 1 cells (pdfplumber); 10:1 2x1 1 cells (pdfplumber); 13:1 2x1 1 cells (pdfplumber); 17:1 2x1 1 cells (pdfplumber); 17:2 1x2 1 cells (pdfplumber); 18:1 2x1 1 cells (pdfplumber); 18:2 2x2 1 cells (pdfplumber); 18:3 2x2 2 cells (pdfplumber); 18:4 2x2 2 cells (pdfplumber); 18:5 3x2 1 cells (pdfplumber); 19:1 8x4 3 cells (pdfplumber); 19:2 5x2 3 cells (pdfplumber); 19:3 2x1 1 cells (pdfplumber); 19:4 2x1 0 cells (pdfplumber); 21:1 2x2 2 cells (pdfplumber); 21:2 5x2 1 cells (pdfplumber); 21:3 1x2 1 cells (pdfplumber); 21:4 2x1 2 cells (pdfplumber); 22:1 5x3 4 cells (pdfplumber); 23:1 2x1 2 cells (pdfplumber); 23:2 2x2 0 cells (pdfplumber); 24:1 3x1 3 cells (pdfplumber); 24:2 3x1 3 cells (pdfplumber); 31:1 2x1 1 cells (pdfplumber); 32:1 2x1 1 cells (pdfplumber); 33:1 2x1 1 cells (pdfplumber); 36:1 2x1 0 cells (pdfplumber); 36:2 2x1 1 cells (pdfplumber); 37:1 3x2 2 cells (pdfplumber); 38:1 5x3 6 cells (pdfplumber); 41:1 4x1 0 cells (pdfplumber); 43:1 31x4 34 cells (camelot_stream); 43:2 13x1 13 cells (camelot_stream); 47:1 3x4 2 cells (pdfplumber); 48:1 41x4 124 cells (camelot_stream); 49:1 1x2 1 cells (pdfplumber); 51:1 8x4 23 cells (camelot_stream); 52:1 2x2 1 cells (pdfplumber); 58:1 1x2 2 cells (pdfplumber); 60:1 1x2 2 cells (pdfplumber); 60:2 1x2 1 cells (pdfplumber); 60:3 1x2 0 cells (pdfplumber); 61:1 1x2 0 cells (pdfplumber); 62:1 1x2 1 cells (pdfplumber); 64:1 35x2 38 cells (camelot_stream); 64:2 11x2 20 cells (camelot_stream); 73:1 6x4 6 cells (pdfplumber); 73:2 2x1 2 cells (pdfplumber); 73:3 2x1 2 cells (pdfplumber); 74:1 4x2 3 cells (pdfplumber); 75:1 8x1 8 cells (pdfplumber); 75:2 3x1 2 cells (pdfplumber); 76:1 9x4 21 cells (pdfplumber); 77:1 6x1 4 cells (pdfplumber); 78:1 7x2 3 cells (pdfplumber); 79:1 2x1 2 cells (pdfplumber); 79:2 2x1 1 cells (pdfplumber); 80:1 10x3 13 cells (pdfplumber); 81:1 14x3 18 cells (pdfplumber); 82:1 2x1 2 cells (pdfplumber); 83:1 10x7 23 cells (pdfplumber); 83:2 5x4 17 cells (pdfplumber); 83:3 6x4 16 cells (pdfplumber); 84:1 4x3 5 cells (pdfplumber); 85:1 4x3 5 cells (pdfplumber); 86:1 13x1 6 cells (pdfplumber); 87:1 3x1 2 cells (pdfplumber); 88:1 16x4 13 cells (pdfplumber); 88:2 4x1 2 cells (pdfplumber); 88:3 4x1 1 cells (pdfplumber); 89:1 9x3 8 cells (pdfplumber); 90:1 3x1 2 cells (pdfplumber); 90:2 15x2 6 cells (pdfplumber); 91:1 15x4 12 cells (pdfplumber); 92:1 3x1 2 cells (pdfplumber); 92:2 2x1 1 cells (pdfplumber); 93:1 12x2 10 cells (pdfplumber); 94:1 7x1 6 cells (pdfplumber); 95:1 7x2 3 cells (pdfplumber); 96:1 5x2 4 cells (pdfplumber); 96:2 12x2 7 cells (pdfplumber); 97:1 2x2 0 cells (pdfplumber); 98:1 1x2 2 cells (pdfplumber); 99:1 1x2 0 cells (pdfplumber); 100:1 1x2 2 cells (pdfplumber); 101:1 1x2 0 cells (pdfplumber); 101:2 2x1 2 cells (pdfplumber); 101:3 2x1 1 cells (pdfplumber); 101:4 7x2 3 cells (pdfplumber); 102:1 1x2 2 cells (pdfplumber); 103:1 1x2 0 cells (pdfplumber); 104:1 1x2 2 cells (pdfplumber); 105:1 3x2 4 cells (pdfplumber); 105:2 1x2 0 cells (pdfplumber); 106:1 1x2 2 cells (pdfplumber); 106:2 3x1 2 cells (pdfplumber); 107:1 3x1 1 cells (pdfplumber); 108:1 14x5 10 cells (pdfplumber); 109:1 6x2 7 cells (pdfplumber); 109:2 3x1 1 cells (pdfplumber); 110:1 4x1 4 cells (pdfplumber); 112:1 2x1 2 cells (pdfplumber); 113:1 22x2 26 cells (camelot_stream); 117:1 3x2 3 cells (pdfplumber); 118:1 4x3 2 cells (pdfplumber); 118:2 19x1 19 cells (pdfplumber); 118:3 3x1 1 cells (pdfplumber); 119:1 3x2 1 cells (pdfplumber); 119:2 1x2 1 cells (pdfplumber); 119:3 10x1 9 cells (pdfplumber); 119:4 5x1 5 cells (pdfplumber); 120:1 3x3 3 cells (pdfplumber); 120:2 7x3 8 cells (pdfplumber); 121:1 5x2 3 cells (pdfplumber); 121:2 2x2 2 cells (pdfplumber); 122:1 9x5 7 cells (pdfplumber); 123:1 2x2 1 cells (pdfplumber); 124:1 3x3 2 cells (pdfplumber); 126:1 2x1 0 cells (pdfplumber); 126:2 1x2 0 cells (pdfplumber)
-  Table review flags: YES
+  Financial Position: PDF p[48]; JSON tables p48:t1 41x4
+    Labeled financial rows: 32/32
+    Reporting periods: 2024 and 2023
+    PDF-matched key figures: Total assets, Total liabilities, Total equity
+    Statement status: PASS
+    Excluded note-page title matches: p36, p37, p43, p60, p68, p73, p77, p79
+  Profit or Loss: PDF p[47]; JSON tables p47:t1 3x4
+    Labeled financial rows: 1/1
+    Reporting periods: 2024 and 2023
+    Statement status: FAIL
+    FAIL: source key row 'Profit for the year' is missing from structured table
+    REVIEW: table amount(s) not found on the matched PDF statement page: 0
+    Excluded note-page title matches: p43, p64
+  Comprehensive Income: PDF p[47]; JSON tables p47:t1 3x4
+    Labeled financial rows: 1/1
+    Reporting periods: 2024 and 2023
+    Statement status: FAIL
+    FAIL: source key row 'Total comprehensive income' is missing from structured table
+    REVIEW: table amount(s) not found on the matched PDF statement page: 0
+    Excluded note-page title matches: p43
+  Cash Flows: PDF p[51]; JSON tables p51:t1 8x4
+    Labeled financial rows: 5/5
+    Reporting periods: 2024 and 2023
+    Statement status: FAIL
+    FAIL: source key row 'Increase/decrease in cash' is missing from structured table
+    Excluded note-page title matches: p36, p37, p43
+  Changes in Equity: PDF p[49, 50]; JSON tables p49:t1 1x2
+    Statement status: FAIL
+    FAIL: row labels are missing or detached (0/1 financial rows labeled)
+    FAIL: source key row 'Year-end equity balance' is missing from structured table
+    REVIEW: comparative periods not both preserved in table (found -)
+    REVIEW: table amount(s) not found on the matched PDF statement page: 21
+    Excluded note-page title matches: p36, p37, p43
+  Legacy page-wide warnings: 0 figure-coverage and 0 duplicate-row warning group(s) excluded from status; they were not specific to a statement table.
   Overall: FAIL
-    ISSUE: review required at p43 table 1: low_camelot_parsing_accuracy
-    ISSUE: p43 table 2 has suspected collapsed statement columns
-    ISSUE: p64 table 1 has suspected collapsed statement columns
-    ISSUE: p64 table 2 has suspected collapsed statement columns
-    ISSUE: p113 table 1 has suspected collapsed statement columns
-    ISSUE: review required at p113 table 1: low_camelot_parsing_accuracy
-    ISSUE: p43 figure coverage below 95% (1/3)
-    ISSUE: p48 figure coverage below 95% (26/54)
-    ISSUE: p51 figure coverage below 95% (4/37)
-    ISSUE: p64 figure coverage below 95% (0/2)
-    ISSUE: p86 figure coverage below 95% (0/55)
-    ISSUE: p88 figure coverage below 95% (4/20)
-    ISSUE: p91 figure coverage below 95% (3/35)
-    ISSUE: p95 figure coverage below 95% (0/7)
-    ISSUE: p101 figure coverage below 95% (1/62)
-    ISSUE: p113 figure coverage below 95% (1/27)
-    ISSUE: p121 figure coverage below 95% (0/44)
-    ISSUE: p122 figure coverage below 95% (0/48)
-    ISSUE: malformed/empty tables: p19 table 4, p23 table 2, p36 table 1, p41 table 1, p60 table 3, p61 table 1, p97 table 1, p99 table 1, p101 table 1, p103 table 1, p105 table 2, p126 table 1, p126 table 2
-    ISSUE: duplicate rows: p21 table 1, p38 table 1, p93 table 1, p101 table 4, p108 table 1, p113 table 1, p117 table 1, p121 table 1
+  Normalization readiness: NOT READY
 
 REPORT: Dashen_2025
   JSON syntax: PASS
   Bank/year: PASS (Dashen Bank 2025)
   Page count: PASS (JSON 124, PDF 124, page objects 124)
-  Financial Position: text PASS [17, 35, 36, 37, 38, 40, 41, 43, 45, 46, 47, 48, 49, 50, 51, 52, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 75, 76, 77, 78, 79, 81, 82, 83, 84, 85, 86, 88, 89, 90, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 109, 110, 112, 113, 114, 116, 117, 118, 119, 120, 121, 122]; structured table PASS [35, 36, 37, 38, 40, 41, 43, 45, 46, 49, 50, 51, 52, 57, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 75, 76, 78, 79, 81, 82, 83, 84, 88, 89, 92, 93, 94, 96, 97, 98, 100, 101, 102, 103, 104, 105, 113, 114, 116, 117, 118, 119, 120, 121]
-  Profit or Loss: text PASS [22, 35, 45, 58, 62, 86]; structured table PASS [35, 45]
-  Comprehensive Income: text PASS [22, 35, 39, 41, 45, 50, 52, 54, 66, 97, 99, 110, 114]; structured table PASS [35, 41, 45]
-  Cash Flows: text PASS [35, 41, 49, 50, 62]; structured table PASS [35, 41, 49]
-  Changes in Equity: text PASS [35, 41, 50]; structured table PASS [35, 41]
-  PDF figure comparison (unique numeric tokens):
-    p36: 2/68 (3%)
-    p37: 38/56 (68%)
-    p38: 33/52 (63%)
-    p40: 20/39 (51%)
-    p41: 0/2 (0%)
-    p43: 20/40 (50%)
-    p45: 41/89 (46%)
-    p46: 44/89 (49%)
-    p49: 26/97 (27%)
-    p50: 16/30 (53%)
-    p51: 32/52 (62%)
-    p52: 11/36 (31%)
-    p57: 29/44 (66%)
-    p59: 23/41 (56%)
-    p60: 13/34 (38%)
-    p62: 24/48 (50%)
-    p63: 25/39 (64%)
-    p64: 14/40 (35%)
-    p65: 24/49 (49%)
-    p66: 17/36 (47%)
-    p67: 30/46 (65%)
-    p68: 24/43 (56%)
-    p69: 19/37 (51%)
-    p70: 19/39 (49%)
-    p71: 1/31 (3%)
-    p72: 0/24 (0%)
-    p73: 13/42 (31%)
-    p75: 22/38 (58%)
-    p76: 3/106 (3%)
-    p78: 34/51 (67%)
-    p79: 31/45 (69%)
-    p81: 28/52 (54%)
-    p82: 23/32 (72%)
-    p83: 18/28 (64%)
-    p84: 8/97 (8%)
-    p88: 9/43 (21%)
-    p89: 15/88 (17%)
-    p92: 14/67 (21%)
-    p93: 9/35 (26%)
-    p94: 14/54 (26%)
-    p96: 27/115 (23%)
-    p97: 37/115 (32%)
-    p98: 34/64 (53%)
-    p100: 16/117 (14%)
-    p101: 30/102 (29%)
-    p102: 26/104 (25%)
-    p103: 32/110 (29%)
-    p104: 3/60 (5%)
-    p105: 48/82 (59%)
-    p113: 22/50 (44%)
-    p114: 25/52 (48%)
-    p116: 0/64 (0%)
-    p117: 29/64 (45%)
-    p118: 18/99 (18%)
-    p119: 12/74 (16%)
-    p120: 1/93 (1%)
-    p121: 0/76 (0%)
-  Tables: 165
-    1:1 1x2 1 cells (pdfplumber); 5:1 2x1 1 cells (pdfplumber); 6:1 5x5 4 cells (pdfplumber); 6:2 3x4 1 cells (pdfplumber); 6:3 3x1 3 cells (pdfplumber); 6:4 2x1 2 cells (pdfplumber); 6:5 2x1 2 cells (pdfplumber); 6:6 4x3 4 cells (pdfplumber); 6:7 2x1 1 cells (pdfplumber); 6:8 2x1 2 cells (pdfplumber); 6:9 3x1 3 cells (pdfplumber); 6:10 2x1 1 cells (pdfplumber); 6:11 2x1 1 cells (pdfplumber); 6:12 2x1 1 cells (pdfplumber); 6:13 2x1 2 cells (pdfplumber); 6:14 3x1 3 cells (pdfplumber); 6:15 3x1 3 cells (pdfplumber); 6:16 3x1 3 cells (pdfplumber); 6:17 3x5 3 cells (pdfplumber); 6:18 3x1 3 cells (pdfplumber); 6:19 3x1 3 cells (pdfplumber); 17:1 2x1 2 cells (pdfplumber); 17:2 4x2 3 cells (pdfplumber); 18:1 19x1 0 cells (pdfplumber); 19:1 2x1 2 cells (pdfplumber); 19:2 4x2 4 cells (pdfplumber); 19:3 2x1 2 cells (pdfplumber); 19:4 2x1 2 cells (pdfplumber); 20:1 2x1 2 cells (pdfplumber); 20:2 2x2 2 cells (pdfplumber); 20:3 2x1 1 cells (pdfplumber); 20:4 2x1 0 cells (pdfplumber); 20:5 2x1 1 cells (pdfplumber); 20:6 3x1 0 cells (pdfplumber); 21:1 2x1 2 cells (pdfplumber); 21:2 2x1 2 cells (pdfplumber); 22:1 2x1 2 cells (pdfplumber); 22:2 2x1 1 cells (pdfplumber); 23:1 2x1 2 cells (pdfplumber); 23:2 3x1 3 cells (pdfplumber); 23:3 4x1 3 cells (pdfplumber); 23:4 3x1 3 cells (pdfplumber); 23:5 2x3 2 cells (pdfplumber); 23:6 2x1 1 cells (pdfplumber); 23:7 2x1 1 cells (pdfplumber); 35:1 11x1 11 cells (camelot_stream); 36:1 5x2 5 cells (pdfplumber); 37:1 73x5 183 cells (camelot_stream); 37:2 38x3 81 cells (camelot_stream); 38:1 41x4 134 cells (camelot_stream); 39:1 2x1 2 cells (pdfplumber); 39:2 4x1 4 cells (pdfplumber); 40:1 57x1 57 cells (camelot_stream); 41:1 29x1 29 cells (camelot_stream); 41:2 13x1 13 cells (camelot_stream); 43:1 64x1 64 cells (camelot_stream); 45:1 61x4 191 cells (camelot_stream); 46:1 66x1 66 cells (camelot_stream); 47:1 1x2 2 cells (pdfplumber); 49:1 54x4 190 cells (camelot_stream); 50:1 59x2 62 cells (camelot_stream); 51:1 59x4 127 cells (camelot_stream); 52:1 53x2 57 cells (camelot_stream); 57:1 61x3 71 cells (camelot_stream); 59:1 62x2 66 cells (camelot_stream); 60:1 60x2 62 cells (camelot_stream); 62:1 68x2 74 cells (camelot_stream); 62:2 16x5 40 cells (camelot_stream); 63:1 73x2 79 cells (camelot_stream); 64:1 63x2 67 cells (camelot_stream); 65:1 55x1 55 cells (camelot_stream); 66:1 60x2 63 cells (camelot_stream); 67:1 70x2 76 cells (camelot_stream); 68:1 60x2 61 cells (camelot_stream); 69:1 62x2 67 cells (camelot_stream); 70:1 63x5 179 cells (camelot_stream); 71:1 5x3 4 cells (pdfplumber); 71:2 2x1 2 cells (pdfplumber); 71:3 2x1 2 cells (pdfplumber); 72:1 4x2 4 cells (pdfplumber); 72:2 2x1 2 cells (pdfplumber); 73:1 3x2 1 cells (pdfplumber); 73:2 24x2 23 cells (pdfplumber); 73:3 7x2 5 cells (pdfplumber); 73:4 2x1 1 cells (pdfplumber); 74:1 9x4 21 cells (pdfplumber); 74:2 2x1 2 cells (pdfplumber); 75:1 6x1 4 cells (pdfplumber); 76:1 7x2 8 cells (pdfplumber); 77:1 2x1 2 cells (pdfplumber); 77:2 2x1 1 cells (pdfplumber); 78:1 10x3 14 cells (pdfplumber); 78:2 2x1 2 cells (pdfplumber); 79:1 14x3 24 cells (pdfplumber); 79:2 2x1 2 cells (pdfplumber); 80:1 2x1 2 cells (pdfplumber); 81:1 10x7 23 cells (pdfplumber); 81:2 5x2 10 cells (pdfplumber); 81:3 4x4 16 cells (pdfplumber); 82:1 4x3 5 cells (pdfplumber); 83:1 4x3 5 cells (pdfplumber); 84:1 15x3 11 cells (pdfplumber); 85:1 3x1 2 cells (pdfplumber); 86:1 9x4 6 cells (pdfplumber); 86:2 4x1 2 cells (pdfplumber); 86:3 4x1 2 cells (pdfplumber); 87:1 9x3 10 cells (pdfplumber); 88:1 2x1 2 cells (pdfplumber); 88:2 15x2 9 cells (pdfplumber); 88:3 2x1 1 cells (pdfplumber); 89:1 16x4 21 cells (pdfplumber); 90:1 3x1 2 cells (pdfplumber); 90:2 2x1 1 cells (pdfplumber); 90:3 2x1 1 cells (pdfplumber); 91:1 7x2 7 cells (pdfplumber); 92:1 7x1 6 cells (pdfplumber); 92:2 2x1 2 cells (pdfplumber); 93:1 7x2 4 cells (pdfplumber); 94:1 5x2 5 cells (pdfplumber); 94:2 2x1 2 cells (pdfplumber); 94:3 2x2 2 cells (pdfplumber); 94:4 4x1 3 cells (pdfplumber); 95:1 2x1 0 cells (pdfplumber); 96:1 77x4 237 cells (camelot_stream); 97:1 67x4 185 cells (camelot_stream); 98:1 54x5 177 cells (camelot_stream); 99:1 2x1 2 cells (pdfplumber); 99:2 2x1 2 cells (pdfplumber); 99:3 2x1 2 cells (pdfplumber); 100:1 60x5 195 cells (camelot_stream); 101:1 62x5 187 cells (camelot_stream); 102:1 3x3 5 cells (pdfplumber); 102:2 3x3 5 cells (pdfplumber); 103:1 3x3 5 cells (pdfplumber); 103:2 3x3 6 cells (pdfplumber); 104:1 5x1 3 cells (pdfplumber); 104:2 2x1 1 cells (pdfplumber); 105:1 53x3 140 cells (camelot_stream); 106:1 14x5 13 cells (pdfplumber); 106:2 1x2 2 cells (pdfplumber); 107:1 2x2 3 cells (pdfplumber); 107:2 3x2 4 cells (pdfplumber); 108:1 2x1 2 cells (pdfplumber); 110:1 2x1 2 cells (pdfplumber); 111:1 2x2 3 cells (pdfplumber); 111:2 3x3 5 cells (pdfplumber); 111:3 2x1 2 cells (pdfplumber); 113:1 55x2 59 cells (camelot_stream); 114:1 56x2 58 cells (camelot_stream); 115:1 5x3 4 cells (pdfplumber); 116:1 3x2 3 cells (pdfplumber); 116:2 2x1 1 cells (pdfplumber); 116:3 6x2 1 cells (pdfplumber); 117:1 7x2 4 cells (pdfplumber); 117:2 3x3 5 cells (pdfplumber); 117:3 7x4 12 cells (pdfplumber); 117:4 2x1 2 cells (pdfplumber); 118:1 6x3 5 cells (pdfplumber); 118:2 7x1 6 cells (pdfplumber); 119:1 10x2 8 cells (pdfplumber); 119:2 2x2 2 cells (pdfplumber); 120:1 8x3 5 cells (pdfplumber); 121:1 6x2 4 cells (pdfplumber); 122:1 3x2 1 cells (pdfplumber); 124:1 2x3 2 cells (pdfplumber)
-  Table review flags: YES
+  Financial Position: PDF p[46]; JSON tables p46:t1 66x1
+    Labeled financial rows: 56/57
+    Reporting periods: 2025 and 2024
+    PDF-matched key figures: Total liabilities, Total equity
+    Statement status: FAIL
+    FAIL: table has a one-column structure (widths [1])
+    FAIL: Total assets table value(s) ['1495545', '4057316', '5683391', '623437', '9740707'] do not appear on the corresponding PDF statement page
+    Excluded note-page title matches: p35, p58, p71, p75, p77
+  Profit or Loss: PDF p[22, 45]; JSON tables p22:t1 2x1, p22:t2 2x1, p45:t1 61x4
+    Labeled financial rows: 45/49
+    Reporting periods: 2025 and 2024
+    PDF-matched key figures: Profit for the year
+    Statement status: FAIL
+    FAIL: table has a one-column structure (widths [1, 4])
+    REVIEW: uneven row widths [1, 4]
+    Excluded note-page title matches: p35, p62
+  Comprehensive Income: PDF p[22, 45]; JSON tables p22:t1 2x1, p22:t2 2x1, p45:t1 61x4
+    Labeled financial rows: 45/49
+    Reporting periods: 2025 and 2024
+    Statement status: FAIL
+    FAIL: table has a one-column structure (widths [1, 4])
+    FAIL: source key row 'Total comprehensive income' is missing from structured table
+    REVIEW: uneven row widths [1, 4]
+  Cash Flows: PDF p[49]; JSON tables p49:t1 54x4
+    Labeled financial rows: 46/47
+    PDF-matched key figures: Increase/decrease in cash
+    Statement status: REVIEW
+    REVIEW: comparative periods not both preserved in table (found -)
+    Excluded note-page title matches: p35
+  Changes in Equity: PDF p[47, 48]; JSON tables p47:t1 1x2
+    Labeled financial rows: 1/1
+    Statement status: FAIL
+    FAIL: source key row 'Year-end equity balance' is missing from structured table
+    REVIEW: comparative periods not both preserved in table (found -)
+    REVIEW: table amount(s) not found on the matched PDF statement page: 073, 10, 239, 319, 391, 755, 788, 822, 907, 955
+    Excluded note-page title matches: p35
+  Legacy page-wide warnings: 0 figure-coverage and 0 duplicate-row warning group(s) excluded from status; they were not specific to a statement table.
   Overall: FAIL
-    ISSUE: p35 table 1 has suspected collapsed statement columns
-    ISSUE: review required at p37 table 1: low_camelot_parsing_accuracy
-    ISSUE: p37 table 2 has suspected collapsed statement columns
-    ISSUE: p40 table 1 has suspected collapsed statement columns
-    ISSUE: p41 table 1 has suspected collapsed statement columns
-    ISSUE: p41 table 2 has suspected collapsed statement columns
-    ISSUE: p43 table 1 has suspected collapsed statement columns
-    ISSUE: p46 table 1 has suspected collapsed statement columns
-    ISSUE: p50 table 1 has suspected collapsed statement columns
-    ISSUE: p51 table 1 has suspected collapsed statement columns
-    ISSUE: p52 table 1 has suspected collapsed statement columns
-    ISSUE: p57 table 1 has suspected collapsed statement columns
-    ISSUE: p59 table 1 has suspected collapsed statement columns
-    ISSUE: p60 table 1 has suspected collapsed statement columns
-    ISSUE: p62 table 1 has suspected collapsed statement columns
-    ISSUE: p63 table 1 has suspected collapsed statement columns
-    ISSUE: p64 table 1 has suspected collapsed statement columns
-    ISSUE: p65 table 1 has suspected collapsed statement columns
-    ISSUE: p66 table 1 has suspected collapsed statement columns
-    ISSUE: p67 table 1 has suspected collapsed statement columns
-    ISSUE: p68 table 1 has suspected collapsed statement columns
-    ISSUE: p69 table 1 has suspected collapsed statement columns
-    ISSUE: p70 table 1 has suspected collapsed statement columns
-    ISSUE: review required at p70 table 1: low_camelot_parsing_accuracy
-    ISSUE: review required at p96 table 1: low_camelot_parsing_accuracy
-    ISSUE: p97 table 1 has suspected collapsed statement columns
-    ISSUE: review required at p101 table 1: duplicate_text_layer_rows_removed
-    ISSUE: p105 table 1 has suspected collapsed statement columns
-    ISSUE: review required at p105 table 1: overlapping_camelot_tables_removed
-    ISSUE: p113 table 1 has suspected collapsed statement columns
-    ISSUE: p114 table 1 has suspected collapsed statement columns
-    ISSUE: p36 figure coverage below 95% (2/68)
-    ISSUE: p37 figure coverage below 95% (38/56)
-    ISSUE: p38 figure coverage below 95% (33/52)
-    ISSUE: p40 figure coverage below 95% (20/39)
-    ISSUE: p41 figure coverage below 95% (0/2)
-    ISSUE: p43 figure coverage below 95% (20/40)
-    ISSUE: p45 figure coverage below 95% (41/89)
-    ISSUE: p46 figure coverage below 95% (44/89)
-    ISSUE: p49 figure coverage below 95% (26/97)
-    ISSUE: p50 figure coverage below 95% (16/30)
-    ISSUE: p51 figure coverage below 95% (32/52)
-    ISSUE: p52 figure coverage below 95% (11/36)
-    ISSUE: p57 figure coverage below 95% (29/44)
-    ISSUE: p59 figure coverage below 95% (23/41)
-    ISSUE: p60 figure coverage below 95% (13/34)
-    ISSUE: p62 figure coverage below 95% (24/48)
-    ISSUE: p63 figure coverage below 95% (25/39)
-    ISSUE: p64 figure coverage below 95% (14/40)
-    ISSUE: p65 figure coverage below 95% (24/49)
-    ISSUE: p66 figure coverage below 95% (17/36)
-    ISSUE: p67 figure coverage below 95% (30/46)
-    ISSUE: p68 figure coverage below 95% (24/43)
-    ISSUE: p69 figure coverage below 95% (19/37)
-    ISSUE: p70 figure coverage below 95% (19/39)
-    ISSUE: p71 figure coverage below 95% (1/31)
-    ISSUE: p72 figure coverage below 95% (0/24)
-    ISSUE: p73 figure coverage below 95% (13/42)
-    ISSUE: p75 figure coverage below 95% (22/38)
-    ISSUE: p76 figure coverage below 95% (3/106)
-    ISSUE: p78 figure coverage below 95% (34/51)
-    ISSUE: p79 figure coverage below 95% (31/45)
-    ISSUE: p81 figure coverage below 95% (28/52)
-    ISSUE: p82 figure coverage below 95% (23/32)
-    ISSUE: p83 figure coverage below 95% (18/28)
-    ISSUE: p84 figure coverage below 95% (8/97)
-    ISSUE: p88 figure coverage below 95% (9/43)
-    ISSUE: p89 figure coverage below 95% (15/88)
-    ISSUE: p92 figure coverage below 95% (14/67)
-    ISSUE: p93 figure coverage below 95% (9/35)
-    ISSUE: p94 figure coverage below 95% (14/54)
-    ISSUE: p96 figure coverage below 95% (27/115)
-    ISSUE: p97 figure coverage below 95% (37/115)
-    ISSUE: p98 figure coverage below 95% (34/64)
-    ISSUE: p100 figure coverage below 95% (16/117)
-    ISSUE: p101 figure coverage below 95% (30/102)
-    ISSUE: p102 figure coverage below 95% (26/104)
-    ISSUE: p103 figure coverage below 95% (32/110)
-    ISSUE: p104 figure coverage below 95% (3/60)
-    ISSUE: p105 figure coverage below 95% (48/82)
-    ISSUE: p113 figure coverage below 95% (22/50)
-    ISSUE: p114 figure coverage below 95% (25/52)
-    ISSUE: p116 figure coverage below 95% (0/64)
-    ISSUE: p117 figure coverage below 95% (29/64)
-    ISSUE: p118 figure coverage below 95% (18/99)
-    ISSUE: p119 figure coverage below 95% (12/74)
-    ISSUE: p120 figure coverage below 95% (1/93)
-    ISSUE: p121 figure coverage below 95% (0/76)
-    ISSUE: malformed/empty tables: p18 table 1, p20 table 4, p20 table 6, p95 table 1
-    ISSUE: duplicate rows: p23 table 4, p37 table 1, p51 table 1, p59 table 1, p105 table 1, p114 table 1
+  Normalization readiness: NOT READY
 
-REPORTS PASSING: 0/9
-OVERALL VALIDATION: FAIL
-DATABASE IMPORT READINESS: NOT READY - resolve reported issues first
+SUMMARY
+  Awash_2023: REVIEW; Awash_2024: REVIEW; Awash_2025: FAIL; CBE_2023: FAIL; CBE_2024: FAIL; CBE_2025: FAIL; Dashen_2023: FAIL; Dashen_2024: FAIL; Dashen_2025: FAIL
+  Reports: PASS 0, FAIL 7, REVIEW 2
+  DATABASE NORMALIZATION READINESS: NOT READY
 
-Figure comparison uses exact numeric tokens extracted from the source PDF text layer and structured table cells. It does not independently verify accounting meaning, units, or visual rendering.
+METHOD AND INTERPRETATION
+  Source statement titles are searched in the first 80 PDF pages; contents pages and titles appearing after 'Notes to the financial statements' are excluded.
+  Numeric checks compare only matched statement-table cells with their corresponding source statement pages. Page-wide values from notes, headers, and unrelated text are not used as missing figures.
+  Key labeled rows, row-label coverage, table dimensions, comparative periods, duplicate numeric rows, and extractor review flags are checked.
+  PASS requires all five statement categories to be structurally complete with source-matched key figures and no unresolved review flags.
+  REVIEW means evidence is ambiguous or a table retains an extractor quality warning; it is never counted as a pass.

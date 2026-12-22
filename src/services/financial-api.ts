@@ -483,3 +483,46 @@ export async function fetchIndicators(
   );
   return envelope.data.indicators;
 }
+export interface AssistantChatResponse {
+  answer: string;
+  citations: {
+    bank: string;
+    report: string;
+    pdf_page: number | null;
+    printed_page: string | null;
+  }[];
+  evidence_count: number;
+  review_required: boolean;
+}
+
+export async function askAssistant(
+  question: string,
+  bank?: string,
+  year?: FinancialYear,
+): Promise<AssistantChatResponse> {
+  let response: Response;
+
+  try {
+    response = await fetch(`${apiBaseUrl}/assistant/chat`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ question, bank, year }),
+      cache: "no-store",
+    });
+  } catch {
+    throw new FinancialApiError("Could not connect to the AI assistant API.", 0);
+  }
+
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    throw new FinancialApiError(
+      body?.message ?? `Assistant request failed (${response.status}).`,
+      response.status,
+    );
+  }
+
+  return response.json() as Promise<AssistantChatResponse>;
+}

@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AnnualReportController;
 use App\Http\Controllers\Api\BankController;
 use App\Http\Controllers\Api\FinancialDataController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\AssistantChatController;
 
 Route::prefix('v1')->group(function (): void {
     Route::get('/banks', [BankController::class, 'index']);
@@ -17,6 +18,7 @@ Route::prefix('v1')->group(function (): void {
 
     Route::get('/financial-years', [FinancialDataController::class, 'years']);
     Route::get('/metrics', [FinancialDataController::class, 'metricBatch']);
+    Route::post('/assistant/chat', AssistantChatController::class);
 
     Route::get('/banks/{bank:slug}/years/{year}/statements/{statementType}', [
         FinancialDataController::class,

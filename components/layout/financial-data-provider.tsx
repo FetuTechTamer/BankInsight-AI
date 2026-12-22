@@ -51,6 +51,11 @@ export function FinancialDataProvider({ children }: { children: ReactNode }) {
     return () => { active = false; };
   }, [reloadToken]);
 
+  useEffect(() => {
+  const interval = window.setInterval(reload, 60000);
+  return () => window.clearInterval(interval);
+}, [reload]);
+
   const value = useMemo(() => ({
     banks, reports, summary, loading, error, reload,
   }), [banks, reports, summary, loading, error, reload]);

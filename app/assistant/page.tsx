@@ -6,7 +6,7 @@ import { PageIntro } from "@/components/ui/financial-data";
 import { useFinancialYear } from "@/components/layout/year-context";
 import { useFinancialData } from "@/components/layout/financial-data-provider";
 import { ApiError } from "@/components/ui/api-state";
-import { apiMetricCode, fetchMetrics } from "@/services/financial-api";
+import { apiMetricCode, askAssistant, fetchMetrics } from "@/services/financial-api";
 import { answerFromMetrics, parseAssistantQuery, type AssistantAnswer } from "@/services/local-assistant";
 
 type ChatMessage = { role: "user"; text: string } | { role: "assistant"; text: string; citations: AssistantAnswer["citations"] };
@@ -30,50 +30,115 @@ export default function AssistantPage() {
   const [failedQuestion, setFailedQuestion] = useState("");
   const active = conversations.find((conversation) => conversation.id === activeId);
 
-  async function send(question: string) {
-    const trimmed = question.trim();
-    if (!trimmed || sending) return;
-    const parsedQuery = parseAssistantQuery(trimmed, banks, year);
-    let response: AssistantAnswer;
-    if (!parsedQuery) {
+async function send(question: string) {
+  const trimmed = question.trim();
+  if (!trimmed || sending) return;
+
+  const parsedQuery = parseAssistantQuery(trimmed, banks, year);
+
+  const narrativeQuestion =
+    /\b(how did|why did|explain|describe|what caused|what factors|discuss|analyze|analyse|trend|impact)\b/i.test(trimmed);
+
+  const useRag = !parsedQuery || narrativeQuestion;
+
+  setSending(true);
+  setApiError(null);
+  setFailedQuestion("");
+
+  let response: AssistantAnswer;
+
+  try {
+    if (useRag) {
+      const bank = parsedQuery?.bank
+        ?? banks.find((item) =>
+          trimmed.toLowerCase().includes(item.name.toLowerCase())
+          || trimmed.toLowerCase().includes(item.id)
+        );
+
+      const requestedYear = parsedQuery?.years[0]
+        ?? (trimmed.match(/\b20(?:22|23|24|25)\b/)?.[0]
+          ? Number(trimmed.match(/\b20(?:22|23|24|25)\b/)?.[0]) as typeof year
+          : year);
+
+      const result = await askAssistant(
+        trimmed,
+        bank?.name,
+        requestedYear,
+      );
+
       response = {
-        text: "Name a registered bank and a supported metric so the local lookup can check the report API.",
-        citations: [],
+        text: result.answer,
+        citations: result.citations.map((citation) => {
+          const filenameYear = citation.report.match(/20\d{2}/)?.[0];
+
+          return {
+            reportName: citation.report,
+            filenameYear: filenameYear ? Number(filenameYear) : requestedYear,
+            financialYear: null,
+            financialYearLabel: "Annual report evidence",
+            statementName: citation.bank,
+            pdfPage: citation.pdf_page,
+            printedPage: citation.printed_page,
+          };
+        }),
       };
     } else {
-      setSending(true);
-      setApiError(null);
-      setFailedQuestion("");
-      try {
-        const metricGroups = await Promise.all(parsedQuery.years.map((reportYear) =>
+      const metricGroups = await Promise.all(
+        parsedQuery.years.map((reportYear) =>
           fetchMetrics(parsedQuery.bank.id, reportYear, {
             code: apiMetricCode(parsedQuery.metricCode),
-          })));
-        response = answerFromMetrics(parsedQuery, reports, metricGroups.flat());
-      } catch (cause) {
-        setApiError(cause instanceof Error ? cause.message : "Could not query the report API.");
-        setFailedQuestion(trimmed);
-        response = {
-          text: "The connected report API could not be reached. Please try again.",
-          citations: [],
-        };
-      } finally {
-        setSending(false);
-      }
+          })
+        )
+      );
+
+      response = answerFromMetrics(
+        parsedQuery,
+        reports,
+        metricGroups.flat(),
+      );
     }
-    const userMessage: ChatMessage = { role: "user", text: trimmed };
-    const assistantMessage: ChatMessage = { role: "assistant", text: response.text, citations: response.citations };
-    if (active) {
-      setConversations((items) => items.map((item) => item.id === active.id
-        ? { ...item, messages: [...item.messages, userMessage, assistantMessage] }
-        : item));
-    } else {
-      const id = `${Date.now()}`;
-      setConversations((items) => [{ id, title: trimmed, messages: [userMessage, assistantMessage] }, ...items]);
-      setActiveId(id);
-    }
-    setInput("");
+  } catch (cause) {
+    setApiError(
+      cause instanceof Error
+        ? cause.message
+        : "Could not query the assistant API."
+    );
+    setFailedQuestion(trimmed);
+
+    response = {
+      text: "The connected assistant API could not be reached. Please try again.",
+      citations: [],
+    };
+  } finally {
+    setSending(false);
   }
+
+  const userMessage: ChatMessage = { role: "user", text: trimmed };
+  const assistantMessage: ChatMessage = {
+    role: "assistant",
+    text: response.text,
+    citations: response.citations,
+  };
+
+  if (active) {
+    setConversations((items) =>
+      items.map((item) =>
+        item.id === active.id
+          ? { ...item, messages: [...item.messages, userMessage, assistantMessage] }
+          : item
+      )
+    );
+  } else {
+    const id = `${Date.now()}`;
+    setConversations((items) => [
+      { id, title: trimmed, messages: [userMessage, assistantMessage] },
+      ...items,
+    ]);
+    setActiveId(id);
+  }
+
+  setInput("");
+}
 
   function startConversation() {
     setActiveId(null);
