@@ -6,4 +6,7 @@ __pycache__/
 *.py[cod]
 .env*
 !.env.example
-data/source-reports/
+
+!data/source-reports/
+data/source-reports/*
+!data/source-reports/*.pdf
